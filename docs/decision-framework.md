@@ -10,7 +10,7 @@ description: "Three-phase decision methodology for selecting Microsoft AI techno
 
 {: .no_toc }
 
-Use this document as your intake playbook. It keeps the decision anchored in business outcomes and user experience before you select technologies. It builds primarily on Microsoft's actively maintained [CAF AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy) and [AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/) guidance, plus [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started) and Microsoft's [Responsible AI principles and approach](https://www.microsoft.com/en-us/ai/principles-and-approach). It also draws the intake scorecard from earlier [Business Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/business-envisioning) and [Capability Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning) guidance (see the currency note in Phase 1) and references the [Copilot Extensibility Planning Guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/planning-guide) and [Microsoft 365 Copilot adoption guidance](https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources) for organizational readiness.
+Use this document as your intake playbook. It keeps the decision anchored in business outcomes and user experience before you select technologies. It builds primarily on Microsoft's actively maintained [CAF AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/) and [AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy) guidance, plus [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/) and Microsoft's [Responsible AI principles and approach](https://www.microsoft.com/en-us/ai/principles-and-approach). It also draws the intake scorecard from earlier [Business Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/business-envisioning) and [Capability Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning) guidance (see the currency note in Phase 1) and references the [Copilot Extensibility Planning Guide](https://learn.microsoft.com/en-us/plugins/planning-guide) and [Microsoft 365 Copilot adoption guidance](https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources) for organizational readiness.
 
 **One rule governs every page that follows: never lead with a product.** Outcome first, then the use case, then the concept, then the analogy. And only then the name of a thing you can buy. Every question below is sequenced to make that discipline hard to skip.
 
@@ -46,7 +46,7 @@ Before you select platforms, frame the **experience**. Microsoft's UX guidance f
 | **Embedded** | The Feature | Lightweight, single‑entity interactions | Favor targeted UI entry points and narrow scope |
 
 {: .warning }
-> **Currency note:** the ISV UX guidance page carrying these labels was last updated 2024-09-26. The vocabulary is still the clearest Microsoft has published, but check for newer articulation before you quote it in a design doc.
+> **Currency note:** the ISV UX guidance page carrying these labels was last updated 2024-09-26 (roughly 22 months old at the time of writing). The vocabulary is still the clearest Microsoft has published, but check for newer articulation before you quote it in a design doc.
 
 Start by deciding **UI vs no‑UI**. If the experience is UI‑based, choose **chat‑first** vs **embedded-in-app**. If the experience is headless, define the **trigger model** (event, schedule, or system alert) and the **human‑approval points** up front.
 
@@ -64,9 +64,9 @@ This framework tells a **story**: how a technical leader moves from a good idea 
 
 1. **Envision:** Validate viability, desirability, and feasibility before you build, using the scorecard in Phase 1. [Business Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/business-envisioning)
 2. **Choose the approach:** Apply **Capability Envisioning** to select *adopt/extend a Copilot*, *build a custom copilot*, or *build on Fabric*. [Capability Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning)
-3. **Adopt and govern:** Use the CAF AI adoption stages to sequence Strategy → Plan → Ready → Govern → Secure → Manage. [AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy)
-4. **Architect for production:** Start with CAF AI PaaS baselines and Azure Architecture Center AI guidance. [CAF AI architectures](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures), [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started)
-5. **Build & run agents responsibly:** Align to AI agent adoption guidance, **Plan for agents → Govern & secure agents → Build agents → Manage agents**, and to Microsoft's six Responsible AI principles: Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, and Accountability. [AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/), [Responsible AI](https://aka.ms/RAI), [Responsible AI policies (CAF)](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/responsible-ai-policies)
+3. **Adopt and govern:** Use the CAF AI adoption stages to sequence Strategy → Plan → Ready → Govern → Secure → Manage. [AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/)
+4. **Architect for production:** Start with CAF AI PaaS baselines and Azure Architecture Center AI guidance. [CAF AI architectures](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures), [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/)
+5. **Build & run agents responsibly:** Align to CAF's three-branch AI agent adoption model (**Organizational readiness**, **Architecture and governance**, and **Operational standards**), the [Microsoft Agents Hub](https://learn.microsoft.com/en-us/agents/) journey (**Plan → Implement → Adopt → Manage → Improve**), and Microsoft's six Responsible AI principles: Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, and Accountability. [AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy), [Responsible AI](https://aka.ms/RAI), [Responsible AI policies (CAF)](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/responsible-ai-policies)
 
 This storybook view complements the three phases below without replacing them.
 
@@ -195,7 +195,7 @@ Before you choose approaches, confirm whether the problem truly requires an agen
 - **Structured, predictable work** → deterministic code or non‑generative AI
 - **Static knowledge retrieval** → classic RAG without tool execution or multi‑step reasoning
 
-Agents introduce nondeterminism, latency, and cost. Use them only when reasoning or tool orchestration is required. See [When not to use AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents).[^whennotagents]
+Agents introduce nondeterminism, latency, and cost. Use them only when reasoning or tool orchestration is required. See [CAF: When should we use AI agents?](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents).[^whennotagents]
 
 ---
 
@@ -203,7 +203,7 @@ Agents introduce nondeterminism, latency, and cost. Use them only when reasoning
 
 {: .no_toc }
 
-Before you work the questions below, select the **approach** that best fits the use case:
+Before you work the questions below, select the **approach** that best fits the use case (historical corroboration from Microsoft's ISV envisioning lens, distinct from CAF's current build options):
 
 - **Adopt or extend a Microsoft Copilot** (fast time-to-value, limited customization)
 - **Build a custom copilot** (custom experience, multi-channel, advanced orchestration)
@@ -212,7 +212,7 @@ Before you work the questions below, select the **approach** that best fits the 
 These approaches are **not mutually exclusive**; many solutions blend them. Use the Capability Envisioning considerations (data, customization, development complexity, end-user, business value, risk/compliance) to pick the lead approach.[^capabilityenvisioning]
 
 {: .warning }
-> **Currency note.** Capability Envisioning was last updated **2025-01-16** and, like Business Envisioning, is written for **ISVs**. Both pages are load-bearing gates in this framework, so the honesty is worth the clause: the *three approaches* remain a sound way to frame the choice, but check for newer articulation before you quote the page in a design review.
+> **Currency note.** Capability Envisioning was last updated **2025-01-16** and is written for **ISVs**. The *three approaches* remain a useful way to frame the choice, while CAF's current technical build split evaluates SaaS fit first and then routes custom builds across Copilot Studio, Microsoft Foundry, and Azure infrastructure.
 
 ---
 
@@ -220,19 +220,13 @@ These approaches are **not mutually exclusive**; many solutions blend them. Use 
 
 {: .no_toc }
 
-**The Trade-off: Ownership vs. Overhead.** Every agent you build is an agent you must instruct, ground, evaluate, patch, monitor, budget for, and eventually retire. Every agent you *adopt* is somebody else's on-call rotation. The cheapest agent in your estate is the one Microsoft or a partner already runs for you.
+**The Trade-off: Ownership vs. Overhead.** Every agent you build is an agent you must instruct, ground, evaluate, patch, monitor, budget for, and eventually retire. Every agent you *adopt* is somebody else's on-call rotation. Even a prebuilt agent still needs a tenant owner and a governance review, yet it remains the cheapest way to start.
 
 **This is the Ladder's first two rungs, and they are a gate.** [Microsoft AI Stack]({{ '/docs/ai-stack' | relative_url }}) walks the full escalation: *Use → Browse → Configure → Extend → Build declarative → Build custom engine*. Question 0 asks something narrower and harder: **can you say out loud why each rung below you failed?** Not "did we look." Teams always say they looked. Why did it fail. If you cannot answer that for rungs 1 and 2, you are not choosing to build; you are defaulting to it.
 
-This is not our opinion. Microsoft encodes buy-before-build in its own documentation:
+Microsoft's current extensibility and admin guidance reinforces that buy-before-build order: check built-in Microsoft and partner agents first, configure and extend existing Copilot experiences with your organization's knowledge and actions where they fit, and build a new agent only when out-of-the-box capabilities fall short.[^extensibilityoverview][^planningguide][^m365agentsadmin]
 
-> *"A wide range of agents built by Microsoft and Microsoft partners are available to support multiple business functions… You can deploy these agents as-is or further customize them by incorporating your organization's knowledge and business logic."* (Microsoft 365 Copilot extensibility overview)[^extensibilityoverview]
-
-> *"When Copilot itself doesn't fully address your organization's requirements out-of-the-box, consider building an agent."* (Extensibility planning guide)[^planningguide]
-
-> *"As an admin, you can configure and deploy out-of-the-box agents without having to create and publish a new agent. However, when your organization needs to customize Copilot functionality… users and developers at your organization can build agents that you can manage and deploy."* (Microsoft 365 agents admin guide)[^m365agentsadmin]
-
-Read those three quotes in order and an escalation ladder falls out of them. **You must climb it one rung at a time, and you must be able to say out loud why each rung failed you.**
+Read that progression in order and an escalation ladder falls out. **You must climb it one rung at a time, and you must be able to say out loud why each rung failed you.**
 
 | Rung | The question you must answer "no" to before climbing | Effort |
 | :--- | :--- | :--- |
@@ -291,44 +285,23 @@ The beneficiary is your own workforce. The default surface is the one they alrea
 
 The beneficiary is outside your org chart, or is another system entirely. Now the UX framing from earlier in this page does real work.
 
-- **Custom or multi-channel** (web, mobile, SMS, email) → **M365 Agents SDK**, **Microsoft Foundry**, or **Azure Logic Apps** to reach every endpoint consistently. Pair Agent Framework with the AG-UI protocol when you need streaming UI, shared state, or human-in-the-loop approvals in bespoke web or mobile experiences.[^agui-overview]
-- **API/headless** workloads → design for services that call the agent as a capability rather than a UI. There is no UX question here; there is a contract question. Skip to Question 4 and Question 7.
+- **Custom or multi-channel** (web, mobile, SMS, email) → **M365 Agents SDK**, **Teams SDK** (for Teams-native collaboration), **Microsoft Foundry**, or **Azure Logic Apps** to reach every endpoint consistently. Pair Agent Framework or Foundry Hosted Agents with the AG-UI protocol when you need streaming UI, shared state, or human-in-the-loop approvals in bespoke web or mobile experiences.[^agui-overview] When users need a governed operational grid or workbench instead of chat, evaluate **Copilot Managed Runtime (CMR)** or **Power Apps Code Apps**.
+- **API/headless** workloads → design for services that call the agent as a capability rather than a UI. There is no chat UX question here, yet headless workloads still require explicit data, identity, and safety answers in Questions 3, 4, 5, and 7.
 
-#### Bucket 3: AI for Your Codebase (software, whoever asks for it)
+#### Bucket 3: AI for Your Codebase (the developer loop)
 
 {: .no_toc }
 
-**Pick the path its next owner can support.** AI can help build or maintain software whether you write code or describe the app, and the result may contain no AI at all. The two build paths below are alternatives, and neither is the junior version of the other.
-
-**The developer's build path** has its own ladder, and it climbs from "helps me type" all the way to "is a production agent in my Azure subscription."
+The beneficiary is the team that builds everything else. This bucket has its own ladder, and it climbs from "helps me type" all the way to "is a production agent in my Azure subscription."
 
 1. **Assist in the editor.** GitHub Copilot in the IDE. Synchronous, human-driven, zero governance surface beyond your existing policies. Code completions and next-edit suggestions are not billed against AI credits.
-2. **Delegate asynchronously.** The **Copilot cloud agent** (renamed from "coding agent") takes an issue and returns a pull request while you do something else. This is the moment the developer loop becomes an *agent* story rather than an *autocomplete* story: work happens when you are not looking, and review becomes the control point.
-3. **Codify the team's practice.** Custom agents are Markdown files with YAML frontmatter (`.github/agents/NAME.md` for a repo; org- and enterprise-level equivalents in `.github`/`.github-private`), and **`AGENTS.md`** is GitHub's official "agent instructions" mechanism with a documented precedence order. GitHub's own caveat is worth quoting to your team before you standardize on it: agent instructions are *"currently not supported by all Copilot features."*
-4. **Build on the harness.** The **GitHub Copilot SDK** wraps the Copilot CLI engine over JSON-RPC across six language bindings. This is where a developer-loop experiment turns into a product.
-5. **Host it as an enterprise agent.** **Microsoft Foundry Agent Service** explicitly lists the GitHub Copilot SDK as a supported framework for **Hosted agents**. That is the seam where the developer plane hands off to the enterprise plane.
+2. **Delegate asynchronously.** The **Copilot cloud agent** takes an issue and returns a pull request while you do something else, running in **GitHub cloud sandboxes** (GA October 2026) or GitHub Actions on paid Copilot plans (not available on Copilot Free). This is the moment the developer loop becomes an *agent* story rather than an *autocomplete* story: work happens when you are not looking, and review becomes the control point.
+3. **Codify the team's practice.** Custom agents are Markdown files with YAML frontmatter (`.github/agents/*.agent.md` for a repo; org- and enterprise-level equivalents in `.github`/`.github-private`), and **`AGENTS.md`** is GitHub's official agent instructions mechanism with a documented precedence order. Custom agents are GA for GitHub.com, the Copilot app, CLI, VS Code, and Visual Studio; **Public Preview** for JetBrains, Eclipse, and Xcode.
+4. **Build on the harness.** The **Microsoft Copilot SDK 2.0** (formerly GitHub Copilot SDK, GA) embeds the Copilot agent engine programmatically with bindings for Node.js/TypeScript, Python, Go, .NET/C#, Java, and Rust. This is where a developer-loop experiment turns into a product.
+5. **Host it as an enterprise agent.** **Microsoft Foundry Agent Service** supports Python and C# code on **Foundry Hosted Agents (GA)**, while **Microsoft Copilot SDK 2.0** apps in TypeScript, Go, Java, or Rust default to customer-operated hosting such as Azure Container Apps or AKS.
 
 {: .warning }
-> ⚠️ **Know this before you pick a language.** Microsoft Foundry **Hosted agents support Python and C# only.** If you build your Copilot SDK agent in Go, Rust, Java, or TypeScript, it is **not directly hostable** as a Foundry Hosted agent. You will be self-hosting it, or rewriting it. Choose the language at step 4 with step 5 already in mind. See [Technologies]({{ '/docs/technologies#github-copilot-sdk--tech-heading-' | relative_url }}) for plan and IDE availability.
-
-**The natural-language build path** is for the operations lead or the HR team that needs a small piece of software nobody is going to build for them. [Scenario 11]({{ '/docs/scenarios#scenario-11-business-teams-building-their-own-apps' | relative_url }}) works through the choice. Confirm what your tenant has enabled and check [Technologies]({{ '/docs/technologies#copilot-managed-runtime' | relative_url }}) for current preview/Frontier boundaries before you promise anyone a date.
-
-Pick one path. They are alternatives, not steps:
-
-- **Copilot Code** or the **App skill in Copilot Cowork** for personal and team tools: a tracker, a dashboard, a stand-up board built from the team's own documents and spreadsheets.[^copilotcode][^coworkapp]
-- **Copilot Studio** when the app is one piece of a business process and belongs beside the agents and workflows that handle the rest of it.[^mcsapps]
-- **Power Apps vibe** covers similar ground on the Power Platform side, though its own page now recommends Cowork and Copilot Studio for app building going forward.[^pavibe]
-
-Whichever you pick, clear three gates before the first share link:
-
-1. **Know which rules actually bind it.** Apps from Cowork, Copilot Studio, and the runtime's SDK run on **Copilot Managed Runtime**, with Microsoft Entra sign-in and one app inventory in the Microsoft 365 admin center, and Microsoft says Code's shared apps use the same foundation.[^cmroverview] That is a governed host, not a completed governance review. Have IT confirm the effective connector policy for the environment group before connecting real data.[^cmrgovernance]
-2. **Plan the handoff before anyone depends on the app.** Every app on the runtime has a Git repository behind it, and a developer can keep going in it with **GitHub Copilot** and the Managed Runtime CLI or plugin, without a rewrite.[^cmrdeveloper] Power Apps vibe hands over by fork instead: conversion creates a separate code app, disconnected from the original.[^pavibeconvert] Either way, hand over the repository with the requirements and tests.
-3. **Divide the review.** The business owner validates the rules and the results; a developer or platform reviewer covers the risks the owner can't assess.
-
-**A customer audience doesn't move the app to Bucket 2.** It changes where the app should run and how people sign in, so review hosting, identity, and access before anyone outside the organization opens it. If the app calls a model while it runs, open Bucket 2's conversation alongside this one.
-
-{: .warning }
-> ⚠️ **Test sharing before you trust it.** Microsoft's own pages disagree about what a share link carries, so don't settle it by reading. Before real data goes in, open the app with an account that has no access to the source, and check the app's data and the connected data separately. Keep your own code-review record in Git too; see [Technologies]({{ '/docs/technologies#copilot-managed-runtime' | relative_url }}) for the Purview audit and sharing details.[^cmrsecurity]
+> **Know this before you pick a language.** Microsoft Foundry **Hosted agents support Python and C# only.** If you build your Microsoft Copilot SDK agent in Go, Rust, Java, or TypeScript, it is **not directly supported** on Foundry Hosted Agents. You will host it on Azure Container Apps or AKS, or rewrite it. Choose the language at step 4 with step 5 already in mind. This is the single most expensive detail in the developer-loop journey.
 
 {: .tip }
 > Use the groupings from this question with the capability grouping mappings in [Microsoft AI Stack]({{ '/docs/ai-stack' | relative_url }}) and the examples in [Scenarios]({{ '/docs/scenarios' | relative_url }}).
@@ -339,20 +312,20 @@ Whichever you pick, clear three gates before the first share link:
 
 {: .no_toc }
 
-Instead of a binary choice (Low-Code vs. Pro-Code), map your need to the **Spectrum of Control**. Think of this like **"The Kitchen"**:
+Instead of a binary choice (Low-Code vs. Pro-Code), map your need to the **Spectrum of Control**, keeping **authoring style** separate from **hosting responsibility**. Think of this like **"The Kitchen"**:
 
 1.  **Dining Out (SaaS):** Order off the menu. Fast, high quality, zero prep. (Example: **Microsoft 365 Copilot**).
-2.  **Meal Kit (Orchestration/Low-Code):** You get the ingredients and the recipe, but you assemble it. Faster than scratch, but adjustable. (Example: **Copilot Studio**).
-3.  **Scratch Cooking (Foundation/Pro-Code):** You buy raw ingredients and own the kitchen. Infinite possibility, but you do the dishes. (Example: **Microsoft Foundry / Agent SDK**).
+2.  **Meal Kit (Configuration-First / Managed PaaS):** You get the ingredients and the recipe, and the platform runs the kitchen. Faster than scratch, yet adjustable. (Examples: **Copilot Studio** for makers and fusion teams, or **Microsoft Foundry Prompt Agents** for developers who want SDK/CI/CD authoring without managing compute).
+3.  **Scratch Cooking (Custom Code / Owned Runtime):** You buy raw ingredients and own the recipe, the orchestration, and (when self-hosted) the kitchen. Infinite possibility, and you do the dishes. (Examples: **Microsoft Agent Framework**, **M365 Agents SDK**, **Microsoft Copilot SDK**, hosted on **Foundry Hosted Agents** or your own containers).
 
-*   **SaaS Layer:** Default here. Use Declarative Agents or built-in Copilot extensibility.
-*   **Orchestration Layer:** Use Copilot Studio when you need custom logic but want managed infrastructure. Note that choosing a Copilot Studio harness at creation is a one-way door, and a more capable harness raises the credit meter on a simple problem.
-*   **Foundation Layer:** Use Foundry or Agent Framework only when you need custom model tuning, private networking, or complex non-standard behaviors.
+*   **SaaS Layer:** Default here. Use built-in Copilot experiences or Declarative Agents with scoped knowledge and actions.
+*   **Configuration-First Layer:** Use Copilot Studio for maker/fusion workflows and Power Platform governance, or Foundry Prompt Agents when developers want managed runtime execution with code-driven CI/CD.
+*   **Custom Code Layer:** Use Agent Framework, Foundry Hosted/Ephemeral Agents, or M365 Agents SDK / Teams SDK only when you need custom orchestration, channel contracts, model ops, or private networking that configuration cannot meet.
 
 {: .tip }
 > For side-by-side capabilities, see the development approach matrices in [Quick Reference]({{ '/docs/quick-reference' | relative_url }}) and [Technologies]({{ '/docs/technologies' | relative_url }}).
 
-Default to SaaS (built-in Copilot / Copilot Studio) when it meets the need; reach for PaaS (Foundry) when you need extensibility; use IaaS only when full-stack control is necessary. Favor MCP-friendly choices to keep integrations portable.
+Default to SaaS when it meets the need; reach for managed PaaS when you need extensibility; take on self-managed hosting only when infrastructure control is necessary. Favor MCP-friendly choices to keep integrations portable.
 
 ---
 
@@ -366,30 +339,28 @@ Nobody's post-mortem says "the orchestration framework was wrong." They say the 
 
 CAF's warning is blunt and worth repeating until it stops being necessary: **agents synthesize information, they do not magically fix bad data.** If the estate is fragmented, stale, or over-permissioned, the agent inherits that mess. Then it puts a confident voice on it.
 
-Start by separating three jobs people routinely conflate:
+Start by separating four jobs people routinely conflate:
 
-- **Grounding (RAG):** retrieve the right files or records *per request*.
-- **Memory:** decide whether conversations persist at all (Copilot Studio Dataverse variables, Foundry Agent Service thread stores in Cosmos DB, or your own implementation). Standard agent setup provisions customer-owned Azure Storage, Azure AI Search, and Cosmos DB containers for thread data.[^standardsetup]
-- **Analytics:** plan transcript retention, telemetry, and review processes *before* launch. **Translytical Task Flows** in Fabric let you trigger actions directly from an analytical report, which blurs this line deliberately.
+- **Grounding (RAG):** retrieve the right documents or work context *per request* under the caller's permissions ([Pattern 3]({{ '/docs/implementation-patterns#pattern-3-microsoft-365-knowledge-grounding' | relative_url }}) for M365 work context, [Pattern 10]({{ '/docs/implementation-patterns#pattern-10-foundry-iq-grounded-agent' | relative_url }}) for custom enterprise corpora).
+- **Authoritative business records:** read and update live operational records under row-level security and deterministic business rules, rather than copying transactional tables into a stale search index ([Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }})).
+- **Memory and state:** decide whether conversation history persists at all (Foundry Agent Service thread/conversation stores in Cosmos DB, Copilot Studio harness memory, or your own application store). Standard agent setup provisions customer-owned Azure Storage, Foundry IQ (Azure AI Search), and Cosmos DB containers for thread data.[^standardsetup]
+- **Analytics:** query governed semantic models and trigger report actions without giving analytical agents raw write access to operational tables ([Pattern 7]({{ '/docs/implementation-patterns#pattern-7-translytical-agent-fabric--power-bi' | relative_url }})).
 
 #### The grounding plane, by job to be done
 
 {: .no_toc }
 
-Choose by the shape of the question you need answered, not by the logo on the service. A preview grounding store or a preview cross-platform connector is a preview production dependency, so check the per-feature availability in [Feature Comparison]({{ '/docs/feature-comparison#data-grounding-technology-comparison' | relative_url }}) and [Quick Reference]({{ '/docs/quick-reference#data-plane-quick-reference' | relative_url }}) before you commit.
+Choose by who owns the truth, not by the logo on the service. Exact API versions, quotas, and GA/Preview sub-component matrices live in [Technologies]({{ '/docs/technologies' | relative_url }}) and [Feature Comparison]({{ '/docs/feature-comparison' | relative_url }}).
 
-| The job | Microsoft anchor | Architectural note |
+| The job | Microsoft anchor | Where to go next |
 | :--- | :--- | :--- |
-| Search across documents and mixed content through a shared knowledge base | **Azure AI Search agentic retrieval** and **Foundry IQ** | Minimal extractive retrieval and LLM-based query planning sit on different API tracks; verify which track your workload needs |
-| Keep vectors beside your operational relational data | **Azure Database for PostgreSQL** with **pgvector** | Pair with the `azure_ai` extension when you want embeddings generated inside the database |
-| Vector search beside JSON operational data at scale | **Azure Cosmos DB** vector search | `flat`, `quantizedFlat`, and `diskANN` index types (must be enabled as a feature) |
-| Vector search inside the SQL system of record you already run | **`VECTOR_SEARCH()`** on Azure SQL Database, SQL database in Fabric, Azure SQL MI, and SQL Server 2025 | Availability splits between cloud Always-up-to-date engines and the SQL Server 2025 engine policy |
-| Conversational analytics over the analytics estate | **Fabric data agents** | Answers questions over lakehouse, warehouse, KQL, and semantic models; cross-platform consumption routes carry separate maturity |
-| Ontologies, graph models, and semantic models over that estate | **Fabric IQ** | Defines business entities once so agents and reports share one vocabulary |
-| One copy of the data underneath all of the above | **OneLake** | Shared analytical storage foundation |
-| Low-latency cache, session state, and vectors | **Azure Managed Redis** | Entra-native successor to retiring Azure Cache for Redis tiers |
-
-Grounding stays inside the Microsoft 365 trust boundary when the answer lives in work content: SharePoint agents and Copilot Studio knowledge handle content already inside Microsoft 365, while **Copilot connectors** (Graph connectors) bring external content in.
+| Search across curated documents and mixed enterprise corpora with query planning and ACL trimming | **Foundry IQ (Azure AI Search)** (`2026-10-01` GA REST; portal & MCP bridge Preview) | [Pattern 10]({{ '/docs/implementation-patterns#pattern-10-foundry-iq-grounded-agent' | relative_url }}) |
+| Ground in Microsoft 365 files, mail, meetings, and work context | **Work IQ** (APIs GA; MCP `retrieve` spec Preview) and **Copilot Retrieval API** | [Pattern 3]({{ '/docs/implementation-patterns#pattern-3-microsoft-365-knowledge-grounding' | relative_url }}) |
+| Read live operational business records and enforce governed writes | **Microsoft Dataverse** (table grounding, Business Apps in Work IQ / Ask API GA, Custom APIs, `/api/mcp` GA; managed Foundry OAuth passthrough Frontier) | [Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }}) |
+| Keep vectors beside your custom operational relational or JSON data | **Azure Database for PostgreSQL** (pgvector), **Azure Cosmos DB** (vector/hybrid search), or **Azure SQL** (`VECTOR_SEARCH`) | [Feature Comparison]({{ '/docs/feature-comparison#data-grounding-technology-comparison' | relative_url }}) |
+| Conversational analytics and semantic governance over the analytical estate | **Microsoft Fabric**: **Fabric Data Agents** (GA read-only), **Fabric IQ MCP** for Power BI (GA), **Fabric IQ** workload/ontology (Preview), **OneLake** | [Pattern 7]({{ '/docs/implementation-patterns#pattern-7-translytical-agent-fabric--power-bi' | relative_url }}) |
+| Ground in the live external web | **Web IQ** (GA for paid Azure subscriptions; Commerce Private Preview) | [Technologies]({{ '/docs/technologies#web-iq' | relative_url }}) |
+| Low-latency cache, session state, and semantic caching | **Azure Managed Redis** (GA; replaces retiring Azure Cache for Redis) | [The Migration Calendar](#the-migration-calendar) |
 
 #### Document the data contract
 
@@ -397,14 +368,14 @@ Grounding stays inside the Microsoft 365 trust boundary when the answer lives in
 
 Before selecting the platform, write these five answers down. If you cannot, you are not ready to choose a store:
 
-- **Authoritative sources:** Which systems are *allowed* to ground answers?
+- **Authoritative sources:** Which systems are *allowed* to ground answers, and which system owns writes?
 - **Retrieval pattern:** Search, API, MCP tool, or a blend?
 - **Permission model:** Does the agent inherit user permissions, or use service-level access? (These are not close to equivalent.)
 - **Freshness requirement:** Is yesterday's index good enough, or does the agent need live data?
 - **Audit trail:** Can you explain which source informed a given answer or action?
 
 {: .tip }
-> See [Implementation Patterns]({{ '/docs/implementation-patterns#pattern-3-microsoft-365-knowledge-grounding' | relative_url }}) for ingestion blueprints and [Evaluation Criteria]({{ '/docs/evaluation-criteria#1-complexity-assessment-architectural-load' | relative_url }}) for scoring considerations.
+> See [Implementation Patterns]({{ '/docs/implementation-patterns#pattern-3-microsoft-365-knowledge-grounding' | relative_url }}) for grounding blueprints (Patterns 3, 7, 10, and 12) and [Evaluation Criteria]({{ '/docs/evaluation-criteria#complexity-assessment-architectural-load' | relative_url }}) for scoring considerations.
 
 ---
 
@@ -412,15 +383,15 @@ Before selecting the platform, write these five answers down. If you cannot, you
 
 {: .no_toc }
 
-Use **"The Coin"** mental model (from the [Capability Model]({{ '/docs/capability-model' | relative_url }})) to determine if you need a soloist, a team, or a connected ecosystem.
+Use **"The Coin"** mental model (from the [Capability Model]({{ '/docs/capability-model' | relative_url }})) to decide whether the agent faces a human or runs in the background, then decide separately whether the job actually needs more than one agent. A scheduled deterministic workflow is not an invisible agent just because nobody is watching it.
 
 **The Two Sides:**
-*   **Side A (The Face):** Interactive agents that talk to humans (e.g., Copilot Studio). Optimized for speed and conversation history.
-*   **Side B (The Force):** Invisible agents that monitor systems/triggers (e.g., Logic Apps, Foundry Agent Service). Optimized for reliability and duration.
+*   **Side A (The Face):** Interactive agents that talk to humans (e.g., M365 Copilot, Copilot Studio). Optimized for latency and conversation context.
+*   **Side B (The Force):** Invisible agents that monitor systems or triggers (e.g., Logic Apps agentic workflows, Foundry Agent Service, autonomous Copilot Studio triggers). Optimized for reliability and duration.
 
 **The Advanced Scenario: Convergence**
-The strongest architectures connect both sides. An **Invisible Agent** (Side B) might monitor a database for days. When it finds an anomaly, it doesn't just log it. It wakes up an **Interactive Agent** (Side A) to ping the human user with context.
-*   *Decision:* If you need both behaviors, do not choose between them. Use **Copilot Studio** as the "front office" (User Interaction) and **Foundry/Logic Apps** as the "back office" (Deep Work), connected via API or Agent protocols.
+The strongest architectures connect both sides. An **Invisible Agent** (Side B) might monitor a business queue for days. When it finds an exception, it wakes up an **Interactive Agent** (Side A) to ping the human owner with scoped context.
+*   *Decision:* If you need both behaviors, do not choose between them. Use **Copilot Studio** as the "front office" (User Interaction) and **Foundry / Logic Apps / Dataverse Custom APIs** as the "back office" (Deep Work), connected via MCP, Activity, or A2A protocols.
 
 **The Complexity Spectrum:**
 
@@ -433,14 +404,14 @@ Before you reach for agents at all, note that Azure Architecture Center frames t
 | **Multi-agent orchestration** | Several agents with distinct roles, coordinating | Boundaries you cannot cross with one identity, one team, or one lifecycle |
 
 **Orchestration Levels:**
-*   **Single Agent (The Soloist):** One agent using tools. Good for simple Q&A. (Declarative Agents).
-*   **Multi-Agent (The Orchestra):** A central "brain" directs specific workers. Good for complex tasks within one boundary. (Hub-and-Spoke).
-*   **Connected Agents (The Mesh):** Independent agents across different organizations or tools discover and message each other. Good for enterprise-wide collaboration without a central bottleneck. (Agent-to-agent / A2A and connected agents).
+*   **Single Agent (The Soloist):** One agent using tools. Good for simple Q&A and focused workflows.
+*   **Multi-Agent (The Orchestra):** A central coordinator or stateful graph directs specialists. Good for complex tasks within one architecture ([Microsoft Agent Framework]({{ '/docs/implementation-patterns#pattern-5-multi-agent-workflows-with-microsoft-agent-framework' | relative_url }}), GA for .NET and Python; Go Public Preview).
+*   **Connected Agents (The Mesh):** Independent agents across different teams or platforms discover and delegate to each other using open protocols (A2A).
 
-**The default is a Soloist. And Microsoft says so too.** Do not start with an orchestra because the problem *sounds* complex. CAF's rule is blunt: begin with a single agent and test it. Reach for multiple agents only when one of three things is true: you cross a security or compliance boundary, separate teams own separate domains, or you already know the system will keep growing (and treat a growth forecast with healthy skepticism until a boundary or a measured tool-selection failure forces your hand). Everything else starts single, because every handoff you add buys latency, cost, and a new way to fail. **Audition the soloist before you hire the orchestra.** Earn the second agent with evidence, not with a hunch.
+**The default is a Soloist. And Microsoft says so too.** Do not start with an orchestra because the problem *sounds* complex. CAF's rule is blunt: begin with a single agent and test it. Reach for multiple agents only when one of three things is true: you cross a security or compliance boundary, separate teams own separate domains, or you already know the system will keep growing. Everything else starts single, because every handoff you add buys latency, cost, and a new way to fail. **Audition the soloist before you hire the orchestra.** Earn the second agent with evidence, not with a hunch.
 
 {: .warning }
-> **Status caution on multi-agent features.** Multi-agent capabilities across Copilot Studio, Foundry Agent Service, and Agent Framework do not share a single lifecycle label. Treat unstated status as unproven, and check the exact connection type and protocol version in [Technologies]({{ '/docs/technologies' | relative_url }}) and [Feature Comparison]({{ '/docs/feature-comparison#workflow-orchestration-platform-comparison' | relative_url }}) on the day you architect.
+> **Status varies by direction, harness, version, and host.** Never assume GA travels across an arrow. In Copilot Studio, the **Microsoft Copilot harness** (formerly GitHub Copilot harness) and **Customer Conversation harness** are GA (announced Nov 2026; check live changelogs), while connected Foundry agents, inbound MCP/A2A publishing, and Standard-to-Microsoft-Copilot upgrade copies carry specific **Preview** boundaries. In Foundry, Prompt-agent inbound A2A v1.0 is GA (v0.3 Preview), whereas Hosted A2A carries single-turn limits and conflicting rollout guidance. Check the exact matrix in [Feature Comparison]({{ '/docs/feature-comparison' | relative_url }}) and [Technologies]({{ '/docs/technologies' | relative_url }}) before committing.
 
 {: .note }
 > The orchestration comparison tables in [Feature Comparison]({{ '/docs/feature-comparison' | relative_url }}) highlight the trade-offs.
@@ -451,12 +422,12 @@ Before you reach for agents at all, note that Azure Architecture Center frames t
 
 {: .no_toc }
 
-Answer "Where does my data go, and who can act on it?" before choosing a platform.
+Answer "Where does my data go, and who can act on it?" hop by hop before choosing a platform. No platform badge removes the need to verify every connector, registry telemetry feed, and inbound channel route.
 
-- **M365 trust boundary** - Prompts, responses, and Graph data remain inside Microsoft 365; best for regulated organizations needing tenant guarantees.
-- **Power Platform boundary** - Copilot Studio keeps core data in-region but inherits the compliance posture of every connector you call and sends web search queries to Bing consumer services.[^transcriptcontrols][^copilotcalls]
-- **Azure landing zone** - Microsoft Foundry and Foundry Agent Service adopt your subscription's network, identity, and policy controls, with private networking and customer-managed keys available by design.
-- **Hybrid approaches** - Mix Declarative Agents and custom agents, or route everything through Azure API Management for centralized policy enforcement.
+- **Microsoft 365 boundary** - Prompts, responses, and Graph data remain inside Microsoft 365 compliance controls when using native M365 surfaces, though external connectors, web search, and third-party models change what crosses the line.
+- **Power Platform & Dataverse boundary** - Copilot Studio and Dataverse enforce environment policies, row-level and field-level security, and configurable transcript controls, while inheriting the posture of every external connector called and requiring Purview PAYG to govern interactions published to non-Microsoft channels.[^transcriptcontrols]
+- **Azure landing zone** - Microsoft Foundry and Foundry Agent Service adopt your subscription's network, identity, and policy controls (VNet egress GA on Hosted Agents; direct publishing to M365/Teams from private projects still uses a source-filtered public Activity route rather than Private Link).
+- **Hybrid approaches** - Mix Declarative Agents, Dataverse Custom APIs, and Foundry specialists, or place Azure API Management in front of shared backend tools for centralized policy enforcement.
 
 #### Identity: one agent, one identity
 
@@ -464,7 +435,7 @@ Answer "Where does my data go, and who can act on it?" before choosing a platfor
 
 **If you cannot attribute an action, you cannot govern it.** For twenty years we solved this for humans and then quietly gave service accounts a pass. Agents make that shortcut untenable. An agent acts on its own initiative, at machine speed, across systems a service account was never meant to touch. The shared credential left in a drawer was always a bad idea; it is now a bad idea that runs by itself, at three in the morning, faster than anyone reviews.
 
-**Microsoft Entra Agent ID** is the product that supplies it. Note the word *product*, which is Microsoft's own: *"Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints."*[^entraagentid] Design your agents assuming each one carries a distinct identity, because the platform now assumes it too.
+**Microsoft Entra Agent ID** is the product that supplies it. Note the word *product*, which is Microsoft's own: *"Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints."* It is **generally available**, and Microsoft states plainly that *"Agent ID is available for all Microsoft Entra customers."*[^entraagentid] Design your agents assuming each one carries a distinct identity, because the platform now assumes it too.
 
 **Then ask the second question, because the identity does not answer it.** Attribution and authorization are separate: the identity decides whose name appears in the log, and the authentication flow decides whose permissions fetch the data. Microsoft's own logging documentation observes that an agent *"can sign in with either user-delegated or app-only permissions"*, which is the seam worth naming, because an agent with its own identity may still be reaching your systems on a human's behalf. For interactive agents that is usually correct, since the agent cannot exceed the person using it. The pattern that deserves scrutiny is the one where **a single human's credentials end up serving every caller**, which is how a convenience becomes a privilege-escalation path nobody documented. Ask of every agent, and of every tool inside it, since these are configured separately: *whose permissions does this carry, and does one person's access serve everybody?*
 
@@ -472,7 +443,7 @@ Answer "Where does my data go, and who can act on it?" before choosing a platfor
 
 {: .no_toc }
 
-An identity per agent is only useful if something is counting the agents. **Agent 365** supplies that fleet layer, with the **Agent Registry** as the roll call. It is the same registry whose four publisher types you met in Question 0.[^agent365]
+An identity per agent is only useful if something is counting the agents. **Agent 365** (**GA 2026-05-01**, per-user licensing, included in Microsoft 365 E7) supplies that layer, with the **Agent Registry** as the roll call. It is the same registry whose four publisher types you met in Question 0.[^agent365] Microsoft's guidance is that E5 *"works best… as a pre-requisite."*
 
 #### Govern by risk, not by checklist
 
@@ -494,7 +465,7 @@ Sort your estate into tiers on that basis:
 | :--- | :--- | :--- |
 | **Tier 1: Low risk**<br>Individual productivity agents | "assist one person or a small team with everyday work, such as summarizing, drafting, and searching" | Named owner; basic monitoring of usage and errors; standard release checklist; self-service deployment within published guardrails |
 | **Tier 2: Medium risk**<br>Expert-knowledge and internal service agents | "answer domain questions or run internal services where a wrong answer can mislead people or disrupt operations" | Named owner **plus** a domain-expert validator; knowledge-quality monitoring; formal release gate; accuracy tracking and feedback loops |
-| **Tier 3: High risk**<br>Business-critical and external-facing agents | "Tier 3 covers agents embedded in core processes or facing customers, where a failure hits revenue, compliance, or trust. These agents execute consequential actions and often act with autonomy." | Named owner **plus** a formal process owner; production-grade SLA monitoring; security review and responsible AI assessment before release; decision-rights framework; incident-response plan; quarterly maturity review |
+| **Tier 3: High risk**<br>Business-critical agents | Agents whose failure damages the business directly | The heaviest controls in your organization; treat as you would a change to a system of record |
 
 Microsoft's closing instruction is the one to put on the wall: **"Sort every agent by what it does, not by how impressive it looks."**
 
@@ -506,12 +477,19 @@ Microsoft's closing instruction is the one to put on the wall: **"Sort every age
 
 **The Analogy: The Unlocked Side Door.** You can spend a fortune on the lobby turnstiles, the badge readers, and the visitor log. None of it matters if someone props open the loading-bay door because it's a shorter walk to the car park. Autonomous AI agents that an employee installs on a laptop are that door: capable, unbadged, unlogged, and inside.
 
-This is no longer hypothetical, and Microsoft now ships **detection and blocking** for unsanctioned local AI agents and coding extensions across **Agent 365** (Shadow AI and Local Agents), **Microsoft Intune**, and **Microsoft Defender for Endpoint**. Blocking is much narrower than detection and applies only to managed Windows devices enrolled in Intune; see [Technologies]({{ '/docs/technologies#agent-365--tech-heading-' | relative_url }}) for the current list of blocked versus detected tools and prerequisites.
+This is no longer hypothetical, and Microsoft is no longer treating it as such. It now ships **detection and blocking** for unsanctioned local AI agents:
+
+- **Microsoft 365 admin center, Shadow AI** (**Frontier / public preview**). Requires **E5**, Intune enrollment, Frontier opt-in, and Global Secure Access for traffic metadata. **OpenClaw** is currently the only agent with **both detection *and* blocking** available; blocking creates an Intune policy named **`A365 - Block OpenClaw`**.
+- **Microsoft Intune** ships a **"Local AI Agent Baseline - OpenClaw"** security baseline, collects device properties that discover *"local AI agents, like OpenClaw,"* and has in-development work to mark devices noncompliant when prohibited AI agents are found.
+- **Microsoft Defender for Endpoint** local AI agent discovery (**Preview**) enumerates a category it calls *"Claw-based agents: OpenClaw, Clawpilot, QClaw, Claw/Nanobot,"* alongside **AI agent runtime protection**.
+- **Detection only, no blocking today:** ChatGPT Desktop, Ollama Desktop, Poe Desktop, Claw/ZeroClaw, OpenCode, Claude Desktop.
+
+Two operational facts to design around: Intune policy propagation takes **15 minutes to 8 hours**, and **blocking applies only to managed Windows devices enrolled in Intune**. An unmanaged laptop is outside every control on this list.
 
 **Treat this as a decision input, not an afterthought.** If your people can install an autonomous local agent on a device that touches corporate data, that is a trust-boundary question, and you must answer it *before* you architect anything, because it changes what "inside the boundary" means. The uncomfortable version of the question: *would I know?*
 
 {: .note }
-> Detailed matrices for network isolation, identity, and governance live in [Technologies]({{ '/docs/technologies#network-isolation-decision-matrix' | relative_url }}) and [Evaluation Criteria]({{ '/docs/evaluation-criteria#5-governance--compliance-the-security-perimeter' | relative_url }}).
+> Detailed matrices for network isolation, identity, and governance live in [Technologies]({{ '/docs/technologies#network-isolation-decision-matrix' | relative_url }}) and [Evaluation Criteria]({{ '/docs/evaluation-criteria#governance--compliance-the-security-perimeter' | relative_url }}).
 
 ---
 
@@ -519,31 +497,47 @@ This is no longer hypothetical, and Microsoft now ships **detection and blocking
 
 {: .no_toc }
 
-**The Analogy: The Three Meters (and Five Wallets).** An old house has one electricity bill. A converted house has three: gas, electric, and water, each with its own meter, its own supplier, and its own way of surprising you. An AI estate is a converted house. The architect who tracks only Azure tokens will be genuinely astonished by the invoice.
+**The Analogy: The Three Meters.** An old house has one electricity bill. A converted house has three: gas, electric, and water, each with its own meter, its own supplier, and its own way of surprising you. An AI estate is a converted house. The architect who tracks only Azure tokens will be genuinely astonished by the invoice.
 
-**Meter 1: Copilot Credits (the Microsoft 365 side).** This is what metered agent and app usage draws down for Copilot Chat, Copilot Studio, Cowork, Code, Autopilot, Work IQ API, and Copilot Managed Runtime. **One detail that catches pilots:** on Copilot Studio's Microsoft Copilot harness, Microsoft states that billing covers *"using, building, testing, and evaluating agents"*, so authoring and evaluation consume credits rather than only production traffic. Budget the experiment, not just the deployment.
+**Meter 1: Copilot Credits (the Microsoft 365 & Power Platform side).** Pay-as-you-go at **$0.01 per credit**. This is what metered agent usage draws down for Copilot Chat, Cowork, and Copilot Studio scenarios. **One detail that catches pilots:** on Copilot Studio's **Microsoft Copilot harness** (formerly GitHub Copilot harness), billing covers *"using, building, testing, and evaluating agents"*, and M365 Copilot seat licenses do not waive that consumption. Budget the experiment, not just the deployment.
 
-**Meter 2: GitHub AI credits (the developer side).** Included monthly credit allowances pool at the billing entity across Copilot Business and Enterprise seats. **Code completions and next edit suggestions are not billed**, so the everyday inner loop is free at the margin; agent runs and premium requests are what draw down the pool.
+**Meter 2: GitHub AI Credits (the developer side).** Also **1 credit = $0.01** (replacing legacy PRUs on June 1, 2026, with legacy annual Pro/Pro+ subscriptions retaining PRUs until expiration). Copilot **Business** includes **1,900 pooled credits per assigned user per month**; **Enterprise** includes **3,900**. Code completions and next-edit suggestions are not billed against credits, and the promotional uplift **ended September 1, 2026**. Note that GitHub Agentic Autofix bills separately from a dedicated **Code Security AI Credits** budget plus Actions minutes.
 
-**Meter 3: Azure and Fabric (the platform side).** Pay-per-token by default, **Provisioned Throughput Units (PTU)** when you need predictable capacity and latency, **batch** when latency does not matter, and **priority processing** when it does. Sitting beside it: **Fabric Capacity Units (CUs)** for analytics-grounded workloads and **AAUs** for Azure SRE Agent. See [Quick Reference: The Five Wallets]({{ '/docs/quick-reference#billing-currencies-the-five-wallets' | relative_url }}) for the current rates and units.
+**Meter 3: Azure, Fabric, and Dataverse (the platform side).** Pay-per-token by default in Foundry, **Provisioned Throughput Units (PTU)** for predictable latency, **Azure Agent Units (AAUs)** for prebuilt Azure agents such as Azure SRE Agent (4 AAUs/agent-hour until deleted), **Fabric Capacity Units (CUs)** for analytics, and **Dataverse capacity** when operational tables and transcripts scale.
 
 Then model the shape of the demand:
 
-- **Predictable spend** - Included Copilot Chat for baseline pilots, Microsoft 365 Copilot per-user licensing when you need Graph grounding and in-app copilots, or Copilot Studio prepaid capacity packs for governed makers.
-- **Variable spend with guardrails** - Microsoft Foundry/Foundry Agent Service pay-per-token, Copilot Studio PAYG metering, with rate limits and budget alerts to control spikes.
+- **Predictable spend** - Free (included) Copilot Chat for baseline pilots, Microsoft 365 Copilot / E7 per-user licensing when you need Graph grounding and in-app copilots, or Copilot Studio prepaid capacity packs for governed makers.
+- **Variable spend with guardrails** - Microsoft Foundry pay-per-token, Copilot Studio PAYG metering, with spending policies, rate limits, and budget alerts to control spikes.
 - **Custom throttling** - M365 Agents SDK or Agent Framework solutions where you own auto-scaling and rate limiting.
-- **Zero marginal cost (Local)** - Foundry Local / Windows AI APIs for high-frequency, privacy-sensitive tasks where you trade cloud reasoning power for zero inference cost.
+- **Local compute trade-off (Edge / On-Device)** - Foundry Local or Windows ML shifts cost from cloud tokens to local hardware, lifecycle management, and distribution; it moves the bill rather than erasing it.
 
 #### Prepurchase: two vehicles, one queue
 
 {: .no_toc }
 
-Microsoft offers **two distinct prepurchase plans**, and people routinely mistake them for one: the **Copilot Credit Pre-Purchase Plan (CCCUs)** covers eligible Copilot Credit usage, while the **Microsoft Agent Prepurchase Plan (ACUs)** spans select services across Microsoft Foundry, Copilot Studio, Microsoft Fabric, and GitHub.[^p3plan][^copilotcreditp3]
+Microsoft offers **two distinct prepurchase plans**, and people routinely mistake them for one:[^p3plan][^copilotcreditp3]
 
-**The principle to remember: narrow benefits burn before broad benefits.** Microsoft's precedence rule is verbatim: *"Reservations always apply before prepurchase plans."* Foundry PTU Reservations and Fabric Capacity Reservations apply first, then the narrower Copilot Credit Prepurchase Plan, and finally the Microsoft Agent Prepurchase Plan (*"applied last to remaining AI usage across all platforms"*). Buy the broad plan to catch the spill, not to cover the core. Both carry fixed terms and non-refundable purchase rules; check the current terms in [Evaluation Criteria: Budget]({{ '/docs/evaluation-criteria#3-budget-assessment' | relative_url }}) before you commit.
+| | **Copilot Credit Pre-Purchase Plan** | **Microsoft Agent Prepurchase Plan** |
+| :--- | :--- | :--- |
+| Unit | **CCCU** (Copilot Credit CUs) | **ACU** (Agent CUs) |
+| Covers | Eligible Copilot Credit usage | Select services across **Microsoft Foundry, Microsoft Copilot Studio, Copilot Cowork, Microsoft Fabric, and GitHub** |
+| Value | 1 CCCU pays down US$1 of qualifying retail cost | 1 ACU pays down US$1 of qualifying retail cost, purchased at a tiered discount |
+
+**The precedence chain: this is the part that changes your forecast.** Microsoft states the rule verbatim: *"Reservations always apply before prepurchase plans."* The full order:
+
+1. Microsoft Foundry **PTU Reservations**
+2. Microsoft **Fabric Capacity Reservations**
+3. **Copilot Credit Prepurchase Plan**
+4. **Microsoft Agent Prepurchase Plan:** *"Applied last to remaining AI usage across all platforms."*
+
+**The principle to remember: narrow benefits burn before broad benefits.** Which means the broad plan is your safety net, not your first line of defense. Buy it to catch the spill, not to cover the core.
+
+{: .warning }
+> **Read the terms and the January 1, 2027 MCA-E cutoff before you commit.** Both plans are Azure Reservations with a **1-year term**, **auto-renew is ON by default**, and **all purchases are final**: no cancellation, exchange, split, or merge. Starting **January 1, 2027**, new purchases and renewals of both plans are restricted to EA and CSP customers, while **MCA-E** customers are directed to **AI Flex Plan**. See [Evaluation Criteria]({{ '/docs/evaluation-criteria#budget-assessment' | relative_url }}) for full wallet rules.
 
 {: .note }
-> See [Evaluation Criteria]({{ '/docs/evaluation-criteria#6-scale--performance-the-envelope' | relative_url }}) for capacity planning guidance and [Technologies]({{ '/docs/technologies' | relative_url }}) for service-specific quota references.
+> See [Evaluation Criteria]({{ '/docs/evaluation-criteria#scale--performance-the-envelope' | relative_url }}) for capacity planning guidance and [Technologies]({{ '/docs/technologies' | relative_url }}) for service-specific quota references.
 
 ---
 
@@ -578,24 +572,23 @@ Pair this with the risk tiers in Question 5. They are the same idea viewed from 
 
 Select a platform your organization can build and sustain.
 
-- **Information workers and business teams** - the App skill in Copilot Cowork, Copilot Code, and Copilot Studio apps, plus Power Apps vibe on the Power Platform side. What they need to bring is a clear description of the problem and a few answers they already know are right. The ownership they need has not changed: every app gets a named owner before its first share link, because builders move on and apps keep running.[^coworkapp][^cmroverview][^pavibe]
 - **Makers / fusion teams** - Copilot Studio, AI Builder, Power Apps Plan Designer (AI-assisted architecture).[^copilotstudio][^aibuilderoverview]
 - **Professional developers** - M365 Agents SDK, Microsoft Foundry, Agent Framework, Teams SDK, with full CI/CD ownership.[^declarativecomparison][^agentstoolkitoverview][^foundryoverview]
 - **AI/ML engineers** - Microsoft Foundry and Azure Machine Learning for custom models and evaluations.[^aiarchitecture]
 - **Integration architects** - Logic Apps, API Management, Power Automate for enterprise workflows and connector governance.[^logicappsoverview]
 
-Also name the operating model:
+Also name the operating model across process, runtime, and exception ownership:
 
 | Owner | Accountability |
 | :--- | :--- |
 | **Platform team** | Shared guardrails, identity, network, policy, observability, and approved patterns |
-| **Workload team** | Business outcome, domain data, user experience, testing, and day-to-day improvement |
+| **Workload & process owner** | Business outcome, domain data, write invariants, testing, and exception handling when the agent stops |
 | **AI CoE** | Standards, reusable assets, intake process, skills development, and advisory review |
 
 If nobody owns the agent after launch, you did not build a product. You created a liability with a chat interface.
 
 {: .tip }
-> The skills matrix in [Evaluation Criteria]({{ '/docs/evaluation-criteria#2-skills--resources-delivery-team' | relative_url }}) keeps the decision evidence-based.
+> The skills matrix in [Evaluation Criteria]({{ '/docs/evaluation-criteria#skills--resources-delivery-team' | relative_url }}) keeps the decision evidence-based.
 
 ---
 
@@ -603,14 +596,14 @@ If nobody owns the agent after launch, you did not build a product. You created 
 
 {: .no_toc }
 
-Determine whether the agent is purely reactive or must trigger events on its own.
+Separate three distinct patterns before picking a runtime: **user-started background work**, **event-triggered execution**, and **persistent agent identity**.
 
-- **Reactive with delegated execution** - M365 Copilot waits for a user prompt but can sustain background execution via **Copilot Cowork**, breaking complex tasks into plans that run with human checkpoints, or run user-defined **scheduled prompts**. Copilot Studio Declarative Agents remain prompt-initiated.[^m365reactive][^copilotstudioevent]
-- **Proactive capable** - Copilot Studio event triggers and workflows, **Foundry routines**, Azure Logic Apps agentic workflows, Microsoft Foundry/Foundry Agent Service integrations, and M365 Agents SDK listeners can respond to schedules, webhooks, or system alerts.[^logicappstrigger][^agentservicega]
-Declarative Agents are reactive by design; proactive workflows require routines, event triggers, or event-driven services.
+- **User-started background work** - M365 Copilot waits for a user prompt yet sustains multi-step delegated work via **Copilot Cowork (GA)** with human checkpoints. Microsoft 365 Declarative Agents remain user-prompt initiated.[^m365reactive]
+- **Event-triggered execution** - Copilot Studio autonomous triggers (GA on Standard harness using maker credentials; **Public Preview** on Microsoft Copilot harness), **Azure Logic Apps** agentic workflows, **Microsoft Foundry Agent Service**, **Microsoft Agent Framework**, and **Dataverse** business events respond to schedules, webhooks, record changes, or system alerts.[^logicappstrigger][^agentservicega][^copilotstudioevent]
+- **Persistent always-on identity** - **Copilot Autopilot** and **Copilot Studio Dedicated Agent Accounts** (**Frontier Preview**) carry independent agent accounts; check licensing and shared-memory isolation rules in [Technologies]({{ '/docs/technologies' | relative_url }}) before adopting them.
 
 {: .tip }
-> Use the automation sections in [Implementation Patterns]({{ '/docs/implementation-patterns#pattern-4-multi-channel-custom-engine-agent-with-m365-agents-sdk' | relative_url }}) to blueprint event-driven designs.
+> Use [Implementation Patterns]({{ '/docs/implementation-patterns' | relative_url }}) (Patterns 1, 4, 5, and 12) to blueprint event-driven and system-of-record designs.
 
 ---
 
@@ -619,63 +612,53 @@ Declarative Agents are reactive by design; proactive workflows require routines,
 These principles keep the framework durable as products rename or shift capabilities.
 
 - **Standardize first:** Favor open or widely adopted extensibility standards (today that means MCP) to avoid reimplementing the same integrations.
-- **Cloud-to-edge continuity:** Design so workloads can move between cloud, edge, and local runtime based on latency, data gravity, or cost - not vendor defaults.
+- **Cloud-to-edge continuity:** Design so workloads can move between cloud, edge, and local runtime based on latency, data gravity, or cost, not vendor defaults.
 - **Composability over monoliths:** Build small, specialized agents that can delegate or coordinate (A2A/connected agents) instead of a single brittle mega-agent.
-- **Integrated security by design:** Pick platforms with identity, network boundary, content safety, and auditability built in-do not bolt them on later.
+- **Integrated security by design:** Pick platforms with identity, network boundary, content safety, and auditability built in; do not bolt them on later.
 - **Unify the data estate:** Keep operational, analytical, and search data coherent to simplify grounding, evaluations, and governance.
 
 ---
 
-[^uxguidance]: *Creating a dynamic UX: guidance for generative AI applications*, Microsoft Learn. Updated 2024-09-26 (ISV-scoped, currency-flagged). [https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance)
-[^standardsetup]: *Built-in enterprise readiness with standard agent setup*, Microsoft Learn. Updated 2026-02-27. [https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup)
-[^aiagentadoption]: *AI agent adoption*, Microsoft Learn. Updated 2025-12-03. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/)
-[^whennotagents]: *Business strategy plan: When not to use AI agents*, Microsoft Learn. Updated 2025-12-05. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan#when-not-to-use-ai-agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan#when-not-to-use-ai-agents)
-[^transcriptcontrols]: *Control transcript access and retention*, Microsoft Learn. Updated 2025-11-10. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls)
-[^copilotcalls]: *Manage Microsoft 365 Copilot in Teams calls*, Microsoft Learn. Updated 2025-07-01. [https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-calling-transcription](https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-calling-transcription)
-[^m365admin]: *Microsoft 365 Admin agent*, Microsoft Learn. Updated 2026-07-09. [https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-ai-admin-agent](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-ai-admin-agent)
-[^agentflows]: *Agent flows in Microsoft Copilot Studio FAQ*, Microsoft Learn. Updated 2025-04-14. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-faqs](https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-faqs)
-[^humanreview]: *Use your prompt in Power Automate*, Microsoft Learn. Updated 2026-01-14. [https://learn.microsoft.com/en-us/ai-builder/use-a-custom-prompt-in-flow](https://learn.microsoft.com/en-us/ai-builder/use-a-custom-prompt-in-flow)
-[^aifoundrytrace]: *Set up tracing in Microsoft Foundry (preview)*, Microsoft Learn. Updated 2026-03-27. [https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup)
-[^agentssdk]: *Create and deploy an agent with Microsoft 365 Agents SDK*, Microsoft Learn. Updated 2025-09-23. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)
-[^copilotstudio]: *Copilot Studio overview*, Microsoft Learn. Updated 2026-02-09. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)
-[^aibuilderoverview]: *Overview of AI Builder*, Microsoft Learn. Updated 2026-01-14. [https://learn.microsoft.com/en-us/ai-builder/overview](https://learn.microsoft.com/en-us/ai-builder/overview)
-[^declarativecomparison]: *Choose the right tool to build your Declarative Agent*, Microsoft Learn. Updated 2026-02-04. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-tool-comparison](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-tool-comparison)
-[^agentstoolkitoverview]: *Microsoft 365 Agents Toolkit Overview*, Microsoft Learn. Updated 2025-09-03. [https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals)
-[^foundryoverview]: *What is Microsoft Foundry?*, Microsoft Learn. Updated 2026-03-13. [https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry)
-[^aiarchitecture]: *AI architecture design*, Microsoft Learn. Updated 2026-01-13. [https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started)
-[^logicappsoverview]: *What is Azure Logic Apps?*, Microsoft Learn. Updated 2025-09-11. [https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview)
-[^m365reactive]: *Privacy and protections*, Microsoft Learn. Updated 2026-03-03. [https://learn.microsoft.com/en-us/copilot/privacy-and-protections](https://learn.microsoft.com/en-us/copilot/privacy-and-protections)
-[^logicappstrigger]: *Agentic workflows and the agent loop in Azure Logic Apps*, Microsoft Learn. Updated 2026-02-19. Consumption is explicitly in preview; Standard carries no preview banner on the agent loop, though some Standard capabilities (e.g. using an LLM API) are marked preview. [https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts)
+[^uxguidance]: *Creating a dynamic UX: guidance for generative AI applications*, Microsoft Learn. Updated 2024-09-26 (currency-flagged). [https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance)
+[^standardsetup]: *Built-in enterprise readiness with standard agent setup*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup)
+[^aiagentadoption]: *AI agent adoption (Cloud Adoption Framework)*, Microsoft Learn. Consolidated November 2026 into Organizational readiness, Architecture and governance, and Operational standards. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy)
+[^whennotagents]: *CAF: When should we use AI agents?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents)
+[^transcriptcontrols]: *Control transcript access and retention*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls) · *Microsoft Purview for Copilot Studio*: [https://learn.microsoft.com/en-us/purview/ai-copilot-studio](https://learn.microsoft.com/en-us/purview/ai-copilot-studio)
+[^m365admin]: *Copilot in Microsoft 365 admin centers*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-for-microsoft-365-admin](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-for-microsoft-365-admin)
+[^agentflows]: *Agent flows in Microsoft Copilot Studio FAQ*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-faqs](https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-faqs)
+[^humanreview]: *Use your prompt in Power Automate*, Microsoft Learn. [https://learn.microsoft.com/en-us/ai-builder/use-a-custom-prompt-in-flow](https://learn.microsoft.com/en-us/ai-builder/use-a-custom-prompt-in-flow)
+[^aifoundrytrace]: *Set up tracing in Microsoft Foundry*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-setup)
+[^agentssdk]: *Create and deploy an agent with Microsoft 365 Agents SDK*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)
+[^copilotstudio]: *Copilot Studio overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)
+[^aibuilderoverview]: *Overview of AI Builder*, Microsoft Learn. [https://learn.microsoft.com/en-us/ai-builder/overview](https://learn.microsoft.com/en-us/ai-builder/overview)
+[^declarativecomparison]: *Choose the right plugin and agent development tools*, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools](https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools)
+[^agentstoolkitoverview]: *Microsoft 365 Agents Toolkit Overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals)
+[^foundryoverview]: *What is Microsoft Foundry?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry)
+[^aiarchitecture]: *AI architecture design*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/architecture/ai-ml/](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/)
+[^logicappsoverview]: *What is Azure Logic Apps?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview)
+[^m365reactive]: *Privacy and protections*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections](https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections)
+[^logicappstrigger]: *Agentic workflows and the agent loop in Azure Logic Apps*, Microsoft Learn. Consumption is explicitly in preview; Standard carries no preview banner on the agent loop itself, while specific Standard capabilities are marked preview. [https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts)
 [^cpsteams]: *Get started with Copilot Studio for Teams*, Microsoft Learn. Classic chatbot creation retirement and Teams-plan maker scope. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started-teams](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started-teams)
-[^agentservicega]: *What is Microsoft Foundry Agent Service?*, Microsoft Learn. Updated 2026-03-25. [https://learn.microsoft.com/en-us/azure/foundry/agents/overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
-[^copilotstudioevent]: *Event triggers in Copilot Studio*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about)
+[^agentservicega]: *What is Microsoft Foundry Agent Service?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
+[^copilotstudioevent]: *Add event triggers in Microsoft Copilot Studio*, Microsoft Learn. Standard autonomous triggers GA; Microsoft Copilot harness event triggers Preview. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event)
 [^agui-overview]: *AG-UI integration with Agent Framework*, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/)
-[^copilotforall]: *Overview of Microsoft 365 Copilot Chat*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/overview](https://learn.microsoft.com/en-us/copilot/overview)
-[^copilot-licensing]: *License options for Microsoft 365 Copilot*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing#microsoft-copilot-chat](https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing#microsoft-copilot-chat)
-[^capabilityenvisioning]: *Choosing an approach with Capability Envisioning*, Microsoft Learn. Updated 2025-01-16 (ISV-scoped, currency-flagged). [https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning)
-[^cafaiadoption]: *AI adoption (CAF)*, Microsoft Learn. Updated 2026-01-07. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy)
-[^cafaiarch]: *CAF AI PaaS architectures*, Microsoft Learn. Updated 2025-12-03. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures)
+[^copilotforall]: *Overview of Microsoft 365 Copilot Chat*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/plan/copilot-overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview)
+[^copilot-licensing]: *License options for Microsoft 365 Copilot*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing#microsoft-365-copilot-chat](https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing#microsoft-365-copilot-chat)
+[^capabilityenvisioning]: *Choosing an approach with Capability Envisioning*, Microsoft Learn. Updated 2025-01-16 (currency-flagged); ISV-scoped. [https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning)
+[^cafaiadoption]: *AI adoption (CAF)*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/)
+[^cafaiarch]: *CAF AI PaaS architectures*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures)
 [^raistandard]: *Microsoft Responsible AI*: principles and approach. [https://aka.ms/RAI](https://aka.ms/RAI) · *Responsible AI policies (CAF)*: [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/responsible-ai-policies](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/responsible-ai-policies) · *Microsoft AI principles and approach*: [https://www.microsoft.com/en-us/ai/principles-and-approach](https://www.microsoft.com/en-us/ai/principles-and-approach)
-[^m365adoption]: *Microsoft 365 Copilot adoption guide*, Microsoft Learn. Updated 2026-03-24. [https://learn.microsoft.com/en-us/microsoft-365/copilot/enablement-resources](https://learn.microsoft.com/en-us/microsoft-365/copilot/enablement-resources)
-[^p3plan]: *Optimize Microsoft Foundry and Copilot Credit costs with Microsoft Agent pre-purchase plan*, Microsoft Learn. Updated 2026-07-17. [https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase)
-[^copilotcreditp3]: *Copilot Credit Pre-Purchase Plan*, Microsoft Learn. Updated 2026-07-17. [https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3)
-[^extensibilityoverview]: *Extend Microsoft 365 Copilot: agents overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview)
-[^planningguide]: *Microsoft 365 Copilot extensibility planning guide*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/planning-guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/planning-guide)
+[^m365adoption]: *Microsoft 365 Copilot adoption and enablement resources*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources](https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources)
+[^p3plan]: *Optimize Microsoft Foundry and Copilot Credit costs with Microsoft Agent pre-purchase plan*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase)
+[^copilotcreditp3]: *Copilot Credit Pre-Purchase Plan*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3)
+[^extensibilityoverview]: *Microsoft 365 Copilot agents overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/agents-overview](https://learn.microsoft.com/en-us/plugins/agents-overview)
+[^planningguide]: *Plan your plugin and agent extensibility*, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/planning-guide](https://learn.microsoft.com/en-us/plugins/planning-guide)
 [^m365agentsadmin]: *Microsoft 365 agents admin guide*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide)
-[^agentregistry]: *Agent Registry in the Microsoft 365 admin center*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview)
-[^entraagentid]: *What is Microsoft Entra Agent ID?*, Microsoft Learn. *"Agent ID is available for all Microsoft Entra customers."* [https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id) · *What's new in Microsoft Entra Agent ID*: *"Microsoft Entra Agent ID is now generally available."* [https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id)
+[^agentregistry]: *Agent Registry overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview)
+[^entraagentid]: *What is Microsoft Entra Agent ID?*, Microsoft Learn. [https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id) · *What's new in Microsoft Entra Agent ID*: [https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id)
 [^agent365]: *Microsoft Agent 365 overview*, Microsoft Learn. GA 2026-05-01. [https://learn.microsoft.com/en-us/microsoft-agent-365/overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview)
 [^governrisk]: *Govern agents by risk*, Microsoft Learn (Agentic Center of Excellence). [https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk](https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk)
-[^foundryworkflowsretire]: *Microsoft Foundry workflows*, Microsoft Learn. Retirement notice and migration guide. [https://learn.microsoft.com/en-us/azure/foundry/](https://learn.microsoft.com/en-us/azure/foundry/)
-[^copilotcode]: *Copilot Code overview (Frontier)*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/code/overview](https://learn.microsoft.com/en-us/copilot/code/overview) · *Introducing the new Copilot with Home, Code and Autopilot*, Official Microsoft Blog, 2026-09-25. [https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/)
-[^coworkapp]: *Use Copilot Cowork*, section "Build apps with the App skill (Frontier)", Microsoft Learn. Updated 2026-09-14. [https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/use-cowork](https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/use-cowork)
-[^mcsapps]: *Apps overview (preview)*, Microsoft Copilot Studio, Microsoft Learn. Accessed 2026-09-25. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview)
-[^cmroverview]: *What is Copilot Managed Runtime (preview)*, Microsoft Learn. Prerelease documentation, accessed 2026-09-25. [https://learn.microsoft.com/en-us/microsoft-365/managed-apps/](https://learn.microsoft.com/en-us/microsoft-365/managed-apps/)
-[^cmrgovernance]: *Copilot Managed Runtime default governance settings (preview)*, Microsoft Learn. Accessed 2026-09-25. For an existing environment group with no advanced connector policy and *Advanced connector policies only* turned on, the page says: "Data policies are ignored. Without an ACP, connectors aren't restricted." [https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance)
-[^cmrdeveloper]: *Microsoft Copilot Managed Runtime SDK overview (preview)*, Microsoft Learn. Updated 2026-09-25. [https://learn.microsoft.com/en-us/microsoft-365/managed-apps/developer/](https://learn.microsoft.com/en-us/microsoft-365/managed-apps/developer/)
-[^cmrsecurity]: *Manage security and compliance for Copilot Managed Runtime (preview)*, Microsoft Learn. Updated 2026-09-25. The auditing table lists "Git push / code change" as "Not audited". [https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/security-compliance](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/security-compliance)
-[^pavibe]: *Overview of the new Power Apps vibe experience (preview)*, Microsoft Learn. Prerelease documentation, updated 2026-09-08. Its banner reads: "App building is now available in Copilot Cowork and will soon roll out to Microsoft Copilot Studio. We recommend using these experiences moving forward." [https://learn.microsoft.com/en-us/power-apps/vibe/overview](https://learn.microsoft.com/en-us/power-apps/vibe/overview)
-[^pavibeconvert]: *Convert a vibe app to a code app*, Microsoft Learn. Updated 2026-09-04. "Converting a vibe app creates a new code app. The code app is disconnected from the original plan." [https://learn.microsoft.com/en-us/power-apps/vibe/convert-vibe-to-code](https://learn.microsoft.com/en-us/power-apps/vibe/convert-vibe-to-code)
+[^foundryworkflowsretire]: *Build a workflow in Microsoft Foundry*, Microsoft Learn. Retirement notice (December 1, 2026) and migration paths. [https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow)
 
 ## Phase 3: Scenario-Specific Selection
 
@@ -779,12 +762,12 @@ Prefer platforms and connectors that support open/interoperable patterns (e.g., 
 
 **Predictable Per-User:**
 
-- M365 Copilot add-on (requires eligible base license; web-based Copilot Chat is included)[^copilot-licensing]
+- M365 Copilot add-on ($30/user/month, requires eligible base license; web-based Copilot Chat is included)[^copilot-licensing]
 
 **Usage-Based (No upfront commitment):**
 
-- Copilot Studio Pay-As-You-Go (Copilot Credits)
-- Microsoft Foundry (pay-per-token)
+- Copilot Studio Pay-As-You-Go ($0.01/Copilot Credit)
+- Microsoft Foundry (serverless, pay-per-token)
 
 **Prepaid Capacity:**
 
@@ -795,6 +778,7 @@ Prefer platforms and connectors that support open/interoperable patterns (e.g., 
 
 - **Copilot Credit Pre-Purchase Plan:** CCCUs against eligible Copilot Credit usage[^copilotcreditp3]
 - **Microsoft Agent Prepurchase Plan:** ACUs against select services across Microsoft Foundry, Copilot Studio, Microsoft Fabric, and GitHub[^p3plan]
+- Tiered pricing with volume discounts; 1-year term; auto-renew ON by default; **all purchases final**
 - Remember the precedence: *"Reservations always apply before prepurchase plans"* (see Question 6)
 
 **Azure Consumption:**
@@ -812,22 +796,22 @@ Prefer platforms and connectors that support open/interoperable patterns (e.g., 
 
 {: .no_toc }
 
-**Need Enterprise Connectors?**
+**Need Enterprise Connectors (1,400+)?**
 
 - **Azure Logic Apps** (cloud + on-premises, MCP server, agentic workflows)
 
-**Need Power Platform Connectors?**
+**Need Power Platform Connectors (1,000+)?**
 
 - **Copilot Studio** + **Power Automate** (Cloud Flows or Agent Flows)
 
 **Need Document Processing?**
 
 - **AI Builder** (Power Platform scenarios)
-- **Azure Document Intelligence** or **Azure AI Content Understanding** (custom/multimodal scenarios)
+- **Azure Document Intelligence** (custom/advanced scenarios)
 
 **Need Multi-Channel Deployment?**
 
-- **M365 Agents SDK** (Web, Mobile, SMS, WhatsApp, Teams, M365 Copilot)
+- **M365 Agents SDK** (10+ channels: Web, Mobile, SMS, WhatsApp, Teams, M365 Copilot)
 - **Copilot Studio** (M365 + custom channels)
 
 {: .note }
@@ -846,15 +830,18 @@ Prefer platforms and connectors that support open/interoperable patterns (e.g., 
 
 **Need Multi-Agent Collaboration?**
 
-- **Foundry Agent Service** (A2A endpoint and tool for lightweight direct delegation; not deterministic workflow orchestration)
-- **Copilot Studio** (A2A and connected agents across Studio, Foundry, A2A, and M365 Agents SDK; check per-feature status in the reference layer)
-- **Agent Framework** (Sequential, Concurrent, Handoff, Group Chat, and Magentic patterns)
+- **Foundry Agent Service** (Prompt inbound A2A v1.0 GA; v0.3 Preview; Hosted A2A single-turn constraints and conflicting rollout status; lightweight direct delegation, not deterministic workflow orchestration)
+- **Copilot Studio.** **Microsoft Copilot harness** (formerly GitHub Copilot harness) and **Customer Conversation harness** are GA (check live changelogs for lagging Preview tags), while Standard-to-Microsoft-Copilot upgrade copy, inbound MCP/A2A publishing, and connected Foundry agents carry explicit **Preview** boundaries. Check [Technologies]({{ '/docs/technologies#copilot-studio' | relative_url }}) for the exact harness matrix before committing.
+- **Agent Framework** (GA for .NET and Python; Go Public Preview; Durable Task Extension GA; Handoff/Magentic/Workflow graph patterns)
 
 **Need Workflow Automation + AI?**
 
-- **Azure Logic Apps agentic workflows** (the **agent loop**; autonomous/conversational, MCP server)[^logicappstrigger]
-- **Copilot Studio Agent Flows and Workflows** (native flows and workflows in Studio)
-- **Power Automate Cloud Flows** (long-running connector automation)
+- **Azure Logic Apps agentic workflows** (the **agent loop**; autonomous/conversational, MCP server)
+- **Copilot Studio Agent Flows** (native flows in Studio)
+- **Power Automate Cloud Flows** (1,000+ connectors, long-running)
+
+{: .warning }
+> **Status, stated precisely.** **Consumption** agentic workflows are **explicitly in preview**. Microsoft's banner reads *"Consumption agentic workflows capability is in preview and is subject to the Supplemental Terms of Use for Microsoft Azure Previews."* **Standard** carries **no preview banner on the agent loop itself**, though specific Standard capabilities (such as using an LLM API) *are* marked preview. Note the careful wording: no preview banner is not the same as a GA statement, and Microsoft has not made one here. Check the current status for the exact capability you need.[^logicappstrigger]
 
 {: .note }
 > **Cross-reference:** [Feature Comparison]({{ '/docs/feature-comparison' | relative_url }}) - Workflow Orchestration Platform Comparison
@@ -869,7 +856,7 @@ Selection is only half the decision. Before you finalize, confirm you can **adop
 
 - **CAF AI adoption:** Ensure you can execute Strategy → Plan → Ready → Govern → Secure → Manage for the chosen platform.[^cafaiadoption]
 - **Architecture baselines:** Start from proven AI architectures and design guides before custom designs.[^cafaiarch][^aiarchitecture]
-- **Agent lifecycle:** If you're building agents, align to CAF's four phases: **Plan for agents → Govern & secure agents → Build agents → Manage agents**.[^aiagentadoption]
+- **Agent lifecycle:** Align to CAF's three-branch AI agent adoption model (**Organizational readiness**, **Architecture and governance**, and **Operational standards**) and the [Microsoft Agents Hub](https://learn.microsoft.com/en-us/agents/) journey (**Plan → Implement → Adopt → Manage → Improve**).[^aiagentadoption]
 - **Responsible AI:** Validate the full lifecycle against Microsoft's six Responsible AI principles (Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, and Accountability) and your own CAF responsible AI policies.[^raistandard]
 - **Change management:** If Microsoft 365 Copilot is part of the rollout, align to adoption and readiness guidance.[^m365adoption]
 
@@ -892,11 +879,9 @@ After applying all criteria, document your selection:
 - **Budget Model:** [Per-user/Usage/Consumption + constraints]
 - **Integration Needs:** [Key connectors/systems required]
 - **Orchestration Requirements:** [Checkpointing/Multi-agent/Workflows]
-- **Harness Chosen (if Copilot Studio):** [Standard, GitHub Copilot, or Copilot chat, and why the simpler one failed]
-- **Lifecycle Checked:** [Verified status and retirement horizon in [Quick Reference]({{ '/docs/quick-reference#lifecycle-status-quick-reference' | relative_url }})]
 
 
-**Architecture Pattern:** [Reference [Implementation Patterns]({{ '/docs/implementation-patterns' | relative_url }}) Pattern 1-5]
+**Architecture Pattern:** [Reference [Implementation Patterns]({{ '/docs/implementation-patterns' | relative_url }}) Patterns 1-12]
 
 **Trade-offs Accepted:** [What you're giving up, reference [Evaluation Criteria]({{ '/docs/evaluation-criteria' | relative_url }})]
 
@@ -904,9 +889,10 @@ After applying all criteria, document your selection:
 
 ---
 
-## Phase 4: Operate, Govern Continuously, and Retire
+## Operational Follow-Through: Govern Continuously and Retire
+{: #phase-4-operate-govern-continuously-and-retire }
 
-Selection is the start of the job, not the end. Governance is not a gate you pass once. It is the nightly service. Treat the running estate the way an air traffic controller treats a sky full of planes: every agent on the board, named, owned, and watched.
+The three selection phases get you into production. Governance is not a fourth selection gate; it is the nightly service that starts the day you ship. Treat the running estate the way an air traffic controller treats a sky full of planes: every agent on the board, named, owned, and watched.
 
 - **One board, one control plane:** Keep every agent in a single inventory or registry. No shadow deployments.
 - **One identity per agent:** Actions must be attributable. Bind each agent to a distinct identity and owner.
@@ -922,14 +908,41 @@ An agent you cannot see, attribute, or switch off is not in production. It is ju
 
 **Nothing forces an architecture decision like a date.**
 
-You can argue about the elegant option for two quarters. You cannot argue with a retirement notice. Every framework on this page helps you choose well, but the calendar is what makes you choose *at all*, and it is the most reliably ignored artifact in enterprise AI planning. Put the dates in the same place you keep certificate expiries, because that is exactly what they are.
+You can argue about the elegant option for two quarters. You cannot argue with a retirement notice. Every framework on this page helps you choose well, but the calendar is what makes you choose *at all*, and it is the most reliably ignored artifact in enterprise AI planning. Print it. Put the dates in the same place you keep certificate expiries, because that is exactly what they are.
 
 **The Analogy: The Tide Table.** The tide is not negotiating with you. It is published, it is precise, and the only question is whether your boat is where it needs to be when the water moves.
 
-The canonical, maintained schedule of passed and upcoming retirements lives in **[Quick Reference: Lifecycle Status]({{ '/docs/quick-reference#lifecycle-status-quick-reference' | relative_url }})**. Check it before you commit to a surface and before you renew a budget, including rolling model-version retirements and the two nearest architectural cutoffs:
+| Date | What happens | Your move |
+| :--- | :--- | :--- |
+| ~~2025-11-10~~ *(passed)* | **GitHub App-based Copilot Extensions deprecated.** Client-side VS Code Copilot Extensions remain fully supported. | Migrate App-based extensions to **MCP servers** |
+| ~~June 2026~~ *(passed)* | **Copilot Studio for Teams: classic chatbot creation retired.** Makers on a Teams plan redirect to the Copilot Studio web app; standalone subscriptions are unaffected. | Build in the Copilot Studio web app[^cpsteams] |
+| ~~2026-07-30 / 07-31~~ *(passed)* | **GitHub Models retired** (July 30); **Restricted SharePoint Search** blocked new enablements (July 31). | Move inference to **Microsoft Foundry**; use **Restricted Content Discovery** in SharePoint |
+| ~~2026-08-26 / 08-31~~ *(passed)* | **Assistants API** and **`azure-ai-inference`** retired (Aug 26); **GitHub Spark** workbench retired (Aug 31). | Migrate to **Foundry Agents v2 / Responses API** ([Pattern 11]({{ '/docs/implementation-patterns#pattern-11-responses-api-migration-assistants--agents' | relative_url }})); check Spark apps for retired `llm()` calls |
+| ~~2026-09-01~~ *(passed)* | **GitHub AI Credits promotion ended.** Business returned to **1,900** and Enterprise to **3,900** pooled credits/assigned license/month. | Budget against standing pooled allowances, not promotional rates |
+| ~~2026-10-14 / 10-15 / 10-23~~ *(passed)* | **On Your Data** and **stored completions** retired (Oct 14 to 15); new **Copilot Studio WhatsApp via ACS** connections ended (Oct 23). | Move retrieval to **Foundry IQ** ([Pattern 10]({{ '/docs/implementation-patterns#pattern-10-foundry-iq-grounded-agent' | relative_url }})); use supported channels |
+| ~~2026-11-01 / 11-06~~ *(passed)* | Legacy **AI Builder credit** add-on renewals ended (Nov 1); legacy Foundry **`FabricTool`** deprecated (Nov 6). | Transition Power Platform AI capacity to **Copilot Credits**; move Foundry Fabric links to **`FabricIQPreviewTool` (Preview)** or direct MCP |
+| **2026-12-01** *(urgent)* | **Microsoft Foundry Workflows (Preview) retires.** Visual designer and in-portal execution end. | Export YAML now; pick a migration path below |
+| **2026-12-31** | Legacy Power Platform-backed **Copilot scheduled prompts** stop running. | Recreate as **Microsoft 365 scheduled tasks** |
+| **2027-01-01 / 01-15 / 01-27 / 01-31** | **MCA-E** new purchases/renewals of Agent Prepurchase Plan and Copilot Credit P3 end (Jan 1); legacy **APIM `AIGateway` SKU** retires (Jan 15); preview **Model Router** versions retire (Jan 27); legacy **Fabric IQ ontology** experience retires (Jan 31). | Move MCA-E commitments to **AI Flex Plan**; migrate to standard APIM, GA Model Router, and current Fabric IQ |
+| **2027-02 / 03-01** | **Power BI Q&A** retires (Feb 2027); **Teams agent file-permission manifest** updates become mandatory (Mar 1, 2027). | Move Q&A workloads to **Fabric Data Agents**; update Teams agent manifests |
+| **2027-03-31** | **Classic Foundry Agents (v1)** retire, and **Azure Cache for Redis Enterprise and Enterprise Flash** retire (disabled 2027-04-01). | Migrate Classic Agents to **Foundry Agents v2 / Responses API**; move Redis to **Azure Managed Redis (GA)** |
+| **2028-09-30** | **Azure Cache for Redis Basic, Standard, and Premium** retire (disabled 2028-10-01). | Move to **Azure Managed Redis (GA)** |
 
-- **Foundry "Microsoft Fabric" tool for data agents:** stops being supported **November 6, 2026**; migrate Foundry agents to the **Fabric IQ (OneLake Catalog) tool**.
-- **Microsoft Foundry Workflows:** retires **December 1, 2026**; visual designer and in-portal execution stop, while exported YAML remains executable on Hosted Agents.[^foundryworkflowsretire] Move new work by role: **Microsoft Agent Framework** for code-first graphs, **Azure Logic Apps** when you want to keep a visual designer for business processes, and **agent-to-agent (A2A)** for lightweight handoffs.
+On orchestration SDKs: **AutoGen was archived on November 20, 2026** (an archival, not a hosted-service cutoff), while **Semantic Kernel** remains active with no announced sunset date. Both point forward to **Microsoft Agent Framework** (GA for .NET and Python; Public Preview for Go).
+
+### The Foundry Workflows retirement, in Microsoft's words
+
+{: .no_toc }
+
+> *"Microsoft Foundry is retiring workflows on December 1, 2026. If you're looking to build new workflows, use Microsoft Agent Framework. To migrate existing workflows, see the Migration guide section of this article for all supported paths."*[^foundryworkflowsretire]
+
+Three supported paths, and the right one depends on what you were actually using the visual designer *for*. That is a Question 4 answer, not a migration answer:
+
+- **Microsoft Agent Framework:** the recommended path for code-first graphs (verify language-adapter and tool parity when importing exported YAML).
+- **Azure Logic Apps:** the path that keeps a visual designer, aimed at business-process automation. Microsoft's term for the capability is **agentic workflows**, built around an **agent loop**. Mind the status before you commit a migration to it: Consumption agentic workflows are explicitly in preview, and Standard carries no preview banner on the agent loop itself while some Standard capabilities are still marked preview.[^logicappstrigger]
+- **Agent-to-agent (A2A):** the lightweight path when all you needed was a handoff between agents.
+
+One detail worth knowing before you panic: **exported YAML definitions can still run through the documented Hosted Agent route** where compatible, while the visual designer and in-portal execution end on December 1. The logic survives; the canvas does not.
 
 ---
 

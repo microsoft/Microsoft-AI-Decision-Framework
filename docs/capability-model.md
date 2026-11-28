@@ -18,14 +18,12 @@ The flow is always the same: **Outcomes → Behaviors → Platforms.** Who benef
 
 **How to use this page:**
 
-1. Start with **outcomes** - name which AI conversation you are in (The 3 AI Buckets), even if all three start in the same app.
-2. Pass the **checkpoint** - verify AI is even the right tool.
-3. Define **behavior** - describe what the agent does before you name a product (The Coin & the Five Design Axes).
-4. Climb the **Ladder** - stay inside the one bucket you named in step 1, and stop on the lowest rung that solves the problem.
-5. Map to **building blocks**: match behaviors to Capability Groupings and the Microsoft IQ layers.
-6. Choose your **build path** - pick the right plane of the New Full Stack.
+1. Start with **outcomes**: name which AI conversation you are in (The 3 AI Buckets).
+2. Pass the **checkpoint**: verify AI is even the right tool.
+3. Define **behavior**: describe what the agent does before you name a product (The Coin and the Five Design Axes).
+4. Climb the **Ladder**: stay inside the one bucket you named in step 1, and stop on the lowest rung that solves the problem.
 
-For a detailed intake workflow, see [Decision Framework]({{ '/docs/decision-framework' | relative_url }}).
+Once you have a clear behavior brief, the next chapter ([Microsoft AI Stack]({{ '/docs/ai-stack' | relative_url }})) maps it onto Microsoft's building blocks and the five planes of the stack. For a detailed intake workflow, see [Decision Framework]({{ '/docs/decision-framework' | relative_url }}).
 
 ## Table of contents
 {: .no_toc .text-delta }
@@ -43,7 +41,7 @@ Start by naming **who benefits and how**. This keeps early conversations grounde
 | :--- | :--- | :--- |
 | **AI for You** | Tools for all users in the enterprise | Helps people do *their* work with Microsoft 365 Copilot, app copilots, and governed personal productivity agents. |
 | **AI as a Product or Feature** | AI built into your apps or agents | AI becomes part of what your organization ships: custom agents, embedded features, RAG, semantic search, image generation, knowledge graphs, or business workflows. |
-| **AI for Your Codebase** | AI that helps build software | AI helps build, refactor, review, test, document, and modernize software, whether the builder writes the code or describes the app. The output may or may not contain AI features. |
+| **AI for Your Codebase** | AI inside the developer workflow | AI helps build, refactor, review, test, document, and modernize software. The output may or may not contain AI features. |
 
 **These are not stages, and nobody graduates.** The buckets are three different conversations, not three rungs. A team can live in *AI for You* forever and never ship a line of AI code. An engineering org can go hard at *AI for Your Codebase* for a year while shipping a product that contains no AI at all. Most large organizations are having all three conversations simultaneously: in different rooms, on different budgets, under different governance, often without realizing the other two are happening.
 
@@ -67,39 +65,13 @@ Now move it to work. A bucket error doesn't announce itself at kickoff either. I
 
 The bucket is the filter you set before you hit play. Set it wrong and you inherit the wrong assumptions, the wrong governance model, and the wrong advice. You'll believe all three, because every one of them is correct for somebody else.
 
-### Where the Buckets Meet
-
-**The buckets separate decisions. They were never meant to separate people.** Nobody walks up to AI holding a bucket. They bring an ask: *answer this*, *handle this for me*, *keep an eye on this*, *build us something*. The framework sorts those asks into three conversations because each lands on a different budget, under different governance, with a different person answering for it. That sorting helps whoever approves the work, at the expense of whoever has the question.
-
-Each ask used to live in its own tool, with its own learning curve. Getting past the chat window meant knowing the product catalog, so most people stopped there and the bigger value stayed unopened. Designers call that a discoverability problem, and more capability doesn't fix it.
-
-[Microsoft's Copilot app]({{ '/docs/technologies#the-new-copilot-app-september-2026-read-the-status-column-first' | relative_url }}) starts from the ask instead of the catalog. Home takes *answer this* and *handle this for me*, even a whole RFP response, handed back finished. *Build us something* goes to Code, which turns a team's good idea into an app they can share, one that can live inside the tenant under IT's governance. Whoever had the idea never has to read a line of code. *Keep an eye on this* belongs to Autopilot, which *"keeps working even when you're not."* Microsoft's stated direction goes further: *"you won't need to choose a mode"*.
-
-Behind the screen, the platform converges too. Copilot Studio builds apps beside agents and workflows, so *AI as a Product or Feature* and *AI for Your Codebase* can start in one studio. IT sees the apps where it already sees its agents: *"Every app appears in the Microsoft 365 admin center, so admins know what exists and who owns it"*.
-
-Going between asking, handing off, and building used to mean changing tools and learning each one. Putting them in one app takes away the hunt for the right tool, which is exactly where people used to stop.
-
-The buckets don't disappear. They move behind the screen. When *answer this* becomes *build us something*, the app can look the same while everything the buckets sort changes: the cost, the controls, and who answers for the result. The asker no longer needs to know which tool to open, but the organization still has to know what it signed for. **Even when the app picks the episode, it can't pick your governance model.**
-
-### Everyone Has a Codebase Now
-
-**Who counts as a developer once anyone can describe an app?** Follow *build us something* past the demo. An operations lead needs a tracker that IT can't get to this year, so she describes it to an AI assistant and has a working version by the afternoon. She hasn't become a developer. She has become the owner of software her colleagues will depend on.
-
-That makes it an *AI for Your Codebase* conversation: the AI is helping make software, and the tracker may contain no AI at all. If it also calls a model while it runs, open *AI as a Product or Feature* alongside it. One app, two conversations. Nobody graduates between them.
-
-**The Spreadsheet Precedent.** Spreadsheets already showed what happens when a homemade tool turns critical before anyone agrees who checks it. JPMorgan's task force report on its 2012 London Whale losses describes a risk model run through *"a series of Excel spreadsheets"*, filled in by copy and paste, where one step *"divided by their sum instead of their average"*.
-
-Gartner's 2009 definition put the *citizen developer* *"outside of the scope of enterprise IT and its governance"*. Today's builder can start inside it. That changes where the app lives, not who answers for it.
-
-**Building got cheap. Owning didn't.** Before the first share link, name an owner who will still answer for the app in a year. Test its rules against answers you already know. Check who can see and change what, and get a technical review of whatever the builder can't assess. Then decide who inherits it, and what retires it.
-
 ### The Ladder: Where Each Bucket Goes Next
 
 Naming your bucket tells you *which conversation* you are in. It does not tell you *how far to walk*. That's the second half of the model, and it's the half most frameworks skip.
 
-**The Concept.** Microsoft's own documentation encodes a buy-before-build escalation. The extensibility overview puts it plainly: *"A wide range of agents built by Microsoft and Microsoft partners are available… You can deploy these agents as-is or further customize them by incorporating your organization's knowledge and business logic,"* and only *"if a prebuilt agent doesn't meet your needs, you can build your own agent from a template or design something from scratch."* The planning guide is blunter still: *"When Copilot itself doesn't fully address your organization's requirements out-of-the-box, consider building an agent."*
+**The Concept.** Microsoft's own documentation encodes a buy-before-build escalation. Check what is already available before designing anything new: deploy existing Microsoft and partner agents as-is, configure them with your organization's knowledge and business logic, and only when an existing experience falls short should you build a new agent from a template or write a custom engine.
 
-Read those in order and a ladder falls out:
+Read that progression in order and a ladder falls out:
 
 > **Use → Browse → Configure → Extend → Build declarative → Build custom engine.**
 
@@ -109,7 +81,7 @@ Read those in order and a ladder falls out:
 
 Notice what does *not* change as you climb: the bucket. Climbing is not how you move from *AI for You* to *AI for Your Codebase*. Those are separate conversations, and climbing is how far you descend into the stack **within** the conversation you're already in.
 
-**But artifacts can graduate between buckets, and that motion is worth naming because it is how adoption usually starts.** One person solves their own problem and builds something small and reusable to do it. It earns its keep by getting used. When the team needs the same thing, that artifact is promoted into a governed, owned, supported capability serving people who never built anything. **This is promotion, not climbing.** The conversation genuinely changes when it happens: a personal shortcut answers to nobody, while a team capability acquires an owner, a review, and someone accountable at 2 a.m. Plan for the promotion rather than being surprised by it, and build the reusable part so it can travel. A developer bucket has its own SaaS rung (Copilot in the editor) and its own IaaS rung (your own harness on your own compute), and an employee-productivity bucket has both too. Same ladder, different building.
+**What does cross between buckets is a reusable artifact, and that motion is worth naming because it is how adoption usually starts.** One person solves their own problem with a personal shortcut that earns its keep through daily use. When a team depends on that same workflow, the artifact gets promoted into a governed, owned, supported team capability serving people who never built anything. Neither the people nor the buckets graduate. **This is promotion, not climbing.** The accountability changes the moment it happens: a personal shortcut answers to nobody, while a team capability acquires an owner, a review gate, and someone accountable at 2 a.m. Plan for that promotion rather than being surprised by it, and build the reusable part so it can travel. A developer bucket has its own SaaS rung (Copilot in the editor) and its own IaaS rung (your own harness on your own compute), and an employee-productivity bucket has both too. Same ladder, different building.
 
 The rungs are the same for everyone. What changes is what they *mean*. "Configure" means pointing an agent at a document library if you're an employee, and means writing a system prompt with tool schemas if you're a product team. So we walk the ladder three times, once per bucket, [on the next page]({{ '/docs/ai-stack#the-ladder-walked-three-times' | relative_url }}), after we've settled what your agent actually needs to *do*.
 
@@ -124,12 +96,13 @@ Not every AI problem needs an agent. Microsoft’s AI agent guidance explicitly 
 * **Structured and predictable tasks:** Use deterministic code or non‑generative AI when the workflow is rule‑based and predictable.
 * **Static knowledge retrieval:** Use classic RAG for single‑turn question answering or summarization from a fixed index. If there’s no tool execution or multi‑step reasoning, an agent is overkill.
 
-See [When not to use AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents).
+See [CAF: When should we use AI agents?](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents).
+
 ### The Right Tool for the Step: Deterministic Code Is Not the Expensive Option Anymore
 
 Even *inside* an agent architecture, not every step deserves an LLM call. State machines, rule engines, and well‑written `if/else` code give you what language models fundamentally lack: **predictability, observability, and recoverability**.
 
-There is a common misconception that deterministic code is the "expensive" path: that writing and maintaining code costs more than letting an agent figure it out at runtime. That argument had more weight before agentic coding tools (GitHub Copilot, coding agents) collapsed the cost of writing deterministic logic. Today, an AI can *write* the state machine for you in minutes. The code it produces runs faster, costs less per execution, and fails in ways you can actually debug. The agent call it replaces runs slower, costs more per invocation, and fails in ways that require prompt archaeology.
+There is a common misconception that deterministic code is the "expensive" path: that writing and maintaining code costs more than letting an agent figure it out at runtime. Modern coding assistants lowered the cost of authoring deterministic logic, making the durable trade-off even clearer: a known rule belongs in code or a workflow you can verify. Deterministic code runs faster, costs less per execution, and fails in ways you can actually debug. The agent call it replaces runs slower, costs more per invocation, and fails in ways that require prompt archaeology.
 
 **The anti-pattern:** Reaching for agentic orchestration to avoid writing code. Don't use nondeterminism as a shortcut when the logic is known. Every LLM call introduces latency, token cost, and unpredictable behavior. Reserve that budget for steps where reasoning, ambiguity, or natural‑language understanding genuinely adds value.
 
@@ -137,28 +110,17 @@ The best architectures mix and match. Let agents handle the *thinking*: intent r
 
 ---
 
-## The Agent Framework
+## Agent Behavior and Anatomy
+{: #the-agent-framework }
 
-If you have determined you need an agent, use this framework to describe *what kind* of AI capability you're building, before you name a product.
+If you have determined you need an agent, use this lens to describe *what kind* of AI capability you're building, before you name a product.
 
 ### What is an agent?
-
-**The ask tells you the shape of the work. It doesn't tell you how much authority to hand over.** [Microsoft's Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) describes an agent as an AI assistant that holds a conversation and completes tasks. It works from your instructions, the knowledge you connect, and the tools you allow, and some get their own account so they can work proactively.
-
-Run the four asks from earlier through the lenses below and notice what each one settles and what it leaves open. *Answer this* stays at **Recommend**: a person reads the answer and decides. So can *handle this for me*, as long as what comes back is a draft someone reviews. A finished RFP response from Cowork is exactly that: delegated work with checkpoints, the middle ground between Copilot and Captain. The moment the agent may update a record or file a ticket, you've crossed into **Act within bounds**. *Keep an eye on this* puts it on Side B of the coin, and whether it may act on what it sees is a separate choice; letting it decide when to act is *Own the outcome*. *Build us something* changes the subject. The output is software, which puts you in the codebase conversation.
-
-Four lenses follow, each asking one question of the same agent:
-
-* **[The five parts](#the-anatomy-of-an-agent-five-parts):** what is it made of?
-* **[The three levels of delegation](#three-levels-of-delegation):** what may it do without asking?
-* **[The coin](#two-sides-of-the-spectrum-the-coin):** will anyone see it work?
-* **[The five design axes](#how-to-choose-your-agent-the-five-design-axes):** how should it behave?
-
-Skip one and its question finds you later, usually in production.
+In Microsoft guidance, agents can handle tasks, take actions, and operate in conversation or via triggers. They can be assistive or autonomous depending on how you design them. See [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio).
 
 ### The Anatomy of an Agent: Five Parts
 
-Before you argue about *which* agent, know what every agent is made of. Microsoft's Cloud Adoption Framework states that **agents are built on five core components**. Picture a new hire on their first day.
+Before you argue about *which* agent, know what every agent is made of. Think of every production agent as five working parts, like a new hire on their first day.
 
 | Part | Plain-English role | Failure mode if ignored |
 | :--- | :--- | :--- |
@@ -168,7 +130,7 @@ Before you argue about *which* agent, know what every agent is made of. Microsof
 | **Actions** | The tools and APIs it can use | The agent talks but cannot do |
 | **Memory** | The state it carries forward | The agent forgets the work in progress |
 
-Take away retrieval and you get confident fiction. Take away actions and you get a clever talker who never ships. Most "the agent is broken" complaints trace back to one missing part, not a bad model. See [CAF: AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/).
+Take away retrieval and you get confident fiction. Take away actions and you get a clever talker who never ships. Most "the agent is broken" complaints trace back to one missing part, not a bad model. See [CAF: AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy).
 
 ### Three Levels of Delegation
 
@@ -178,7 +140,7 @@ That is not a technology question, and you already know how to answer it. You an
 
 Microsoft's Cloud Adoption Framework sorts agents along exactly that line, and it is usefully mechanical about it. Each level is the one before it, plus a new kind of tool:
 
-1. **Recommend**: CAF's **productivity agent**. Knowledge tools only. It finds, synthesizes, and drafts; a human reads it and decides. A wrong answer gets caught before anything moves.
+1. **Recommend**: CAF's **productivity agent**. Knowledge tools only. It finds, synthesizes, and drafts; a human reads it and decides. A human *can* catch a bad recommendation before anything moves, though rubber-stamping still lets mistakes slip through.
 2. **Act within bounds**: CAF's **action agent**. Knowledge tools **plus action tools**. It updates the record, files the ticket, starts the process. A wrong answer has already happened; now you're reversing it.
 3. **Own the outcome**: CAF's **automation agent**. Knowledge and action tools **plus triggers** that decide when to run, stop, or escalate. A wrong answer can compound quietly before anyone notices.
 
@@ -188,7 +150,7 @@ CAF's own summary of the axis: *"Each category offers a different level of auton
 
 **Capability is a demo. Authority is a liability.** They are not the same conversation, and only one of them shows up in the incident review.
 
-So grant the least authority the outcome requires. Not because ambition is bad, but because every level you hand over quietly moves accountability off a named human and onto a system that cannot be coached, corrected in a one-on-one, or fired.
+So grant the least authority the outcome requires. Not because ambition is bad, but because every level you hand over increases operational exposure while accountability stays firmly on a named human; a system cannot be coached, corrected in a one-on-one, or held legally responsible.
 
 #### Where our version differs from Microsoft's
 
@@ -224,7 +186,7 @@ Read the tiers next to the delegation levels and the map is obvious: **Recommend
 When thinking about agents, consider two ends of a spectrum.
 
 {: .note }
-> **The Coin is ours, not Microsoft's.** Microsoft's published guidance on agent entry points covers the interactive half thoroughly and names nothing for the other half. We minted this one to fill that gap. Use it to think; don't expect to find it on Microsoft Learn.
+> **The Coin is ours, not Microsoft's.** We minted this presence model so teams can separate human-facing chat surfaces from background, event-driven work in the same design conversation. Use it to think; don't expect to find the metaphor on Microsoft Learn.
 
 **Side A: Interactive Agents (The Face)**
 These are the agents we look at. We poke them, and they poke back. They are conversational, visual, and present.
@@ -235,15 +197,15 @@ Flip the coin. These are the agents that look at the world *for* us. They live i
 
 This is the half most organizations under-invest in, and the reason is simple: Side A demos beautifully. Put it on a screen, let someone type a question, watch the room nod. Side B has nothing to show. Its entire value proposition is that nobody was watching. **Side A wins the pilot. Side B changes the operating cost.**
 
-The far edge of Side B is the agent that never stops: always-on, carrying its own identity, working across apps and systems without a fresh prompt each time. You don't open it in the morning. It has been running since yesterday, and it comes to *you* when something needs a human. Microsoft's Foundry documentation uses the word **autopilot** for a narrower category, defined by identity rather than by always-on behavior (*"Autonomy doesn't define an autopilot either"*), and makes the test binary: an agent *"either has its own agent user account or it doesn't"*. The products that fit the description, and what each one is called this quarter, live in [Technologies]({{ '/docs/technologies#autopilot' | relative_url }}).
+The far edge of Side B is the always-on agent: carrying its own identity, monitoring events across apps and systems without a fresh prompt each time, and surfacing to *you* only when a human decision is warranted.
 
 That shift quietly breaks the supervision model you're used to. You cannot review an agent's judgment in the moment when there is no moment: no prompt, no session, nobody in the chair. Everything you would normally decide by watching has to be decided in advance: what it may touch, whose authority it borrows, and when it must stop and ask. Which is why this side of the coin shows up with an identity story attached instead of a chat window.
 
 ### How to Choose Your Agent: The Five Design Axes
-Once you know which side of the coin you're on, you have to decide how that agent behaves.
+Once you know which side of the coin you're on, you have to decide how that agent behaves. Keep three questions distinct as you walk the axes: how work starts, how much freedom the agent holds, and how many agents share the job.
 
 {: .note }
-> **Don't confuse these with the five parts.** CAF's *five core components* (model, instructions, retrieval, actions, memory) are the agent's **anatomy**, what it is built out of. The five axes below are **design decisions**, how you choose to shape it. Anatomy is assembly; axes are intent. Both have five members, which is unfortunate, so we say "parts" for CAF's and "axes" for ours.
+> **Don't confuse these with the five parts.** The *five parts* (model, instructions, retrieval, actions, memory) are the agent's **anatomy**, what it is built out of. The five axes below are **design decisions**, how you choose to shape it. Anatomy is assembly; axes are intent. Both have five members, which is unfortunate, so we say "parts" for anatomy and "axes" for design choices.
 
 **1. Interface: The Conversation vs. The Trigger (UI vs. No-UI)**
 This defines how the engagement begins. Interactive Agents rely on **Conversational UI**: you talk, and it answers. Invisible Agents rely on **Triggers**: a new email arrives, a database updates, or a timer goes off. One is designed for human engagement; the other is designed to plug into systems.
@@ -252,7 +214,7 @@ This defines how the engagement begins. Interactive Agents rely on **Conversatio
 This defines who holds the steering wheel. **Assistive** agents work *with* you: they wait for your input to move forward, keeping a human in the loop. **Autonomous** agents work *for* you: once you give them the goal, they drive themselves, making decisions and executing tasks until the job is done or they hit a guardrail. The line is blurring. Delegated work like **Copilot Cowork** lets a copilot take the wheel for minutes or hours while you steer at checkpoints. It occupies a middle ground between Copilot and Captain that the old binary has no word for.
 
 **3. Logic: The Recipe vs. The Chef (Deterministic vs. Non-Deterministic)**
-This defines how the agent thinks. **Deterministic** flows are like a recipe: "If X happens, do Y." They are rigid, predictable, and 100% accurate, which is perfect for strict compliance tasks. **Non-Deterministic** agents use reasoning. You give them a goal ("Plan a travel itinerary"), and they figure out the necessary steps themselves, adding intelligence and adaptability to the process.
+This defines how the agent thinks. **Deterministic** flows are like a recipe: "If X happens, do Y." They are predictable for the same inputs and rules, which is essential for strict compliance tasks (though the rules themselves can still be wrong). **Non-Deterministic** agents use reasoning. You give them a goal ("Plan a travel itinerary"), and they figure out the necessary steps themselves, adding intelligence and adaptability to the process.
 
 **4. Structure: The Soloist vs. The Orchestra (Single-Agent vs. Multi-Agent)**
 This defines how many workers the job really needs. A **Single Agent** keeps the work in one place. It is faster to test, easier to govern, and cheaper to operate. A **Multi-Agent** system separates specialists when the business process crosses security boundaries, involves multiple accountable teams, or is expected to grow into several domains.
@@ -260,7 +222,7 @@ This defines how many workers the job really needs. A **Single Agent** keeps the
 The default move is not "build an orchestra." The default move is "audition the soloist." Start with a single-agent test unless a boundary forces separation.
 
 **5. Collaboration: The Handoff (Agent-to-Agent Workflow)**
-This defines how the team plays together. The true power of AI isn't just in isolated agents, but in **Orchestration**. In an advanced workflow, an Invisible Agent (Side B) might detect a server crash and immediately wake up an Interactive Agent (Side A) to alert the engineer, handing off all the context instantly. It connects the two sides of the coin into a single, fluid operation.
+This defines how the team plays together. The true power of AI isn't just in isolated agents, but in **Orchestration**. In an advanced workflow, an Invisible Agent (Side B) might detect a server crash and wake up an Interactive Agent (Side A) to alert the engineer, passing a scoped handoff of the evidence the recipient needs and is allowed to see. It connects the two sides of the coin into a single, disciplined operation.
 
 ---
 
@@ -268,11 +230,11 @@ This defines how the team plays together. The true power of AI isn't just in iso
 
 You now have the three things this page set out to give you: the **bucket** your problem lives in, the **checkpoint** that says whether an agent is warranted at all, and the vocabulary to **describe the behavior** you need: its delegated authority, which side of the coin it sits on, and its five design axes.
 
-Notice what you have not done. You have not named a product.
+Notice what you have not done. You have not chosen a platform.
 
 That was deliberate, and it is the whole discipline of this framework. Outcomes, then behaviors, then platforms. In that order, every time. Teams that invert it end up with a technology in search of a problem, and they usually don't find out for a quarter.
 
-Now, and only now, do products get to enter the room.
+Now, and only now, do platforms get to enter the room.
 
 **Next:** [Microsoft AI Stack]({{ '/docs/ai-stack' | relative_url }}) - Map the behavior you just described onto Microsoft's building blocks
 
@@ -285,13 +247,7 @@ Now, and only now, do products get to enter the room.
 
 ## Sources
 
-* [Cloud Adoption Framework: AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/) (Accessed: 2026-07-29)
-* [When not to use AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan#when-not-to-use-ai-agents) (Accessed: 2026-07-29)
-* [Govern agents by risk (assist-to-execute, three risk tiers)](https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk) (Accessed: 2026-07-29)
-* [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) (Accessed: 2026-09-26)
-* [What is an autopilot in Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/autopilot-overview) (Accessed: 2026-09-25)
-* [Introducing the new Copilot with Home, Code and Autopilot](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) (Published: 2026-09-25)
-* [Copilot Managed Runtime overview for admins (app inventory)](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/) (Accessed: 2026-09-26)
-* [Agent Registry in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview) (Accessed: 2026-09-26)
-* [Report of JPMorgan Chase & Co. Management Task Force Regarding 2012 CIO Losses](https://business.cch.com/srd/JPMorgan-Task-Force-Report.pdf) (Published: 2013-01-16)
-* [Gartner press release defining the citizen developer (archived)](https://web.archive.org/web/20130128074257/http://www.gartner.com/it/page.jsp?id=1212813) (Published: 2009-10-22)
+* [Cloud Adoption Framework: AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy)
+* [CAF: When should we use AI agents?](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents)
+* [Govern agents by risk (assist-to-execute, three risk tiers)](https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk)
+* [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)

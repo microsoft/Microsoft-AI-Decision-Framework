@@ -25,631 +25,678 @@ Read the trade-off before the diagram. The architecture is the easy part.
 ---
 
 ## Pattern 1: Start in Studio, Scale with Azure
+{: #pattern-1-start-in-studio-scale-with-azure }
+
+**The Trade-off: Maker Velocity vs. Architectural Control**
+
+Most enterprise pilots stall at the prototype-to-production cliff: business teams prove value in two weeks, hit a networking, latency, or reasoning ceiling, and get told by platform engineering to throw the pilot away and rewrite it in Python. A better architecture treats the front door as a strangler fig. Keep **Copilot Studio** in front **only while it owns useful work**: intent routing, bounded conversation, human handoffs, or SaaS approvals.[^studio-overview] The moment a single specialist task outgrows managed SaaS, attach one Azure-backed capability behind a clean protocol contract rather than rebuilding the reception desk.
+
+**Choose the harness before promising the feature:**
+
+- **Standard harness (`GA`):** Explicit topics, Power Fx, deterministic **Agent flows (`GA`)**, generative orchestration (`GA`), 13+ channels, and conditional Microsoft 365 Copilot USL zero-rating on eligible internal channels.
+- **Microsoft Copilot harness (`GA`, renamed October 28, 2026 from GitHub Copilot harness):** Adaptive multi-step planning across `SKILL.md` skills, isolated sandbox Office/PDF file generation (`GA`), **Work IQ (`GA`, writes enabled by default)**, **Memory (`GA` rolling out; `Preview` in select regions)**, and **Hooks (`Preview`, fail-open on workflow error)**. Upgrading from Standard via the [harness upgrade utility](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness) (`Preview`) creates a **one-way copy** that consumes Copilot Credits and **excludes knowledge sources, Power Fx expressions, and child agents** (no in-place conversion, no reverse path).
+- **Customer Conversation harness (`GA` announced November 18, 2026 by VP Jason Moore; Learn `whats-new` changelog still lists `Preview`):** Customer-facing voice and digital chat with specialist sub-agents and contextual human escalation, paired with **Microsoft Contact Center Intelligence (`GA` November 18, 2026)** for live contact-center routing (note: Speech channels do not support end-user sign-in for user-authenticated knowledge).
+
+```mermaid
+%%{init: {'theme':'dark'}}%%
+flowchart LR
+    U(["User / Channel"]) --> CS["Copilot Studio Front Door<br/>Standard / M365 Copilot / Customer Conv. (GA)"]
+    CS -->|"Business Records"| DV["Microsoft Dataverse (GA)<br/>RLS/CLS + Custom APIs"]
+    CS -->|"Shared Tools: MCP"| TB["Foundry Toolbox / AI Gateway (GA)<br/>Dynamic tool_search"]
+    CS -->|"Independent Agent: A2A"| EXT["Remote A2A Agent<br/>Std GA / M365 Harness <i>Preview</i>"]
+    CS -->|"Native Connected Agent:<br/>Activity + BotServiceRbac"| FA["Foundry Agent Service (GA)<br/>Connected Seam <i>Preview</i>"]
+    FA -.->|"Agent 365 OAuth<br/><i>Frontier</i>"| DV
+
+    style CS fill:#004578,color:#fff
+    style DV fill:#4b2070,color:#fff
+    style TB fill:#0b6a0b,color:#fff
+    style EXT fill:#8c5e00,color:#fff
+    style FA fill:#a52617,color:#fff
+```
 
 **Approach:**
 
-1. Launch in **Copilot Studio** to capture instructions, knowledge sources, and connectors with low-code orchestration.[^studio-overview]
-2. Publish to the **Microsoft 365 channel** (Teams, Outlook, Copilot Chat) to validate adoption and governance early.[^studio-publish]
-3. Add approvals, analytics, and DLP controls through Power Platform admin policies while you refine prompts and topic structure.[^studio-overview]
-4. Break down responsibilities into **inline agents** (which Microsoft's guidance calls "inline agents, also known as child agents") and **connected agents (Preview)** so specialized copilots can collaborate while you stay in the maker canvas.[^connected-agents]
-5. When orchestration or private hosting requirements emerge, keep Copilot Studio as the front door while introducing **Microsoft Foundry Agent Service** plus **Agent Framework** workflows, and expose the orchestrator back through Copilot Studio or the Microsoft 365 Agents SDK.[^agentservice-overview][^agent-framework][^integrate-mcs]
+1. **Validate on the right Studio harness** and publish to Teams or Microsoft 365 Copilot.[^studio-publish] Keep deterministic steps in **Agent flows (`GA`)** or **Dataverse Custom APIs (`GA`)** before adding extra agents.
+2. **Match the protocol to the boundary:** use **MCP** for tools (Standard outbound MCP `GA`; Microsoft Copilot harness MCP tool setup `Preview`; **Foundry Toolboxes `GA`** collapse Studio's 30-to-40 tool routing cliff behind `tool_search`), **A2A** for independently operated agents (Standard outbound `GA`; Microsoft Copilot harness outbound A2A and inbound MCP/A2A publish channels `Preview`), and the **Activity protocol (`BotServiceRbac`)** for the [native Studio-to-Foundry connected agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry) (`Preview` on Standard; 1-hop delegation limit, rephrases prompts). Activity is **off by default** on new Foundry agents (`HTTP 400` until enabled via M365 publish or `PATCH /agents/{name}?api-version=v1` while preserving `"responses"`). It is neither a Responses API call nor an A2A handoff.
+3. **Do not confuse prompt BYOM with an orchestrator swap:** [AI Builder BYOM for prompts](https://learn.microsoft.com/en-us/ai-builder/byom-for-your-prompts) (`GA` on Standard prompt tools) calls `/chat/completions` for one bounded prompt step (and excludes GPT-5+ model families). It never replaces Studio's primary orchestrator model.
+4. **Separate state, transcripts, telemetry, and wallets:** Keep authoritative business records in **Dataverse** if Dataverse owns them, separate from operational `ConversationTranscript` rows (30-day default bulk delete; `Bot Transcript Viewer` required), Purview compliance logs, and Application Insights traces. Do not draw managed Foundry-to-Dataverse MCP OAuth passthrough as unrestricted GA; that route is **`Frontier`** (see Pattern 12). Model **Copilot Credits** (including authoring, testing, and evaluation runs on the Microsoft Copilot harness) separately from downstream **Azure Foundry inference and compute meters**; conditional Standard USL use rights never make the Azure hop free.
 
-**Strengths:**
+**Strengths & Trade-offs:**
 
-- Fastest time-to-value for **low/medium complexity** use cases; aligns with makers in the Evaluation Criteria skills matrix.
-- Reuses Power Platform connectors and managed capacity instead of standing up Azure infrastructure.
-- Built-in analytics, transcript review, and admin approvals support early compliance conversations.
-- Connected and inline/child agents let you validate multi-agent responsibilities before handing orchestration to pro-code teams.[^connected-agents]
+- **Strengths:** Days-to-weeks validation with Power Platform DLP and Managed Environments; clean specialist escape hatch via MCP, A2A, or Activity without rewriting user channels.
+- **Trade-offs:** Dual-environment ALM (Power Platform + Azure) and two billing meters; same-environment requirement for Studio-to-Studio connected agents (`Preview`); service-account or maker-credential tools require strict [Action Safety Guardrail Playbook]({{ '/docs/evaluation-criteria#the-action-safety-guardrail-playbook' | relative_url }}) review; M365 Agents SDK `copilotstudio-client` supports Standard-harness agents only.[^integrate-mcs]
 
-**Trade-offs:**
+**Signals this fits:** Fusion (maker + pro-dev) squads, days-to-weeks delivery targets, and workloads where Copilot Studio genuinely owns conversation, triage, or human escalation.
 
-- Advanced orchestration, custom routing, or strict VNet isolation still require an Azure landing zone.[^agentservice-overview]
-- Connected agents are Preview and require agents to live in the same environment; plan ALM accordingly.[^connected-agents]
-- Service-account execution must be reviewed to avoid over-privileged actions (align with the [Action Safety Guardrail Playbook]({{ '/docs/evaluation-criteria#the-action-safety-guardrail-playbook' | relative_url }})).
-- Consumption is metered in Copilot Credits, so sustained high-volume scenarios should model capacity vs. Azure consumption costs before scaling.
-
-**Signals this fits (Evaluation Criteria crosswalk):**
-
-- Time-to-production measured in **days → weeks**.
-- Teams have **makers or mixed maker/dev** skill sets.
-- Budget tolerance focused on managed SaaS (Copilot Studio capacity) rather than Azure infrastructure.
-
-**When to pivot:** Move to Pattern 2 or 4 when pro-code teams need sustained control across channels, or Pattern 5 if Agent Framework orchestration becomes the primary investment.
+**When to pivot:** If Copilot Studio becomes a pass-through relay, move to **Pattern 9** to publish an existing Foundry agent directly, **Pattern 4** to own channel adapters in code, or **Pattern 5** when **Microsoft Agent Framework** owns a stateful multi-agent graph.
 
 **Sources:**
 
-- [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)[^studio-overview]
-- [Add custom Copilot Studio agents to Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/publish)[^studio-publish]
-- [Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview?view=foundry)[^agentservice-overview]
+- [Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview) · [Upgrade from Standard to Microsoft Copilot harness (`Preview`)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness)
+- [Publish Copilot Studio agents to Teams and M365](https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams)[^studio-publish] · [Connect a Foundry agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry) · [BYOM for prompts](https://learn.microsoft.com/en-us/ai-builder/byom-for-your-prompts)
+- [Build and manage business processes (Customer Conversation GA, Nov 18, 2026)](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/build-and-manage-business-processes-with-microsoft-copilot-studio/) · [Contact Center Intelligence GA (Nov 18, 2026)](https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/microsoft-contact-center-intelligence-now-generally-available-transform-customer-interactions/)
 
-**Status:** Recommended pattern for proofs of concept and iterative delivery
-**Confidence Level:** High (official Microsoft guidance)
-
-{: .warning }
-> **Know which Copilot Studio features are actually GA.** Verified GA: the **Microsoft Copilot harness** (GA 2026-08-03, default for new agents), **generative orchestration** (GA, default *within the standard harness*), **computer use** (May 2026), **A2A** (April 2026 on the standard harness), and the **Foundry IQ integration** (GA per the 2026-10-07 Studio blog). Connected agents on the Microsoft Copilot harness (Studio, Foundry, A2A, and M365 Agents SDK, updated 2026-10-14) carry **Preview** in the What's New feed and no banner on the how-to pages, while child/inline agents and autonomous/triggered agents state no explicit GA label. (**Scheduled prompts** and **Copilot Tuning** are Microsoft Copilot features, not Copilot Studio features.) Check the specific feature, not the platform. ([What's new in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new), updated 2026-10-06)
+**Status:** Core Studio harnesses (`Standard`, `Microsoft Copilot`, `Customer Conversation`), outbound Standard MCP/A2A, and Foundry Agent Service **`GA`**; Studio connected-agent seams, Microsoft Copilot harness MCP/A2A, and harness upgrade utility **`Preview`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 2: Pro-Code First, Surface in Copilot
+{: #pattern-2-pro-code-first-surface-in-copilot }
 
-**Approach:**
+**The Trade-off: Backend Ownership vs. Surface Overhead**
 
-1. Design and build in **Microsoft Foundry** or **Microsoft Foundry Agent Service** to control model selection, prompt flow evaluations, and custom toolchains.[^agentservice-overview]
-2. Implement RAG with Azure AI Search, Cosmos DB, or **SQL Server 2025** (native vector support) depending on data gravity.[^feature-comparison]
-3. Host the agent in Azure services you already operate (Container Apps, App Service, AKS) so networking, logging, and secrets align with your landing zone standards.[^evaluation-governance]
-4. Expose the experience inside Microsoft 365 through API plugins or custom engine agents created with the Microsoft 365 Agents SDK.[^api-plugins][^agentsdk-overview]
+Own the business logic; take on the conversation engine only when the job demands it. As [Anthropic's distinction between predefined workflows and self-directed agents](https://www.anthropic.com/research/building-effective-agents) highlights, looking up a supplier or submitting a governed approval only needs a bounded tool behind the employee's existing copilot. Controlling step order, model versions, or custom memory justifies owning the engine. Reconciling exceptions across 500 rows calls for a workbench UI, not another chat thread. Check built-in Microsoft 365 Copilot first, then pick the lightest ownership route below.
 
-**Strengths:**
+{: .warning }
+> **Keep action plugins distinct from installable plugin packages.** In Microsoft Learn's plugin architecture, **API and MCP plugins used as actions (`ai-plugin.json`) belong *inside* a Declarative Agent, and only that containing agent can invoke them.** Separately, an installable **plugin package** can expose remote MCP servers directly to supported hosts at the package level through `manifest.json` -> `agentConnectors`. Both routes can call the same backend MCP server, yet their manifests, authentication schemas, and host support differ. ([MCP and API plugins](https://learn.microsoft.com/en-us/plugins/overview-plugins) · [Package MCP connectors](https://learn.microsoft.com/en-us/plugins/configure-plugin-mcp-servers))
 
-- Full control over orchestration, latency budgets, and data residency; ideal for **high/very high complexity** use cases in the Evaluation Criteria.
-- Reuses existing Azure engineering investments (policy, monitoring, private endpoints).
-- Flexible channel reach - web, mobile, Microsoft 365, or bespoke user interfaces - using the Agents SDK as a distribution path.[^agentsdk-overview]
+```mermaid
+%%{init: {'theme':'dark'}}%%
+flowchart TD
+    M365(["Microsoft 365 Surface"]) --> R1["Route A: Declarative Agent (GA)<br/>+ Nested API / MCP Action"]
+    M365 --> R1P["Installable Plugin Package (GA)<br/>manifest.json -> agentConnectors"]
+    M365 --> R2["Route B: Custom Engine Agent (GA)<br/>M365 Agents SDK / Teams SDK"]
+    M365 --> R3["Route C: Foundry Direct Publish (GA)<br/>Autopilot Blueprint <i>Frontier</i>"]
+    M365 --> R4["Route D: Copilot Managed Runtime (GA)<br/>JS/TS SPA Workbench"]
+    R1 --> API["Customer-Owned REST API / MCP Server<br/>Azure Landing Zone (ACA / AKS / Functions)"]
+    R1P --> API
+    R2 --> ENG["Foundry Prompt / Hosted / Ephemeral Responses (GA)<br/>or Agent Framework"]
+    R3 --> ENG
+    R4 --> API
 
-**Trade-offs:**
+    style R1 fill:#0b6a0b,color:#fff
+    style R1P fill:#004578,color:#fff
+    style R2 fill:#4b2070,color:#fff
+    style R3 fill:#a52617,color:#fff
+    style R4 fill:#8c5e00,color:#fff
+    style API fill:#004578,color:#fff
+    style ENG fill:#4b2070,color:#fff
+```
 
-- Requires dedicated engineering capacity (pro developers, DevOps) and longer lead time (weeks → months).
-- Azure consumption costs accumulate across hosting, vector stores, and observability; financial modeling is required up front.
-- Teams must implement Responsible AI controls (content safety, approvals) themselves or integrate Azure services such as AI Content Safety.
+**Four Ownership Routes:**
 
-**Signals this fits:**
+| Route | Choose When | What You Own & Verify |
+| :--- | :--- | :--- |
+| **A. Declarative Agent + API/MCP Action (`GA`)** | Copilot's orchestrator suffices and users invoke bounded backend operations. | Microsoft runs the model and orchestrator; you own the OpenAPI service or remote MCP server (pin sensitive tools instead of open dynamic discovery). *Authoring note:* **Work IQ Dev Tools (`wiqd`)** is recommended for declarative/plugin projects, though Learn pages carry conflicting **`GA`** vs. **`experimental preview`** banners. |
+| **B. Custom Engine via M365 Agents SDK / Teams SDK (`GA`)** | You must own model choice, orchestration, custom cards, or external channels (Pattern 4). | Run persisted Foundry Agents, **Ephemeral Agents** via direct Foundry **Responses API (`GA`)**, or Agent Framework on ACA/AKS/App Service behind Azure Bot Service and an M365 app package. |
+| **C. Foundry Direct Publish (`GA`; Autopilot `Frontier Preview`)** | You already run a versioned Foundry Prompt or Hosted Agent and want zero Bot Service code (Pattern 9). | Portal and `v1` REST store publish are **`GA`**, subject to four hard limits: **no citations**, **no streaming on translated Responses**, **Teams-only file uploads/image generation** (blocked in M365 Copilot), and **IP-filtered public Activity ingress** (`enable_m365_public_endpoint: true`) rather than Private Link. |
+| **D. Copilot Managed Runtime (`GA` hosting, rolling out)** | Users need a task-specific reconciliation grid or workbench UI rather than chat. | Hosts an Entra-governed JS/TS SPA at `managedapps.cloud.microsoft` (`@microsoft/cmr-cli` / `@microsoft/cmr-apps` **`GA`**; Studio/Cowork app creation announced **`GA` rolling out** at Ignite while Learn overviews retain **`Preview`/`Frontier`** badges; CMR Fabric storage **`Frontier Public Preview`**; **CMR Code Agents `Early-Access Preview`**). Keep backend compute separate; default policy blocks custom/3P connectors until approved. |
 
-- You already operate an Azure landing zone with security/compliance guardrails.
-- Teams have the **pro developer** profile in Evaluation Criteria, including infrastructure ownership.
-- Use case demands deterministic orchestration, custom metrics, or hybrid channel support.
+**Authenticate Each Hop Deliberately:**
 
-**When to pivot:** If the pilot stalls due to skill or budget constraints, return to Pattern 1 to validate scope, or move to Pattern 4 when multi-channel distribution is required but you can partner with product teams for shared orchestration.
+- **Surface sign-in vs. downstream actor:** Declarative OpenAPI and MCP actions support **Entra SSO** and **OAuth 2.0 auth code** (API keys work on OpenAPI actions and host-supported `agentConnectors`, **not** declarative MCP actions, and never prove user identity; dynamic client registration excludes Entra-protected MCP servers). **Entra SSO** authenticates the user at the middle tier; **On-Behalf-Of (OBO)** exchanges that token for a downstream delegated token. Never forward incoming tokens raw or silently fall back to app-only credentials.
+- **Agent identity & admin registries:** Use **Microsoft Entra Agent ID (`GA`)** for autonomous or service-scoped workloads (Foundry's `AgentOnBehalfOfUser` blueprint delegation remains **`Preview`** and is unsupported over Bot Service channels). In **Microsoft Agent 365 (`GA`)**, `Agents -> Tools -> Registry` governs plugins and MCP servers (per-tool blocking rolling out on the Tooling Gateway), `Agents -> All agents -> Registry` tracks agent lifecycle, and `Apps -> All apps` governs CMR apps. None replaces backend authorization.
+
+**Strengths & Trade-offs:**
+
+- **Strengths:** Landing-zone alignment (VNet, private endpoints, CI/CD, custom evals) while meeting employees inside Microsoft 365.
+- **Trade-offs:** Weeks-to-months pro-developer ownership on Routes B and C; separate Azure hosting/search/token meters (plus Power Apps Premium or CMR Copilot Credits policy on Route D); custom content-safety and approval engineering outside Declarative Agents.
+
+**Signals this fits:** Pro-developer teams operating an Azure landing zone who need owned APIs, deterministic state, or custom model selection.
+
+**When to pivot:** Step down to **Pattern 3** for read-focused knowledge, **Pattern 1** if makers can own the front door, or **Pattern 4** when bespoke multi-channel rendering drives the roadmap.
 
 **Sources:**
 
-- [Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview?view=foundry)[^agentservice-overview]
-- [Microsoft AI Feature Comparison]({{ '/docs/feature-comparison' | relative_url }})[^feature-comparison]
-- [Evaluation Criteria: Governance & Compliance]({{ '/docs/evaluation-criteria#5-governance--compliance-the-security-perimeter' | relative_url }})[^evaluation-governance]
-- [Plugins for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins)[^api-plugins]
-- [Create and deploy with Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)[^agentsdk-overview]
+- [Choose the right agent path](https://learn.microsoft.com/en-us/plugins/agents-overview) · [Declarative agents overview](https://learn.microsoft.com/en-us/plugins/overview-declarative-agent) · [MCP and API plugins](https://learn.microsoft.com/en-us/plugins/overview-plugins)[^api-plugins]
+- [Plugin authentication](https://learn.microsoft.com/en-us/plugins/plugin-authentication) · [Create and deploy with M365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)[^agentsdk-overview]
+- [Publish Foundry agents via REST / VNet](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot-virtual-network) · [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview) · [Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id)
 
-**Status:** Recommended when enterprise teams lead with Azure-first architecture
-**Confidence Level:** High (official Microsoft guidance + internal comparison tables)
+**Status:** Declarative Agents, M365 Agents SDK, Entra Agent ID, Agent 365, Foundry Direct Publish, and CMR app hosting **`GA`**; Foundry Autopilot **`Frontier Preview`**; `AgentOnBehalfOfUser` and CMR Code Agents **`Preview`**
+**Confidence Level:** High
 
 ---
 
-## Pattern 3: Microsoft 365 Knowledge Grounding
+## Pattern 3: Microsoft 365 & Dataverse Knowledge Grounding
+{: #pattern-3-microsoft-365-knowledge-grounding }
 
-**Approach:**
+**The Trade-off: Zero-Copy Context vs. Retrieval Control**
 
-1. Add SharePoint, OneDrive, and Teams knowledge sources directly in Copilot Studio so the agent grounds answers in tenant-secured content with security trimming.[^knowledge-sharepoint]
-2. Configure a **Declarative Agent** (Copilot Studio or Microsoft 365 Agents Toolkit) that references those knowledge sources and provides conversation starters aligned to business vernacular.[^declarative-agents]
-3. Extend coverage with Microsoft 365 Copilot connectors when you need external line-of-business or third-party content indexed into Microsoft 365 Search and Copilot experiences.[^graph-connectors]
-4. Optionally attach **API plugins** for light actions (create tickets, file requests) while keeping the agent primarily read-oriented.[^api-plugins]
-5. Publish to Microsoft 365 Copilot or Teams to meet users where they already work; analytics and governance stay inside Microsoft 365.[^studio-publish]
+Building a custom vector ETL pipeline just to copy SharePoint policies or CRM rows into a second database creates an immediate permission-sync liability. In-place grounding queries enterprise truth where it already lives under the caller's delegated Entra identity. Yet enterprise context spans three distinct shapes (**files**, **collaboration signals**, and **live operational records**), and two dangerous myths surround it: in-place grounding is **not** read-only by default, and permission trimming faithfully enforces existing ACLs, including overshared ones.
 
-**Strengths:**
+**Design Across Three Grounding Planes:**
 
-- Safest path for **read-only** experiences; inherits Microsoft 365 identity, compliance, and data loss prevention controls without extra infrastructure.[^knowledge-sharepoint]
-- Minimal build effort. Aligns with **low complexity / low budget** profiles in Evaluation Criteria while improving search and retrieval outcomes.
-- Scales rapidly because indexing, security trimming, and citations are handled by Microsoft 365 knowledge services.
+1. **Files & External Repositories:** Ground **SharePoint Agents (`.agent`, `GA`)**, **Declarative Agents (`GA`)**, or **Copilot Studio** directly on SharePoint and OneDrive.[^knowledge-sharepoint] Note that Agent Builder embeds up to 20 files and its *Only use specified sources* toggle prioritizes rather than hard-blocks general model weights; use Studio (`Allow ungrounded responses = Off`) for strict abstention.[^knowledge-sources] For external systems, choose between **Synced Copilot Connectors (`GA`)** (crawl `externalItem` content into Graph, read-only, Commercial + US Gov) and **Federated Copilot Connectors** (live **MCP** query-time calls under user OAuth with zero Graph copy; can expose write/delete tools; connector-specific maturity such as Salesforce `Preview`).[^graph-connectors]
+2. **Pro-Code Retrieval, Discovery, & Work IQ:**
+   - **Copilot Retrieval API** (`POST /v1.0/copilot/retrieval`, **`GA`**; Commercial-only, delegated Entra auth only, 200 req/user/hr; `$0.10/call` unlicensed PAYG **`Preview`**): returns raw text chunks and sensitivity labels from **one `dataSource` per call** (`sharePoint`, `oneDriveBusiness`, `externalItem`), omits `.xlsx`/`.pdf` table extraction, and **silently succeeds (`200 OK`) without filtering if `filterExpression` KQL is malformed**. Validate scope independently.
+   - **Copilot Search API** (`POST /beta/copilot/search`, **`Preview`**): OneDrive-only document discovery returning file hits rather than RAG chunks.
+   - **Work IQ (`GA` APIs & Studio):** `ask` synthesizes work context across mail, meetings, chats, files, and people; Work IQ MCP [`retrieve`](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve) returns grounding content (**doc conflict:** the Ignite Nov 17 IQ announcement calls Retrieve **`GA`**, while the MCP `retrieve` spec still carries a **`Public Preview`** banner and excludes Dataverse and Power BI sources; Foundry's native Work IQ wrapper remains **`Preview`**).
+   - **Enforce read-only deliberately:** In Copilot Studio, [Work IQ](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq) (**`GA`**) is attached by default on new **Microsoft Copilot harness** agents across all workloads with **writes enabled by default**, and scopes only by entire workload (never a single site or mailbox). Deselect workloads or strip write tools explicitly.
+3. **Live Business Records (Dataverse):** Never export CRM tables into SharePoint `.xlsx` spreadsheets for chunked RAG. Use **Business Applications in Work IQ** and the **Dataverse Ask API** (`/api/iq/v1.0/`) (**`GA`** announced November 18, 2026 by Julie Koesmarno across Dynamics 365 Sales, Customer Service, Power Apps model-driven apps, Studio, and Work IQ MCP, replacing *Dataverse intelligence [Preview]*; Studio's `Business apps` picker doc still shows a lagging **`Preview`** badge, and **Dynamics 365 ERP in Work IQ** plus the **Cowork plugin** remain **`Preview`**). Inside Copilot Studio, native **Dataverse table grounding** is **`GA`** for structured columns (up to **15 tables/source**, requiring Dataverse Search + `Authenticate with Microsoft`; the 2-source cap applies only to classic orchestration on Standard), while **Multiline Text (`MemoType`) and File (`FileType`)** column reasoning is **`Preview`**. If the agent must mutate records, pair with **Pattern 12**.
 
-**Trade-offs:**
+**Fix Access Before Recall:**
 
-- Limited to knowledge sources supported by Copilot Studio and Microsoft 365 Copilot connectors; large unstructured repositories may require Azure AI Search (Pattern 2).
-- Declarative Agents rely on prompt engineering rather than custom orchestration; they cannot enforce complex workflows without escalating to Patterns 1 or 4.
-- Agent Builder knowledge sources have strict limits (public URL depth, URL count, file limits) and can’t fully block general AI knowledge; use Copilot Studio when you need strict grounding controls.[^knowledge-sources]
-- Actions via API plugins introduce consent prompts and require ongoing API management.
+- **Restricted SharePoint Search (`RSS`) is retiring** (new enablement blocked July 31, 2026) and actively breaks Studio and Agent Builder SharePoint sources when enabled. Use **Restricted Content Discovery (`RCD`, `GA`)** in SharePoint Advanced Management (which restricts tenant-wide discovery rather than underlying file permissions) alongside unified **Microsoft Purview DSPM** and sensitivity-label `VIEW` + `EXTRACT` rights.
 
-**Signals this fits:**
+**Strengths & Trade-offs:**
 
-- Goal is improved knowledge discovery, policy lookup, or FAQ automation.
-- Users will consume the agent inside Microsoft 365 applications.
-- Governance stakeholders need confidence that the agent cannot mutate records without explicit approvals.
-- Business owners want to keep delivery within the Microsoft 365 licensing boundary before investing in Azure infrastructure.
+- **Strengths:** Zero custom vector-store infrastructure; live delegated ACL trimming across M365 and Dataverse; fastest path for employee policy, collaboration, and CRM/case Q&A.
+- **Trade-offs:** Delegated user OBO required on Work IQ and Retrieval API (no app-only background daemons); custom ranking, cross-cloud corpora, or strict VNet isolation require **Pattern 10** (Foundry IQ).
 
-**When to pivot:** Add Pattern 1 when you need richer Power Platform actions, or Pattern 2 when integrating large non-Microsoft 365 datasets or when RAG precision/latency must be tuned outside Microsoft Search.
+**Signals this fits:** Employee-facing discovery, meeting/work-context synthesis, and read-focused CRM/case lookups inside the Microsoft 365 and Power Platform boundary.
+
+**When to pivot:** Escalate to **Pattern 12** when business transactions mutate Dataverse records, or **Pattern 10** when custom multi-repository indexing, app-only execution, or owned retrieval ranking is required.
 
 **Sources:**
 
-- [Add SharePoint as a knowledge source](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint)[^knowledge-sharepoint]
-- [Add knowledge sources to Declarative Agents](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge)[^knowledge-sources]
-- [Microsoft 365 Copilot connectors overview](https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)[^graph-connectors]
-- [Declarative Agents for Microsoft 365 Copilot overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent)[^declarative-agents]
-- [Plugins for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins)[^api-plugins]
-- [Add custom Copilot Studio agents to Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/publish)[^studio-publish]
+- [Declarative agent knowledge (`plugins`)](https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge)[^knowledge-sources] · [Synced & Federated Copilot connectors](https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)[^graph-connectors]
+- [Copilot Retrieval API (`GA`)](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview) · [Copilot Search API (`Preview`)](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/search/overview) · [Work IQ in Studio (`GA`)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq)
+- [Business Applications in Work IQ GA (Nov 18, 2026)](https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/) · [Dataverse Ask API](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/ask) · [Studio Dataverse tables](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse) · [Restricted Content Discovery](https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery)
 
-**Status:** Recommended for M365-centric knowledge scenarios
-**Confidence Level:** High (official Microsoft guidance)
+**Status:** SharePoint/Synced connectors, Copilot Retrieval API, Work IQ core/Studio, Business Apps in Work IQ (CRM/Power Apps), Dataverse structured knowledge, and RCD **`GA`**; Copilot Search API, Work IQ MCP `retrieve` spec, Dynamics ERP/Cowork Work IQ, and Dataverse Memo/File knowledge **`Preview`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 4: Multi-Channel Custom Engine Agent with M365 Agents SDK
+{: #pattern-4-multi-channel-custom-engine-agent-with-m365-agents-sdk }
 
-**Approach:**
+**The Trade-off: Channel Control vs. Plumbing Ownership ("One Brain, Inspected Doors")**
 
-1. Scaffold a custom engine agent with the **Microsoft 365 Agents Toolkit** in Visual Studio/VS Code so you get channel adapters, debugging playground, and deployment templates out of the box.[^agents-toolkit]
-2. Implement orchestration inside the agent container. Prefer **Microsoft Agent Framework** for multi-agent workflows, or plug in your existing orchestrator through the SDK's activity pipeline.[^agent-framework][^agentsdk-overview]
-3. Connect enterprise knowledge and actions by wiring Azure AI Search, Azure OpenAI, Microsoft Graph connectors, or first-party APIs behind secured tool handlers.[^agentsdk-build]
-4. Configure channel reach and authentication using the Agents SDK adapters (Copilot, Teams, custom web, Direct Line) and align identity with Entra ID scopes.[^agentsdk-overview]
-5. Deploy the agent to your Azure landing zone (Container Apps, App Service, AKS) and publish through the Agents Toolkit so Microsoft 365 users can discover it in Copilot while other apps call the same endpoint.[^agents-toolkit][^bring-agents]
+Make this pattern earn its keep. Now that **Foundry Direct Publish to Microsoft 365 Copilot and Teams is `GA`** (Pattern 9), wanting an Azure agent inside Teams or Copilot is no longer enough reason to maintain your own bot adapter. Build Pattern 4 when a managed route fails a concrete engineering test: custom OBO or per-tool identity mapping, rich client-specific rendering (meetings, bespoke Adaptive Cards, streaming web UIs), non-M365 external channels (Web, Slack, SMS/Twilio), or independent channel release and rollback gates. The mental model is **one brain, inspected doors**: a decoupled reasoning engine behind channel adapters you own and verify individually.
 
-**Strengths:**
+**1. Pick the Right Channel Edge (`M365 Agents SDK` vs. `Teams SDK`):**
 
-- Full control over orchestration, tooling, telemetry, and hosting. Fits **high/very high complexity** profiles in Evaluation Criteria.[^agentsdk-build]
-- Single codebase can service Microsoft 365 Copilot, Teams, custom web or mobile clients using built-in channel adapters.[^agents-toolkit]
-- Integrates cleanly with existing Azure DevSecOps practices (CI/CD, logging, private networking) and reusable agent components.[^agents-toolkit]
+- **Microsoft 365 Agents SDK (`GA` in C#/.NET, JavaScript/TypeScript, and Python):** Activity routing, turn state, and OAuth/OBO plumbing across Microsoft 365 Copilot, Teams, custom web, Direct Line, Slack, and SMS, scaffolded with **Microsoft 365 Agents Toolkit (`GA`)** (`Work IQ Dev Tools` does not target custom engine agents).[^agentsdk-overview][^agents-toolkit]
+- **Teams SDK (`GA` in TypeScript, C#, and Python; composable with M365 Agents SDK):** Preferred starting point when **Teams collaboration primitives** (meetings, group chats, `@mentions`, tabs, message extensions) are the product rather than generic multichannel bot routing. Teams HTML widgets and dev-only socket mode remain **`Preview`**.
 
-**Trade-offs:**
+**2. Decouple the Inner Reasoning Engine:**
 
-- Requires pro-code engineering, multi-environment CI/CD, and sustained ownership. Time-to-production is typically **weeks → months**.[^agentsdk-build]
-- Agent Framework capabilities are GA; monitor release notes for incremental API updates.[^agent-framework]
-- Because you bring your own orchestrator and tooling, you own Responsible AI guardrails (content safety, approvals, auditing) inside the agent container.[^agentsdk-overview]
+| Inner Engine | Integration Contract & Nov 2026 Status |
+| :--- | :--- |
+| **Microsoft Agent Framework 1.0** | Run single agents or multi-agent graphs in-process or over HTTP (**`.NET` and `Python` core `GA`; `Go` `Public Preview`**).[^agent-framework] |
+| **Foundry Agent Service** | Call versioned **Prompt Agents (`GA`)** or **Ephemeral Agents** via direct **Responses API (`GA`)** from your edge, or deploy a **Hosted Agent (`GA` service, Python & C# only)** using the **Native Activity adapter** (**Python `GA`; .NET `Preview`**) for streaming replies and card callbacks. |
+| **LangGraph** | Invoke compiled graphs in-process or deploy Python LangGraph on Foundry Hosted Agents. |
+| **Microsoft Copilot SDK 2.0 (`GA`)** | Formerly GitHub Copilot SDK; embed the Rust-backed multi-session runtime in six GA languages and translate session events at the channel edge (Pattern 8b). |
 
-**Signals this fits:**
+**3. Separate Publishing, Identity, and Fleet Governance:**
 
-- You already run orchestrators or LLM infrastructure in Azure and need to surface them inside Microsoft 365.[^agentsdk-build]
-- Product teams need channel-specific behaviors (Teams meetings, custom apps) beyond what Copilot Studio supports.[^agentsdk-overview]
-- Security/compliance teams require fine-grained control over networking, secrets, and approvals.[^agents-toolkit]
+- **Publishing:** Package manifests via Agents Toolkit / Developer Portal and deploy behind your Azure landing zone (ACA, App Service, AKS).[^agentsdk-build]
+- **Identity:** Bind **Microsoft Entra Agent ID (`GA`)** for blueprints, service principals, Conditional Access, and sponsor lifecycle, paired with SDK OAuth/OBO so downstream tools act as the signed-in user rather than an over-privileged bot secret.
+- **Governance:** Onboard to **Microsoft Agent 365 (`GA`)** (`SDK 2.0` + CLI) and instrument traces with the **Microsoft OpenTelemetry Distro** (legacy `*-observability*` packages are deprecated). Keep **`Frontier Preview` Agent User Accounts** (dedicated mailboxes, Teams presence, and notifications) plus **`Preview` Dynamic Agent Risk** and manual read-only **Connected Platforms** discovery off unapproved GA critical paths.
 
-**When to pivot:** Use Pattern 2 if the experience will remain outside Microsoft 365, or Pattern 1/3 when low-code teams can deliver the scenario faster without custom hosting.
+**Strengths & Trade-offs:**
+
+- **Strengths:** Total control over channel UX, streaming, OBO token exchange, private networking, and multi-channel reuse from one engine.
+- **Trade-offs:** Weeks-to-months pro-code CI/CD and Bot Service lifecycle ownership; customer-owned content safety, approvals, and per-channel regression testing.
+
+**Signals this fits:** Teams needing streaming/Adaptive Card parity, custom OBO flows blocked on Bot Service direct publish (`AgentOnBehalfOfUser`), Teams meeting apps, or 10+ external channels.
+
+**When to pivot:** Drop to **Pattern 9** (`GA` Foundry Direct Publish) if standard Teams/Copilot chat meets your requirements, or **Pattern 1** when a managed Studio harness covers the channel UX.
 
 **Sources:**
 
-- [Create and deploy with Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)[^agentsdk-overview]
-- [Custom engine agents for Microsoft 365 overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent)[^agentsdk-build]
-- [Microsoft 365 Agents Toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit)[^agents-toolkit]
-- [Microsoft Agent Framework overview](https://learn.microsoft.com/en-us/agent-framework/overview/)[^agent-framework]
-- [Bring your agents into Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/bring-agents-to-copilot)[^bring-agents]
+- [Microsoft 365 Agents SDK overview](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview) · [Create & deploy custom engine agents](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)[^agentsdk-overview] · [Teams SDK](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk/welcome)
+- [Foundry Native Activity adapter](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/native-activity-adapter) · [Agent 365 SDK v2.0](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/agent-365-sdk) · [Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id)
 
-**Status:** Recommended for enterprise-grade, pro-code agents spanning multiple channels
-**Confidence Level:** High (Agents SDK GA, Agent Framework GA)
+**Status:** M365 Agents SDK, Teams SDK, Agent Framework (.NET/Python), Copilot SDK 2.0, Entra Agent ID, and Agent 365 **`GA`**; Foundry .NET Native Activity adapter & Teams HTML widgets **`Preview`**; Agent User mailboxes/presence **`Frontier Preview`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 5: Multi-Agent Workflows with Microsoft Agent Framework
+{: #pattern-5-multi-agent-workflows-with-microsoft-agent-framework }
+
+**The Trade-off: Coordination Determinism vs. Handoff Overhead ("The Soloist vs. The Orchestra")**
+
+Hard tasks do not automatically want more agents. Start with deterministic routing code, then audition a single **Soloist** agent equipped with scoped **MCP** tools or `SKILL.md` skills. Hire **The Orchestra** only when distinct security boundaries, separate domain owners, isolated context windows, or genuinely parallel work earn back the latency, token multiplication, and failure modes of every handoff. Even inside an orchestra, [code should own the route while agents own the reasoning](https://www.anthropic.com/research/building-effective-agents). Neither an A2A message handoff nor a visual connector loop substitutes for a type-safe, checkpointed execution graph.
 
 {: .warning }
-> **The deadline that makes this pattern urgent.** Microsoft's wording, quoted exactly: *"Microsoft Foundry is retiring workflows on December 1, 2026. If you're looking to build new workflows, use Microsoft Agent Framework. To migrate existing workflows, see the Migration guide section of this article for all supported paths."* Three documented paths: **Microsoft Agent Framework** (recommended: exported YAML is reusable with minimal changes) · **Azure Logic Apps** (keeps a visual designer, aimed at business-process automation) · **Agent-to-agent (A2A)** (lightweight handoffs). YAML definitions **remain executable when deployed as Hosted Agents**; after the date, the visual designer and in-portal execution are unsupported. Note that **Agent Framework Workflows** below is a different thing from the retiring **Foundry Workflows** designer. Same word, different product.
+> **Export Foundry portal Workflows YAML before December 1, 2026.** Microsoft Foundry retires its visual **Foundry Workflows (`Preview`)** designer and in-portal runner on **December 1, 2026**. Export portal YAML before that cutoff. Exported definitions remain executable on **Foundry Hosted Agents** or migrate to **Microsoft Agent Framework** (note that C# Power Fx declarative YAML and Python `actions:` YAML schemas differ; validate tools and approvals explicitly), **Azure Logic Apps** for connector-centric integration, or **A2A** for lightweight cross-agent handoffs. Also note: the legacy `microsoft/agent-framework` GitHub repository URL returned **HTTP 404** when checked in November 2026; use the [Microsoft Agent Framework Learn hub](https://learn.microsoft.com/en-us/agent-framework/overview/) as the canonical reference.
 
-**Approach:**
+**Approach: Separate the Graph, Its Durability, and Its Host:**
 
-1. Model the orchestration in **Agent Framework Workflows** to get type-safe executors, edges, and validation before anything runs. For teams that prefer configuration over code, use **YAML-defined agents and workflows** and load the topology with a single API call, which keeps orchestration definitions version-controlled alongside your infrastructure-as-code.[^agent-workflows]
-2. Stand up specialized agents (Microsoft Foundry Agent Service, Microsoft Foundry, or custom ChatClient agents) and register them as workflow executors. Agents can discover and invoke external tools on any **MCP-compliant server** (GA), so your workflow isn't limited to first-party integrations.[^agent-azure-workflow][^agent-azure-agent]
-3. Choose the right orchestration pattern (Sequential, Concurrent, Handoff, Group Chat, or Magentic) and configure routing rules that match each agent's responsibilities.[^agent-orchestrations]
-4. Add reliability primitives like checkpointing, event streaming, and human-in-the-loop gates before hosting the workflow runtime.[^agent-checkpoint]
-5. Expose the orchestrator through your preferred surface (M365 Agents SDK, web API, Logic Apps trigger) so downstream channels can invoke the multi-agent workflow. Use the AG-UI protocol (Preview) when you need streaming, shared state, or human-approval experiences in custom web or mobile clients.[^agentsdk-overview][^agui-integration]
+1. **Model the graph in Microsoft Agent Framework 1.0:** Core SDKs are **`GA`** for **.NET (`Microsoft.Agents.AI`)** and **Python (`agent-framework`)**, while **Go is `Public Preview`** (supporting `workflow.NewBuilder` graphs, `RequestPort` HITL, and OpenTelemetry, without declarative YAML or Durable Task).[^agentframework-overview][^agent-workflows] Choose deterministic `WorkflowBuilder` edges (Sequential, Concurrent, Handoff, or Group Chat); keep **Magentic (`Experimental` / `MAAIW001`)** and Python functional `@workflow` (`Experimental`) gated accordingly.[^agent-orchestrations] *(Lifecycle note: **AutoGen** was archived read-only on November 20, 2026; **Semantic Kernel** remains in maintenance mode with migration guides to Agent Framework.)*
+2. **Distinguish superstep checkpoints from distributed durable replay:** Use in-runtime `CheckpointManager` (`CosmosCheckpointStorage` `--pre`) for superstep state snapshots, or adopt the **Durable Task Extension (`GA` November 9, 2026 for C# and Python)** on **Azure Functions** (including Flex Consumption scale-to-zero during multi-day `WaitForExternalEvent` human approvals) and self-hosted workers with **Durable Task Scheduler** *(check package tags, as some Learn snippets still show `--prerelease`/`--pre`)*.[^agent-checkpoint] Neither replay nor host crash recovery makes external API mutations exactly-once; require idempotency keys on every write tool.
+3. **Host safely on Foundry Hosted Agents (`GA` service; `Python` & `C#` only; MAF hosting adapters `prerelease`) or ACA/AKS:** Hosted Agents now scale from 0.25 vCPU/0.5 GiB to **16 vCPU/32 GiB** with 2m-to-4h configurable idle timeouts (`GA`), shared subnet IPs (1,000 to 2,000 regional session quota `GA`), and egress controls (`GA`; customer-owned AKS target **`Preview`**). Register workflows via a **request-aware native `workflow=` factory**, never a shared `agent=workflow.as_agent()` instance (deprecated due to cross-user state bleed).
+4. **Bound neighbor protocols and UI transports:**
+   - **Azure Logic Apps Agentic Workflows:** Best when 1,400+ enterprise connectors drive the process (**Consumption agent loop is `Preview`** with no regional data-residency guarantee; **Standard** carries no preview banner on the core agent loop and no explicit GA statement, with Foundry/MCP connectors in **`Preview`**).
+   - **A2A Protocol:** **Foundry A2A v1.0 is `GA`** for Prompt Agent inbound endpoints and outbound `a2a` tools (explicitly pass `A2A-Version: 1.0`, or unversioned requests fall back to **`Preview` v0.3**). **Hosted Agents A2A** supports **single-turn `SendMessage` only** (no task polling or streaming, with rollout caveats noted at Ignite; self-hosted MAF A2A packages remain `prerelease`).
+   - **AG-UI Protocol:** SSE streaming, shared state, and human-approval UI transport (**Python `agent-framework-ag-ui` stable; .NET and Go adapters `Preview`**), natively served by Hosted Agents over `Invocations`.[^agui-integration]
 
-**Strengths:**
+**Strengths & Trade-offs:**
 
-- Purpose-built for complex, multi-step collaboration with first-class orchestration patterns.[^agent-orchestrations]
-- Strong typing, validation, and checkpointing reduce runtime surprises in long-running or regulated processes.[^agent-workflows][^agent-checkpoint]
-- Works with Microsoft Foundry Agent Service or persistent Foundry agents, letting you reuse enterprise-grade agents inside coordinated workflows.[^agent-azure-workflow][^agent-azure-agent]
-- Surfaces advanced UI experiences through the AG-UI protocol with Server-Sent Events streaming, backend tool rendering, and human-in-the-loop approvals.[^agui-integration]
+- **Strengths:** Compile-time graph validation, OpenTelemetry span-link tracing across fan-in merges, scale-to-zero durable human approvals, and clean composition across Foundry, MCP, and custom models.
+- **Trade-offs:** Highest engineering ownership on this page; core `.NET`/Python SDKs are GA while several Foundry hosting, declarative, Cosmos, and A2A adapter packages remain `prerelease`.
 
-**Trade-offs:**
+**Signals this fits:** Multi-step regulated or cross-domain workflows in .NET or Python requiring typed routing, durable checkpoint/replay, or custom streaming approval UIs.
 
-- Microsoft Agent Framework is GA for **Python and C#/.NET**; **Go is Public Preview**. Microsoft describes it as the *"direct successor"* and *"next generation of both"* Semantic Kernel and AutoGen, with migration guides for each, and **no sunset date announced** for either.[^agentframework-overview]
-- Advanced orchestration features (for example, Magentic) remain experimental and require tolerance for pre-release quality.[^agent-orchestrations]
-- Engineering teams must own hosting, monitoring, and Responsible AI guardrails across all agents in the workflow.[^agent-transparency]
-
-**Signals this fits:**
-
-- A single agent can't reliably complete the workflow; each task needs a specialized agent or tool chain.[^agent-transparency]
-- You need deterministic control over multi-agent routing, sequencing, or human approvals.[^agent-workflows]
-- Teams already build in .NET or Python, the two GA language surfaces. Go teams can proceed, but on a **Public Preview** binding.[^agentframework-overview]
-
-**When to pivot:** Stay with Patterns 1 through 4 when a single agent or low-code orchestration meets the requirement; Agent Framework adds value only once coordination overhead is justified.[^agent-transparency]
+**When to pivot:** Stay on a single Soloist agent (**Patterns 1, 2, or 4**) or deterministic Logic Apps workflows whenever one reasoning loop with scoped MCP tools solves the task.
 
 **Sources:**
 
-- [Microsoft Agent Framework overview](https://learn.microsoft.com/en-us/agent-framework/overview/)[^agentframework-overview]
-- [Microsoft Agent Framework Workflows](https://learn.microsoft.com/en-us/agent-framework/workflows/)[^agent-workflows]
-- [Agent Framework orchestration patterns](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/)[^agent-orchestrations]
-- [Checkpointing and resuming workflows](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints)[^agent-checkpoint]
-- [Agents in Workflows tutorial](https://learn.microsoft.com/en-us/agent-framework/workflows/agents-in-workflows)[^agent-azure-workflow]
-- [Microsoft Foundry Agents integration](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry)[^agent-azure-agent]
-- [Foundry Agent Service transparency note](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/agents/transparency-note?view=foundry#capabilities)[^agent-transparency]
+- [Microsoft Agent Framework overview](https://learn.microsoft.com/en-us/agent-framework/overview/)[^agentframework-overview] · [Workflows](https://learn.microsoft.com/en-us/agent-framework/workflows/)[^agent-workflows] · [Orchestrations](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/)[^agent-orchestrations]
+- [Durable Task Extension (`GA` Nov 9, 2026)](https://learn.microsoft.com/en-us/agent-framework/hosting/durable-extension) · [Host Agent Framework on Foundry Hosted Agents](https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent)[^agent-azure-agent]
+- [Foundry Workflows retirement (`2026-12-01`)](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow) · [Foundry A2A endpoints](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/enable-agent-to-agent-endpoint) · [Logic Apps agentic workflows](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts)
 
-**Status:** Microsoft Agent Framework GA for Python and C#/.NET, Go Public Preview; Microsoft Foundry Agent Service (GA). **Foundry Workflows retires 2026-12-01.**
-**Confidence Level:** High (GA framework + GA runtime)
+**Status:** Agent Framework 1.0 core (`.NET`/Python), Durable Task Extension, Foundry Hosted Agents service, and Prompt A2A v1.0 **`GA`**; Go SDK, Logic Apps Consumption agent loop, and .NET/Go AG-UI **`Preview`**; MAF hosting/A2A adapters **`prerelease`**; **Foundry Workflows retires `2026-12-01`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 6: Progressive Enhancement (Low-Code to Pro-Code Bridge)
+{: #pattern-6-progressive-enhancement-low-code-to-pro-code-bridge }
 
-**Approach:**
+**The Trade-off: Incremental Seam vs. Dual-Stack Tax**
 
-1.  **Start:** Build the core agent in **Copilot Studio** to handle standard intents, FAQs, and simple flows.
-2.  **Enhance (Harness & Reasoning):** When the agent outgrows rule-based flows, either start on or upgrade a copy to the **Microsoft Copilot harness** (GA; the [upgrade tool](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness) is Preview, consumes Copilot Credits, and skips knowledge sources, Power Fx, and child agents) to gain enhanced reasoning, skills, memory (Preview), and native model selection.[^byo-model]
-3.  **Extend (Orchestration):** Identify complex, multi-step tasks that require advanced planning or custom code. Build these as **Microsoft Foundry Agent Service**, **A2A**, or **M365 Agents SDK** agents.
-4.  **Connect:** Use Copilot Studio's **connected agents** (Preview) to delegate specific tasks to a Microsoft Foundry, A2A, M365 Agents SDK, or specialist Copilot Studio agent, then return the result to the user.[^agent-handoff]
-5.  **Share:** Point both the Copilot Studio agent and the Microsoft Foundry agent to the same **Foundry IQ** knowledge base (Studio integration GA per the 2026-10-07 blog) or **Azure AI Search** index so they share a governed knowledge layer.[^shared-knowledge]
+A working Copilot Studio agent should not trigger a ground-up Python rewrite just because one requirement outgrew the maker canvas. Yet every second runtime introduces what Martin Fowler calls the *Microservice Premium*: another deployment pipeline, identity hop, and on-call boundary. Apply the *Strangler Fig* rule instead: **keep the front door, and move only the specific seam that failed.** Choose one of the four independent escalations below and stop climbing the moment the measured gap closes (or adopt **Pattern 1** if Azure becomes a permanent co-architecture).
 
-**Strengths:**
+**Four Independent Escalation Decisions:**
 
-*   **Best of Both Worlds:** Makers keep the low-code management canvas; developers get full control over the "hard parts" (reasoning/orchestration).
-*   **No Migration Cliff:** You don't have to throw away the Copilot Studio agent and rewrite it in Python just to add one complex feature.
-*   **Unified Governance:** The "Front Door" (Copilot Studio) handles auth, channel publishing, and basic logging, while Azure handles the heavy compute.
+| Escalation Seam | Verified Mechanism & Nov 2026 Status | Hard Gates & Billing Cliffs |
+| :--- | :--- | :--- |
+| **1. Promote from Agent Builder** | [Copy to Copilot Studio](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio) (`GA` one-way snapshot). | Creates an unlinked Studio agent; edits never sync back. Reconfigure enterprise Copilot connectors, re-upload embedded files, replace Teams/email sources, and enable code interpreter manually. |
+| **2. Switch Studio Harness (`Standard -> Microsoft Copilot`)** | [Harness upgrade utility](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness) (**`Preview`** one-way copy into **`GA`** Microsoft Copilot harness). | **Channel & knowledge cliff:** Drops knowledge sources, Power Fx, child agents, native Azure AI Search knowledge (connect **Foundry IQ** as a tool [`Preview`, max 1/agent] instead), custom auth, CUA (`Planned` on new harness vs. `GA` on Standard), Dataverse for Teams, and SharePoint/WhatsApp/Dynamics Contact Center channels. No reverse transfer or cross-harness Studio connected-agent bridge.<br>**Billing cliff:** Forfeits conditional M365 Copilot USL zero-rating; bills **Copilot Credits** across build, preview, test, eval, and runtime. |
+| **3. Extend One Operation** | **Dataverse Custom API (`GA`)** + C# plug-in, **MCP** (Standard `GA`; Microsoft Copilot harness `Preview`), [Prompt BYOM](https://learn.microsoft.com/en-us/ai-builder/byom-for-your-prompts) (`GA` on Standard prompt tools), or **Foundry Connected Agent (`Preview` on Standard) + Skills (`Preview`)**. | **No primary-model BYOM swap exists:** Prompt BYOM runs `/chat/completions` for one bounded prompt tool (excludes GPT-5+) and bills Copilot Credits **plus** Azure Foundry tokens. On **Dataverse `/api/mcp` (`GA`)**, pin `invoke_api` or `read_query` rather than all 16 schema/CRUD tools. Connected Foundry delegation requires **Activity** (`BotServiceRbac`), caps at 1 hop, and can rephrase prompts; reuse portable `SKILL.md` files locally when live Foundry delegation is unnecessary. |
+| **4. Add a Workbench UI** | **Power Apps Code Apps (`GA`)** or **Copilot Managed Runtime (`CMR`, `GA` hosting)** across **4 creation paths**: **Cowork**, **Studio Apps**, **Copilot Code (`Frontier`, GA coming weeks)**, and **`@microsoft/cmr-cli` (`ms`) / `@microsoft/cmr-apps` SDK (`GA`)**. | **Code Apps** run over Dataverse in Power Platform (bring your own Git; native Power Platform Git unsupported). **CMR** locks repository mode at creation (platform-managed Git, bound GHEC repo, or `--repo none`); Studio/Cowork app creation was announced **`GA` rolling out** at Ignite while Learn overviews retain **`Preview`/`Frontier`** badges. Runtime requires **Power Apps Premium** or a **CMR Copilot Credits** policy. Keep **`msagent` local Studio CLI (`Public Preview`, bills Studio Copilot Credits)** and **CMR Code Agents (`Early-Access Preview`)** distinct. |
 
-**Trade-offs:**
+**Strengths & Trade-offs:**
 
-*   **Latency and Meter:** Handoffs introduce a network hop between Copilot Studio and Azure and draw from two wallets (Copilot Credits plus Azure consumption).
-*   **Complexity:** Requires managing two environments (Power Platform + Azure).
-*   **Preview Features:** The harness upgrade tool and connected-agent handoffs are in Preview (Foundry connections require the Activity protocol enabled with `Foundry-Features: AgentEndpoints=V1Preview`).
+- **Strengths:** Surgical blast radius; makers retain conversational UX while engineers harden exact domain rules, specialist skills, or code-first workbenches.
+- **Trade-offs:** Authoring surface never dictates billing wallet (`msagent` CLI still bills Copilot Credits; CMR requires Premium/CMR credits; Prompt BYOM double-meters); harness upgrades require non-production cutover testing.
 
-**Signals this fits:**
+**Signals this fits:** An existing Copilot Studio agent hits one bounded rule, model, skill, or UI bottleneck without justifying full engine re-ownership.
 
-*   You have a working Copilot Studio agent but it struggles with *one specific complex task*.
-*   You need a reasoning-heavy model or pro-code specialist agent while keeping the easy Teams integration of Copilot Studio.
-*   You have a mixed team (Makers + Pro Devs) collaborating on the same bot.
-
-**When to pivot:** If *most* of the agent's logic is moving to Azure, switch to **Pattern 2** (Pro-Code First) to reduce the overhead of the dual-stack approach.
+**When to pivot:** Move to **Pattern 2** or **Pattern 9** when most business logic already runs in Azure and Copilot Studio no longer adds front-door value.
 
 **Sources:**
 
-*   [Upgrade agents to the Microsoft Copilot harness (Preview)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness) and [Model availability](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability)[^byo-model]
-*   [Connected agents overview (Microsoft Copilot harness)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-other-agents) and [Connect to a Microsoft Foundry agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-agent-foundry)[^agent-handoff]
-*   [Connect to Foundry IQ](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/foundry-iq-connect) and [Azure AI Search Overview](https://learn.microsoft.com/en-us/azure/search/)[^shared-knowledge]
+- [Copy Agent Builder agents to Studio](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio) · [Upgrade Standard to Microsoft Copilot harness (`Preview`)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness) · [Studio credit billing](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview)
+- [BYOM for prompts](https://learn.microsoft.com/en-us/ai-builder/byom-for-your-prompts)[^byo-model] · [Foundry Skills (`Preview`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/skills) · [Power Apps Code Apps (`GA`)](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview) · [Copilot Managed Runtime (`GA`)](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)
 
-**Status:** Recommended for hybrid teams and scaling existing low-code agents
-**Confidence Level:** Medium (Relies on Preview features)
+**Status:** Power Apps Code Apps, CMR app hosting, Dataverse Custom APIs, and Standard MCP/Prompt BYOM **`GA`**; harness upgrade utility, Foundry Skills, `msagent` CLI, and connected-agent seams **`Preview`**; Copilot Code **`Frontier`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 7: Translytical Agent (Fabric + Power BI)
+{: #pattern-7-translytical-agent-fabric--power-bi }
 
-**Approach:**
+**The Trade-off: Unified Analytical Context vs. Operational Authority**
 
-1. Ingest data into **OneLake** via Fabric shortcuts or pipelines to create a unified data estate.[^fabric-onelake]
-2. Enable **Fabric data agents** (**GA core**, formerly "AI skill") on your semantic models to allow conversational Q&A over structured data. Requires **F2+ or P1+ capacity**.[^fabric-copilot]
-3. Use **Translytical Task Flows** to embed "Action" buttons directly in Power BI reports, allowing users to trigger business processes (via Power Automate or Logic Apps) based on insights.[^translytical]
-4. For custom scenarios, mirror **Azure Cosmos DB for NoSQL** into OneLake using Fabric mirroring (GA; continuous backup required; analytics copy is read-only) to enable near real-time analytics without ETL.[^cosmos-mirroring]
+Industry analysts coined *translytical* and *HTAP* for closing the gap between seeing an analytical anomaly and acting on it, yet raw NL2SQL fails without governed metrics and write-back dashboards fail when they mutate ERP or CRM tables behind the system of record's back. Apply [Command/Query Separation (CQRS)](https://martinfowler.com/bliki/CQRS.html) across three distinct lanes: read through governed semantic models, write analytics-owned annotations to analytical stores, and send validated domain commands to the operational ledger.
 
-**Strengths:**
+{: .warning }
+> **Link to Microsoft Fabric strips Dataverse row and column security.** Connecting operational **Dataverse** tables to **OneLake** via [Link to Microsoft Fabric (`GA`)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/fabric-link-to-data-platform) avoids custom ETL, yet it consumes Dataverse Database storage for a managed replica, projects **strictly read-only** OneLake shortcuts (and **`Preview`** Fabric-backed virtual tables), and authenticates through a single **Dataverse System Administrator** principal. **Dataverse RLS, business-unit hierarchies, and Column-Level Security do not cross into OneLake.** Rebuild dynamic user RLS in a **Power BI Semantic Model on Direct Lake on OneLake (`GA`)** (never Direct Lake over SQL Delegated mode), or query Dataverse directly (**Pattern 12**) when live operational ACLs are mandatory.
 
-- **Zero-ETL:** Analyzes data where it lives (OneLake/Cosmos DB) without moving it.
-- **Actionable Insights:** Closes the loop between "seeing a problem" (Analytics) and "fixing it" (Transaction) via Task Flows.
-- **Business User Friendly:** Users interact via chat (Fabric Copilot) or familiar Power BI interfaces.
+**Three Architectural Lanes:**
 
-**Trade-offs:**
+| Lane | Locked Mechanism & Nov 2026 Status | Governance & Boundary Rules |
+| :--- | :--- | :--- |
+| **1. Read & Explain** | **Fabric Data Agent (`GA`, F2+/P1+)** over OneLake, **Power BI Semantic Models (`GA`, Direct Lake on OneLake `GA`)**, Mirrored Cosmos DB (`GA`), or **Graph in Fabric (`GA`; NL2GQL in Data Agent `Preview`)**. | **Strictly read-only** (`SELECT`/DAX/KQL/GQL only; never mutates rows). Keep **Fabric IQ** granular: parent **IQ workload, Ontology** (legacy retiring `2027-01-31`), and **Semantic views** (Apache Ossie YAML; blocks Git CI/CD & workspace private links) are **`Public Preview`**, while **Planning**, **Fabric Apps (`Rayfin`)**, and **Fabric IQ in M365 Copilot Chat & Cowork** (Cowork omits citations/DLP) are **`GA`** (**Power BI Q&A retires `2027-02`**). |
+| **2. Act from the Report** | **Power BI Translytical Task Flows (`GA`)** invoking serverless Python 3.11 **Fabric User Data Functions (`UDFs`, `GA`)** (not Power Automate or Logic Apps directly).[^translytical] | Write analytics-owned forecast overrides or triage notes into **SQL database in Fabric (`GA`)** (escalating full CRUD UIs to **Fabric Apps `GA`**), and call a **Dataverse Custom API** or domain REST endpoint for operational writes. Report slicers are UI inputs, not backend authorization; rebind UDF buttons across deployment workspaces. |
+| **3. Act on Event or Chat** | **Fabric Operations Agent (`GA`; Investigator insights & Workspace OAP `Preview`)** + **Activator (`GA`)**, or external MCP orchestrators. | **Operations Agent** evaluates 5-minute Eventhouse KQL or Ontology (`Preview`) rules under a dedicated Entra Agent ID, yet executes **Activator** actions under its **creator's delegated OBO permissions** even when another Teams user clicks Approve. In Foundry, legacy `FabricTool` was **deprecated November 6, 2026** in favor of **`FabricIQPreviewTool` (`Public Preview`)**. Keep the two Fabric MCP endpoints separate: **Published Fabric Data Agent MCP** (`api.fabric.microsoft.com/.../agent`, 1 read-only Q&A tool + `io.modelcontextprotocol/tasks`, user or **SPN** auth, unbadged in Learn) vs. **Fabric IQ MCP Server (`GA` Sept 2026)** (6 read-only Power BI tools, **delegated user OAuth only, no SPN**). |
 
-- **Fabric data agents** are for *analytics retrieval*, not general-purpose orchestration. While the core data agent is GA, cross-platform consumption routes (Copilot Studio, Microsoft Copilot, and Foundry via Fabric IQ) are in **Preview**, and the older Foundry "Microsoft Fabric" tool stops being supported on **November 6, 2026**.
-- **Fabric IQ** (the documented **Preview** Fabric workload for ontologies and graph models, with GA integrations for Chat, Cowork, and Fabric IQ MCP) is a *different* capability from the data agent. Don't let the shared "Fabric" prefix flatten two maturity levels into one plan.[^fabric-iq]
-- **Translytical task flows** removed their preview banner on Learn in March 2026, though PBIR/PBIP formats and Power BI Embedded remain unsupported.[^translytical]
-- Requires Fabric capacity and appropriate licensing.
+**Strengths & Trade-offs:**
 
-**Signals this fits:**
+- **Strengths:** Governed DAX/GQL metric accuracy without moving analytical data; instant report-to-UDF action loops on **SQL database in Fabric (`GA`)**.
+- **Trade-offs:** Paid F2+/P1+ same-region capacity alignment required; Studio's `Fabric IQ Data MCP` tool (`GA`) must use `User` auth rather than `Maker` auth to preserve RLS; external MCP responses can cross Fabric geo/compliance boundaries.
 
-- The primary goal is "Chat with Data" or "Insight-to-Action".
-- Data gravity is in OneLake or SQL/Cosmos DB.
-- Users are analysts or business decision-makers using Power BI.
+**Signals this fits:** Insight-to-action analytics, KPI exception monitoring, and conversational BI over OneLake and Power BI semantic models.
 
-**When to pivot:** If you need complex multi-step orchestration beyond simple actions, use **Pattern 5** (Agent Framework) and have it call Fabric APIs for data.
+**When to pivot:** Use **Pattern 12** for live per-record operational reads and transactional writes in Dataverse, or **Pattern 5** when multi-agent code graphs call Fabric MCP endpoints as one step among many.
 
 **Sources:**
 
-- [Microsoft Fabric Copilot overview](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview)[^fabric-copilot]
-- [OneLake shortcuts](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts)[^fabric-onelake]
-- [Azure Cosmos DB mirroring in Fabric](https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db)[^cosmos-mirroring]
-- [Translytical task flows](https://learn.microsoft.com/en-us/power-bi/create-reports/translytical-task-flow-overview)[^translytical]
-- [Fabric data agent](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent) (GA)
-- [Fabric IQ](https://learn.microsoft.com/en-us/fabric/iq/) (Preview)[^fabric-iq]
+- [Fabric data agent (`GA`)](https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent) · [Data agent MCP server](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-mcp-server) · [Fabric IQ MCP server (`GA`)](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp)
+- [Translytical task flows (`GA`)](https://learn.microsoft.com/en-us/power-bi/create-reports/translytical-task-flow-overview)[^translytical] · [Operations agent (`GA`)](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/operations-agent) · [Fabric IQ overview (`Preview` workload)](https://learn.microsoft.com/en-us/fabric/iq/overview)[^fabric-iq]
+- [Foundry Fabric IQ tool (`Preview`, replacing deprecated `FabricTool`)](https://learn.microsoft.com/en-us/fabric/data-science/data-agent-foundry-fabric-iq) · [Dataverse Link to Fabric (`GA`)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/fabric-link-to-data-platform)
 
-**Status:** Recommended for Data-First / Analytics-First scenarios
-**Confidence Level:** Medium (Fabric data agents are GA; Translytical task flows and Fabric IQ are Preview)
+**Status:** Fabric Data Agents, Translytical Task Flows, Fabric UDFs, SQL DB in Fabric, Operations Agent core, Graph core, Fabric Apps, and Fabric IQ MCP Server **`GA`**; parent Fabric IQ workload, Ontology, Semantic views, and Foundry `FabricIQPreviewTool` **`Public Preview`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 8: Agentic DevOps Lifecycle
+{: #pattern-8-agentic-devops-lifecycle }
 
 **The Trade-off: Autonomy vs. Oversight**
 
-The promise is seductive: detect an incident, generate a fix, and ship it before anyone finishes the postmortem. Safe delivery requires verified handoffs between operations and coding agents. Build an **assisted-remediation loop** around artifacts your organization already governs.
+An agent can shorten the time to a reviewable fix; it must never shorten the approval path. Safe delivery requires verified handoffs between operations and coding agents built around artifacts your organization already governs.
 
-**The Analogy: "The Two-Key Repair Shop."** Azure SRE Agent is the diagnostician that gathers evidence, and the governed incident or GitHub Issue is the work order a human authorizes. The **Copilot cloud agent** is the mechanic working on the repair in a separate branch. CI, Copilot code review, and ASSERT provide inspection evidence; OpenTelemetry keeps the service record. For code-owned agents that integrate Agent Governance Toolkit and ACS, runtime policy defines the tools and actions the mechanic may use. Branch protection and human approval hold the two keys required to merge and deploy.
+**The Analogy: "The Two-Key Repair Shop."** **Azure SRE Agent** is the diagnostician gathering telemetry evidence, and the governed incident or GitHub Issue is the work order a human authorizes. **GitHub Copilot in the cloud** is the mechanic working on a separate branch inside an isolated sandbox. CI, Copilot code review, and ASSERT supply inspection evidence; OpenTelemetry keeps the service record. Branch protection and human approval hold the two keys required to merge and deploy.
 
 {: .warning }
-> **Write the silence, not the wish.** Azure SRE Agent carries **no preview banner and documents production billing**, but Microsoft never explicitly states GA. Say "no preview banner"; do not say "GA." Its billing unit is the **AAU**. **"Azure Agent Units" is not a real term** and should never appear in a design doc.
+> **Model Azure Agent Units (AAUs) and GitHub AI Credits accurately.** **Azure SRE Agent** carries no preview banner on Microsoft Learn (per Article III, state *no preview banner* rather than an unstated GA claim) and bills in **Azure Agent Units (AAUs)** at **4 AAUs per provisioned agent-hour always-on** plus active flow usage. **Stopping an SRE Agent halts active flows only; the 4 AAU/hr base charge continues until the agent is deleted.** On the GitHub side, **GitHub AI Credits** ($0.01/credit; 1,900 Business / 3,900 Enterprise pooled monthly per seat after the September 1, 2026 promo reset, plus $0 GHEC Copilot-access / $10 standalone usage-metered options) replaced PRUs on June 1, 2026 (except legacy annual Pro/Pro+ until renewal), while **Agentic Autofix (`GA`)** draws from a separate **Code Security / Advanced Security AI Credit budget** plus Actions minutes.
 
 **Approach:**
 
-1. **Configure:** Enable **GitHub Copilot cloud agent** (renamed from "coding agent," **GA on all paid plans including Student and not available on Copilot Free**) for approved repositories. Define its access, workflow-approval policy, branch protection, and required reviews. Encode conventions in **`AGENTS.md`** (GitHub calls these "agent instructions") and in repository **custom agents** (`.md` files with YAML frontmatter under `.github/agents/`, shareable at org level from `.github` or `.github-private`) rather than re-typing them into every prompt. Custom agents are **GA** for the cloud agent, VS Code, and Visual Studio, and **Public Preview** for JetBrains, Eclipse, and Xcode. GitHub's own caveat on agent instructions: *"currently not supported by all Copilot features."* The GitHub Copilot app can provide a shared desktop control surface for issues, sessions, pull requests, and CI.
-2. **Plan:** Start work from a GitHub Issue, a Copilot prompt, an `@copilot` pull-request comment, or a reviewed schedule/event automation. Use issues for planned work, PR comments for review fixes, and automations for bounded recurring tasks.
-3. **Code:** The cloud agent researches the repository, creates a plan when requested, works in its GitHub Actions-powered environment, writes code on a branch, and runs the repository's build and test commands.
-4. **Review:** Open or review the pull request. Require CI, tests, dependency and security scans, code-owner review, and branch protection. Copilot code review adds another source of evidence.
-5. **Merge:** A permitted human or existing policy-controlled automation merges only after the required checks and approvals pass.
-6. **Deploy:** The existing CI/CD pipeline deploys the change and preserves rollback authority.
-7. **Monitor:** Configure **Azure SRE Agent** against the production resources and telemetry it needs, then use it to investigate incidents and verify recovery. It bills in **AAU at 4 AAU per agent-hour** always-on plus variable usage, and ships six built-in subagents: **Explore, Plan, CodeReview, Bash, Verification, GeneralPurpose**.
-8. **Fix:** Capture SRE Agent's evidence in a reviewed incident record or GitHub Issue. A human narrows scope, defines acceptance criteria, and authorizes another pass through the loop.
+1. **Configure:** Enable **GitHub Copilot cloud agent** (**`GA`** on paid plans) and choose the execution host: **GitHub Cloud Sandboxes (`GA` October 28, 2026; billing active November 23)** for resumable multi-repo sessions across desktop/web/CLI, **Actions** for single-repo custom runners, or **Remote** registered hosts. Pair with **GitHub Copilot CLI (`GA`; Entra sign-in `Public Preview`)** and **VS Code Agent mode (`GA`; legacy extension-host Local harness deprecated, removing February 2027)**. Encode repo standards in **`AGENTS.md`** (*"currently not supported by all Copilot features"*) and custom agents (`.github/agents/*.agent.md`, **`GA`** for cloud agent/VS Code/Visual Studio; **`Public Preview`** for JetBrains/Eclipse/Xcode). *(Lifecycle note: **GitHub Models** retired July 30, 2026; **GitHub Spark** on GitHub.com retired August 31, 2026.)*
+2. **Plan & Automate:** Trigger work from Issues, `@copilot` PR comments, **GitHub Agentic Workflows (`gh-aw`, `GA` October 28, 2026)** compiling Markdown into read-only-by-default Actions YAML with explicit safe outputs, or **Agentic Autofix (`GA` October 15, 2026)** batching up to 25 default-branch CodeQL alerts into draft PRs.
+3. **Code, Review, & Evaluate:** Require CI, security scans, **Copilot Code Review** (**`GA`** on GitHub and **`GA` on Azure Repos** at Ignite; adaptive effort, cross-repo context, secret detection, and desktop ADO integration **`Public Preview`**), and **Copilot Evals (`Public Preview`)** before human/policy-gated merge and CI/CD deployment.
+4. **Monitor & Remediate:** Point **Azure SRE Agent** (six subagents: *Explore, Plan, CodeReview, Bash, Verification, GeneralPurpose*) at production Azure Monitor telemetry to investigate incidents, then write reviewed findings to a GitHub Issue so a human authorizes the next repair pass.
 
-**Governance layer (non-negotiable for production use):**
+**Governance Layer:**
 
-- **Agent Governance Toolkit v4.1.0 (Public Preview, MIT OSS):** Optional application-layer middleware for runtime checks. It has zero GA features, ACS is beta, main v5 is unreleased, APIs can change, and it is not a managed service or support boundary.
-- **ASSERT (open-source research project):** Executable behavior evaluations. It complements runtime policy; it is not AGT coverage or a managed penetration-testing product.
-- **OpenTelemetry observability:** Agent actions emit structured traces. When the agent creates a file, runs a test, or calls an API, you can see it in your existing observability stack (Grafana, Datadog, Azure Monitor). This is how you build trust incrementally: start by watching everything, then relax oversight as patterns prove reliable.
+- **Agent Governance Toolkit (`AGT`):** MIT-licensed SemVer open-source middleware (`v4.1.0` latest formal GitHub release; unreleased `v5`/`main` stripped commercial stage strings via PR `#4373` and targets alpha `agent-control-spec`; OWASP Agentic Top 10: 7 Full, 3 Partial; zero Microsoft SLA).
+- **ASSERT (open-source research project) & OpenTelemetry:** Executable behavioral evals plus structured `gen_ai.*` traces into Azure Monitor, Grafana, or Datadog.
 
-**Strengths:**
+| Component | Post-Ignite Nov 2026 Status |
+| :--- | :--- |
+| **Copilot Cloud Agent & Cloud Sandboxes** | **`GA`** on paid plans (Cloud Sandboxes `GA` Oct 28, 2026) |
+| **Copilot CLI & `gh-aw` Agentic Workflows** | **`GA`** (CLI Entra sign-in `Public Preview`) |
+| **Agentic Autofix (CodeQL)** | **`GA`** Oct 15, 2026 (Code Security AI Credits + Actions minutes) |
+| **Copilot Code Review (GitHub & Azure Repos)** | **`GA`** (adaptive effort, secret detection, cross-repo, & desktop ADO `Public Preview`) |
+| **Copilot Evals & Custom Agents (JetBrains/Eclipse/Xcode)** | **`Public Preview`** (Custom agents `GA` in cloud/VS Code/VS) |
+| **Azure SRE Agent** | **No preview banner on Learn**; 4 AAU/hr always-on until **deleted** |
+| **Agent Governance Toolkit / ASSERT** | **MIT SemVer OSS (`v4.1.0` / alpha `agent-control-spec`)** / **OSS research** |
 
-- **Asynchronous Productivity:** Developers offload routine tasks (test coverage, dependency updates, boilerplate) and focus on architecture and review.
-- **Governed Handoff:** Issues, pull requests, checks, and incident records create an auditable seam between diagnosis and code change.
-- **Assisted Remediation:** Production evidence reaches a coding workflow quickly without pretending the loop is self-healing.
-- **Auditable Seams:** policy checks, evaluations, traces, issues, and pull requests can produce evidence for security review when each layer is configured and operated correctly.
+**Signals this fits:** Mature DevOps teams with strong automated test suites and branch protection looking to offload routine maintenance, vulnerability remediation, and incident triage.
 
-**Trade-offs:**
-
-- **Trust is Earned, Not Configured:** weak tests and permissive branch rules turn fast PR creation into fast regression creation.
-- **No verified direct handoff:** integration happens through governed artifacts unless current official documentation establishes another path.
-- **Tooling maturity varies:** verify each GitHub cloud-agent feature. AGT is Public Preview; ASSERT is a separate OSS research project.
-
-**Signals this fits:**
-
-- Team spends significant time on maintenance, boilerplate, or firefighting.
-- Mature DevOps practices (CI/CD, automated testing) are already in place.
-- "Inner loop" velocity is a bottleneck.
-- Security and compliance teams need an auditable governance story for AI-generated code.
-
-**When to pivot:** If the codebase lacks reliable builds, tests, and branch protection, establish those controls before delegating remediation. An agent without a test suite is a merge request without a safety net.
+**When to pivot:** Establish deterministic CI tests and branch protection first; an agent without a test suite only manufactures regressions faster.
 
 **Sources:**
 
-- [About GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
-- [About the GitHub Copilot app](https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app)
-- [Managing issues and pull requests with the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/managing-issues-and-pull-requests)
-- [About GitHub Copilot code review](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review)
-- [About Copilot automations](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations)
-- [Azure SRE Agent overview](https://learn.microsoft.com/en-us/azure/sre-agent/overview)
-- [Azure SRE Agent GitHub connector](https://learn.microsoft.com/en-us/azure/sre-agent/github-connector)
-
-**Component Status:**
-
-| Component | Status |
-|-----------|--------|
-| GitHub Copilot cloud agent | Available on paid Copilot plans; entry-point and automation availability varies |
-| GitHub Copilot app | Available on all Copilot plans; cloud sandboxes remain Public Preview |
-| Copilot code review | Available on paid Copilot plans; Azure DevOps integration remains Public Preview |
-| Copilot automations | Available for eligible plans and private or internal repositories |
-| Agent Merge | Available through the GitHub Copilot app; merge remains subject to repository rules and required checks |
-| Agent Governance Toolkit / ACS | Public Preview OSS / beta policy layer; zero GA features |
-| ASSERT | Open-source research project |
-| Azure SRE Agent | **No preview banner; production billing documented. Microsoft never explicitly states GA.** Billed in **AAU (4 AAU/agent-hour + variable)**. Six subagents: Explore, Plan, CodeReview, Bash, Verification, GeneralPurpose |
-| Custom agents (`.github/agents/*.md`) | **GA** for cloud agent, VS Code, Visual Studio; **Public Preview** for JetBrains, Eclipse, Xcode |
-| `AGENTS.md` agent instructions | Official GitHub mechanism, with documented precedence. GitHub caveat: *"currently not supported by all Copilot features"* |
-| GitHub Copilot SDK | **GA.** Python, TypeScript, Go, .NET, Java, Rust |
+- [GitHub Cloud Sandboxes (`GA`)](https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/) · [GitHub Agentic Workflows `gh-aw` (`GA`)](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) · [Agentic Autofix (`GA`)](https://github.blog/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/)
+- [Copilot Code Review Ignite updates (`Azure Repos GA`)](https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/) · [Copilot Evals (`Public Preview`)](https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/)
+- [Azure SRE Agent overview](https://learn.microsoft.com/en-us/azure/sre-agent/overview) · [Azure SRE Agent pricing & AAUs](https://learn.microsoft.com/en-us/azure/sre-agent/pricing-billing) · [Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit)
 
 **Status:** Recommended as assisted remediation with mandatory human and branch-policy gates
-**Confidence Level:** High for the artifact-based pattern; no direct SRE-to-cloud-agent handoff is claimed
+**Confidence Level:** High
 
 ### Pattern 8b: The Copilot SDK → Foundry Hosted Agents Seam
-{: .no_toc }
+{: #pattern-8b-the-copilot-sdk--foundry-hosted-agents-seam }
 
-**The Trade-off: Developer velocity vs. enterprise hosting.**
+**The Trade-off: Developer Velocity vs. Enterprise Hosting Contract**
 
-There is a moment in every successful developer-loop experiment where the tool stops being a tool. Someone says "we should give this to the support team," and suddenly your CLI script needs identity, networking, audit, and an on-call rotation. That moment has a name in the Microsoft stack: it is the seam between the **GitHub Copilot SDK** and **Microsoft Foundry Agent Service**.
+Every successful developer-loop agent eventually hits the moment someone asks to hand it to Customer Support, and suddenly a local tool needs Entra identity, VNet egress rules, audit logs, and an on-call rotation. Rewrite this seam in your head as a **three-way hosting decision**, not an automatic promotion button.
 
-**The Analogy: The Food Truck and the Restaurant.** The food truck is fast, personal, and parks wherever the work is. The restaurant has a licensed kitchen, a health inspector, and a lease. Same cooking. Completely different obligations. The seam is not an upgrade. It is a change of business model.
+**The Analogy: The Food Truck and the Restaurant.** The food truck is fast, personal, and parks wherever the work is. The restaurant has a licensed kitchen, a health inspector, and a lease. Same cooking; completely different obligations.
 
-**Approach:**
+**Choose Your Hosting Contract:**
 
-1. Build the agent with the **GitHub Copilot SDK** (**GA**), which wraps the Copilot CLI engine over JSON-RPC. Bindings: **Python, TypeScript, Go, .NET, Java, Rust**. Bring-your-own-key supports OpenAI, Microsoft Foundry, and Anthropic.
-2. Wire enterprise identity deliberately. **Entra and managed identity are supported** through `bearerTokenProvider` composed with the Azure Identity SDK. There is **no built-in Entra provider type**, so you compose it yourself.
-3. Host it as a **Foundry Hosted agent**. Microsoft Foundry Agent Service explicitly lists the GitHub Copilot SDK as a supported framework for Hosted agents.
-4. Apply the same channel-by-channel validation as **Pattern 9** if the agent is to reach Microsoft 365 surfaces.
+1. **Self-Host Microsoft Copilot SDK 2.0 (`GA`, renamed October 28, 2026 from GitHub Copilot SDK) on ACA or AKS:** Shipped across **six `GA` language bindings** (**Node.js/TypeScript, Python, Go, .NET/C#, Java, and Rust**; migrating packages from `@github/copilot-sdk` / `github-copilot-sdk` to `@microsoft/copilot-sdk` / `microsoft-copilot-sdk`). **SDK 2.0 rebuilt the core in native Rust** (in-process C ABI rather than shelling out to a CLI subprocess per user), adding **`mode: "empty"` high-density multi-session hosting** (disabling untrusted shell execution), per-session `github.tokenProvider` and Entra `bearerTokenProvider` auth, explicit `defineTool` allowlists, pluggable durable `sessionFs` event journals, and multi-client **Agent Host Protocol (`AHP`)**. Note: in-process Rust execution is **not** a VM sandbox, and BYOK against Foundry bills **Azure tokens + container compute** rather than GitHub AI Credits.
+2. **Deploy to Foundry Hosted Agents (`GA` service; `Python 3.13/3.14` and `C# .NET 10` ONLY):** Gives each session a dedicated VM-isolated sandbox (up to 16 vCPU/32 GiB, configurable 2m-to-4h idle timeout `GA`, shared subnet IPs `GA`), Entra Agent ID, and direct M365 publishing (Pattern 9).
+3. **Use the Microsoft Copilot Harness in Foundry (`Public Preview`, announced October 28, 2026; billing starts December 1, 2026):** Zero-container managed runtime option for **Foundry Prompt Agents** invoked over the **Responses API** when you want Copilot's multi-step skill and file loop without maintaining container images (does not currently support BYOM gateway connections).
 
 {: .warning }
-> **The limit that decides your language, stated before you write a line.** **Microsoft Foundry Hosted agents support Python and C# only.** The Copilot SDK ships six language bindings; Foundry hosting accepts two of them. A **Go, Rust, Java, or TypeScript** Copilot SDK agent is **not directly hostable** as a Foundry Hosted agent. You will self-host it (Container Apps, AKS, App Service) or reimplement it in Python or C#. This is the single most expensive detail in the developer-loop journey, and it is cheapest to learn on day one.
+> **The language gate decides day one.** **Foundry Hosted Agents support Python (`3.13`/`3.14`) and C# (`.NET 10`) only** as documented first-party runtimes. While **Microsoft Copilot SDK 2.0** ships six `GA` bindings, **TypeScript, Go, Java, and Rust** SDK agents belong on **Azure Container Apps or AKS** (using `mode: "empty"` for multi-session density, or container/VM isolation when untrusted shell execution is active) rather than a forced Python/C# rewrite.
 
-**When to pivot:** If the agent never leaves the developer's machine, stay on the SDK and skip the seam entirely. If it needs per-session isolation and governed identity but your language is unsupported, host it yourself with **Pattern 2** rather than rewriting under deadline pressure.
+**When to pivot:** Keep local developer tools on the CLI/SDK without cloud hosting; self-host on ACA/AKS (**Pattern 2**) for TypeScript/Go/Java/Rust or high-density `mode: "empty"` workloads; validate channel limits with **Pattern 9** before exposing to Microsoft 365.
 
 **Sources:**
 
-- [GitHub Copilot SDK](https://github.com/microsoft/copilot-sdk)
-- [Microsoft Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) (Hosted agents: Python and C# only)
+- [Microsoft Copilot SDK (`microsoft/copilot-sdk`)](https://github.com/microsoft/copilot-sdk) · [Microsoft Copilot SDK 2.0 Ignite architecture](https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/) · [SDK rename changelog](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk/)
+- [Foundry Hosted Agents language & runtime spec (`GA`)](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents#language-support) · [Microsoft Copilot harness in Foundry (`Public Preview`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 
-**Status:** Copilot SDK **GA**; Foundry Hosted agents have mixed maturity and a hard language limit
-**Confidence Level:** High for the seam's existence and the language limit
+**Status:** Microsoft Copilot SDK 2.0 and Foundry Hosted Agents **`GA`** (Python & C# only on Hosted Agents); Microsoft Copilot harness for Foundry Prompt Agents **`Public Preview`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 9: Foundry Agent → M365 Copilot Publish Path
+{: #pattern-9-foundry-agent--m365-copilot-publish-path }
 
-**The Trade-off: Distribution Speed vs. Surface Certainty**
+**The Trade-off: Distribution Speed vs. Surface Certainty ("One Brain, Inspected Doors")**
 
-Publishing is a border crossing where the agent's identity, tools, and channel behavior each require validation before entry. The core agent logic may remain intact across that journey.
+Publishing an existing agent into enterprise chat is a border crossing where channel protocols, citations, attachments, and downstream OBO tokens routinely degrade if assumed instead of tested. Standard assistive publishing from **Microsoft Foundry** to **Microsoft 365 Copilot and Microsoft Teams** is now **`GA`** via both the Foundry portal and the `v1` REST API (`POST .../agents/<name>/microsoft365/publish?api-version=v1` with `publishAsAutopilot: false`, superseding the stale portal-only note in `migrate-agent-applications`).[^foundry-to-copilot][^foundry-publish-share] Yet **`GA` store publishing does not mean universal UX parity.**
 
-**Approach:**
+{: .warning }
+> **Inspect all four direct-publish constraints on day one.**
+> 1. **No citations:** Direct-published Foundry agents do not render citations in Microsoft 365 Copilot or Teams.
+> 2. **No streaming on translated Responses:** Default **Activity-to-Responses translation** (all Prompt Agents and Responses-based Hosted Agents) cannot stream replies or handle interactive card callbacks; streaming requires a Hosted Agent running the **Native Activity adapter** (**Python `GA`; .NET `Preview`**).
+> 3. **Teams vs. Copilot asymmetry:** File uploads and image generation work in **Microsoft Teams**, **not** in **Microsoft 365 Copilot** (and RMS-encrypted uploads fail if the service identity cannot decrypt them).
+> 4. **Public IP-filtered Activity ingress, not Private Link:** M365 and Teams cannot traverse Private Link. Private-network Foundry projects (`PNA: Disabled`) get `403` in the portal and must publish via `v1` REST with `enable_m365_public_endpoint: true`, opening a service-managed, source-IP-filtered public exception solely on the `activity` route while keeping `responses`, `a2a`, and `mcp` private. If security policy forbids that exception, rule out direct publish.
 
-1. Build and test a current **Prompt Agent (GA)** or **Hosted Agent (mixed maturity)** in Microsoft Foundry. If selecting Hosted Agents, apply the compute, session, storage, identity, networking, region, and package constraints in [Technologies]({{ '/docs/technologies#the-hosted-agent-constraint-card' | relative_url }}).[^foundry-publish]
-2. Use the current agent endpoint and agent identity. Do not build a new path around legacy **Agent Applications**, which are deprecated.[^foundry-publish-share]
-3. Assign least-privilege RBAC to the current agent identity for every downstream resource and test both user-delegated and background execution paths where applicable.
-4. Translate the business requirements and acceptance criteria into a representative evaluation dataset, evaluators, thresholds, and failure-handling rules. Run the evaluation against the Foundry endpoint to establish a release baseline for task completion, answer quality, groundedness, tool use, safety, latency, and any scenario-specific outcomes.[^foundry-agent-evaluation]
-5. Distribute to Microsoft 365 Copilot or Teams through the documented **GA** publish path.[^foundry-to-copilot]
-6. Test every tool, identity, and channel combination independently, then rerun the same business-requirement evaluations through each target surface. A successful Responses API call does not prove equivalent behavior in Teams, Word, Outlook, or mobile.
+**Compare the Four Doors into Microsoft 365:**
 
-**Strengths:**
+| Door | Maturity | Choose When & Identity Rule |
+| :--- | :--- | :--- |
+| **1. Direct Assistive Store Publish** | **`GA`** (portal & `v1` REST) | Existing versioned Prompt or Hosted Agent (`instance_identity != null`; recreate legacy null-identity agents) fits within the four limits above. Uses `BotServiceRbac` (**`Foundry Agent Consumer`** RBAC for `Just you`/`Shared`) or `BotServiceTenant` (tenant-wide after M365 admin approval; B2B guests rejected; unify TAC/MAC app availability). |
+| **2. Foundry Autopilot Blueprint** | **`Frontier Preview`** (Hosted Agents only) | `publishAsAutopilot: true` provisions a dedicated Entra `agentUser` account and M365 resources (mailboxes/Teams/OneDrive entering **`Frontier Public Preview`** November 24, 2026 at 100 Copilot Credits/agent/month + usage) to eliminate unattended and group-chat Confused Deputy leaks. |
+| **3. Copilot Studio Front Door** | **`Preview`** connected-agent seam (Pattern 1) | A fusion squad owns conversational triage, approvals, or human handoff in Studio (adds an extra hop, 1-level delegation cap, prompt rephrasing, and a Copilot Credit bill). |
+| **4. Code-Owned Channel Adapter** | **`GA`** SDKs (Pattern 4) | You require citations, bespoke card state, or **`AgentOnBehalfOfUser` (`Preview`)** custom MCP delegation (which is blocked on Azure Bot Service direct-publish channels, whereas allowlisted Microsoft `UserEntraToken` and per-tool `OAuth2` sign-in cards work). |
 
-- Reuses a current Foundry agent endpoint while validating Microsoft 365 as an additional distribution surface.
-- Keeps distribution optional: the custom endpoint remains the controlled baseline while the Microsoft 365 channel is validated.
+**Separate Entra Agent ID (`GA`) from Agent 365 (`GA`) Governance:**
 
-**What you gain by surfacing inside M365 Copilot:**
+- Every published Foundry agent receives a secretless **Microsoft Entra Agent ID (`GA`)** and syncs automatically into the **Microsoft Agent 365 Registry (`GA`)** (`AI Reader`/`AI Administrator` views inventory without extra seats).
+- Ingesting runtime telemetry, Purview audit, and Defender Dynamic Agent Risk (**`Preview`**) requires Agent 365 / M365 E7 licensing, `agent365Config` opt-in, **Microsoft OpenTelemetry Distro** instrumentation on Hosted Agents, and cross-geo review (Foundry region vs. M365 chat vs. Entra tenant geo). Third-party **Connected Platforms** discovery (Bedrock, Vertex AI, Agentforce, Genie, Claude, Oracle, Snowflake) is manual and read-only by default.
 
-Microsoft 365 can become the front door, but channel distribution does not erase surface differences. Treat each documented surface as a separate acceptance test. The useful mental model is **one brain, inspected doors**: shared agent logic behind channels that each need identity, tool, rendering, audit, and lifecycle validation.
+**Signals this fits:** Teams already operating evaluated Foundry agents (`Prompt` or `Hosted`) who want governed M365/Teams reach alongside a custom endpoint.[^foundry-agent-evaluation]
 
-**Trade-offs:**
-
-- Legacy and current agent models differ in endpoint, identity, tool, and RBAC behavior; migration requires explicit retesting.[^foundry-publish-share]
-- Tool availability and authentication can differ by channel. Do not promise universal Microsoft 365, custom-app, or mobile parity.
-- If the agent requires a fully custom visual experience (e.g., generative UI, streaming canvas, or drag-and-drop interactions), consider the AG-UI protocol (Pattern 5) alongside or instead of the M365 Copilot channel. Not every experience fits a conversational surface, and that's fine.[^foundry-to-copilot]
-
-**Signals this fits:**
-
-- You already build agents in Foundry and want to reach users inside Microsoft 365 without rewriting the agent.
-- The team wants to test both a custom endpoint and Microsoft 365 distribution without coupling their release gates.
-- Governance teams require explicit identity, RBAC, audit, and channel approval evidence.
-
-**When to pivot:** If the agent is primarily M365-facing with no custom app requirement, start with **Pattern 1** (Copilot Studio) for faster time-to-value. If the agent needs bespoke UI with streaming and human approvals, stay in Foundry with the AG-UI protocol (Pattern 5) instead of publishing to Copilot.
+**When to pivot:** Choose **Pattern 4** if missing citations, streaming, Private Link ingress, or custom OBO blocks acceptance; pair **AG-UI** (**Pattern 5**) when users need a generative canvas rather than chat.
 
 **Sources:**
 
-- [Migrate legacy Agent Applications](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-agent-applications)[^foundry-publish-share]
-- [Publish agents to Microsoft 365 Copilot and Teams](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot)[^foundry-to-copilot]
-- [Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)[^foundry-publish]
+- [Publish Foundry agents to M365 Copilot and Teams (`GA`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot)[^foundry-to-copilot] · [REST & VNet publishing (`enable_m365_public_endpoint`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot-virtual-network)
+- [Foundry Autopilot & Agent 365 (`Frontier Preview`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/agent-365) · [Agent 365 integration](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration) · [Connected Platforms](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms)
+- [Foundry user delegation](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/user-delegation) · [Evaluate Foundry agents](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent)[^foundry-agent-evaluation]
 
-**Status:** GA parent Agent Service and **GA** Microsoft 365 / Teams publish path (Learn GA readiness table, updated 2026-09-23); Hosted Agent SDK packages have mixed maturity
-**Confidence Level:** High for lifecycle posture; channel fit requires workload-specific validation
+**Status:** Foundry Agent Service, Entra Agent ID, Agent 365, and Direct Assistive Publish **`GA`**; Foundry Autopilot **`Frontier Preview`**; `.NET` Native Activity, `AgentOnBehalfOfUser`, and Dynamic Agent Risk **`Preview`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 10: Foundry IQ Grounded Agent
+{: #pattern-10-foundry-iq-grounded-agent }
 
-**Approach:**
+**The Trade-off: Agentic Recall vs. Latency and Authority ("Authority Before Relevance")**
 
-1. Create a **knowledge base** in Azure AI Search using the agentic retrieval API. Define knowledge sources (Azure Blob, SharePoint, OneLake, web via Bing), configure retrieval instructions, and set reasoning effort.[^foundry-iq-connect]
-2. Connect the knowledge base to a **Foundry Agent Service** agent via MCP. Create a project connection pointing to the knowledge base's MCP endpoint and configure the agent with the `knowledge_base_retrieve` tool.[^foundry-iq-connect]
-3. Write agent instructions that explicitly require using the knowledge base for grounding and returning "I don't know" when retrieval doesn't contain the answer. This prevents hallucination and enforces citation discipline.[^foundry-iq-connect]
-4. Enable **permission-aware retrieval** by synchronizing ACLs from source systems and configuring the agent to run queries under the caller's Entra identity.[^foundry-iq-overview]
-5. Test in the Chat Playground, then invoke the current agent endpoint from the custom app. If adding Microsoft 365 distribution, apply Pattern 9's Early Access Preview gates.[^foundry-publish-share]
+A support agent answering *"Which return policy governs this enterprise contract?"* needs the current policy, strict document permissions, and a deterministic way to abstain when evidence is missing. More retrieval reasoning cannot cure stale ACLs or turn a document index into a transactional system of record. Start with single-pass hybrid search; adopt agentic retrieval only when multi-query decomposition across heterogeneous sources measurably lifts recall.
 
-**Strengths:**
+**Foundry IQ Rename & Production Contract Split:**
 
-- Permission-aware by design: ACL sync and Purview label enforcement mean agents never expose content the user isn't authorized to see.[^foundry-iq-overview]
-- Citation-backed responses with extractive data give downstream agents raw content for reasoning, not pre-digested summaries.[^foundry-iq-overview]
-- Multiple agents can share a single knowledge base, eliminating redundant indexing and ensuring consistent grounding across agent workloads.[^foundry-iq-overview]
+- **Official Rename:** In November 2026, Microsoft renamed **Azure AI Search** to **Foundry IQ (`Foundry IQ [Azure AI Search]`)**, while keeping the `Microsoft.Search` resource provider, `*.search.windows.net` endpoints, SDK namespaces, and RBAC roles unchanged (**knowledge base** replaced *knowledge agent*; *Serverless tier conflict:* Learn's November 2026 `whats-new` marks **Serverless `GA`**, while the November 17 Ignite blog targets December 2026).[^foundry-iq-overview]
+- **Path 10A (End-to-End `GA` Production Contract via `2026-10-01` REST):** Application or agent code calls the **`2026-10-01` `GA` REST data plane** (`retrieve`) directly (replacing the narrower `2026-04-01` extractive baseline). Supports model-backed query planning across **`minimal`, `low`, and `medium` (`GA`)** reasoning effort, **`extractiveData`** (raw chunks + references) or **`answerSynthesis`** (model-written answer + references), SSE, and **`GA` document-level ACL trimming** across Search indexes, Blob/ADLS Gen2, **indexed SharePoint (`GA`)**, basic indexed OneLake files, indexed Azure SQL/MI, direct file uploads, and Bing-backed `web` (`GA`, noting `web` still uses Grounding with Bing and egresses outside Azure geo/compliance boundaries, distinct from **`GA` Web IQ** powering Foundry's `Web Search` tool).
+- **Path 10B (`Public Preview` Managed Bridge & Frontier Retrieval):** Connecting **Foundry Agent Service** via project `RemoteTool` (`2025-10-01-preview`) to the KB MCP endpoint (`knowledge_base_retrieve` on **`2026-11-01-preview`**), **Azure and Foundry portal KB authoring**, **Microsoft Retriever 1 / `auto` reasoning effort (`2026-11-01-preview`)**, entity/topic knowledge graphs, **Remote SharePoint** (via Copilot Retrieval API), **Remote MCP / Work IQ / Fabric Data Agent / Fabric Ontology** KB sources, OneLake query-time permissions, and **Purview sensitivity-label enforcement** all remain **`Public Preview`** (**Dataverse is not a native Foundry IQ KB source**).[^foundry-iq-connect]
+- **Separate Auth & Multimodal Ingestion:** Authenticate Search service calls with a least-privilege workload identity and pass the caller's delegated Entra token in `x-ms-query-source-authorization` for document trimming. Use **Azure Content Understanding in Foundry Tools (`GA` on `2025-11-01`; Agentic mode `Public Preview`)** plus the **`GA`** Search enrichment skill, layout-aware semantic chunking, and figure descriptions (`GA` on `2026-10-01`) at ingestion rather than query time.
 
-**Trade-offs:**
+**Choose Grounding by Authority Before Relevance:**
 
-- Foundry IQ's agentic retrieval is **GA via the 2026-04-01 REST API, but portal experiences remain preview-only.** Build against the REST API if you need a supported production path; treat the portal authoring flow as preview tooling.[^foundry-iq-overview]
-- LLM-based query planning adds cost and latency; use `minimal` reasoning effort for cost-sensitive scenarios that don't need multi-hop retrieval.[^foundry-iq-connect]
-- Knowledge source support is limited to the documented set. Custom databases or APIs require building your own indexer pipeline into AI Search first.[^foundry-iq-faq]
+| Enterprise Question | Authoritative Grounding Plane | Why It Owns the Answer |
+| :--- | :--- | :--- |
+| *"Which approved return policy clause applies?"* | **Foundry IQ (`2026-10-01` REST `GA`; KB MCP `Preview`)** | Curated, multi-repository document evidence with owned chunking, citations, and ACL sync. |
+| *"What did the account team agree in yesterday's call?"* | **Work IQ / M365 Copilot (`GA` delegated OBO)** | Live collaboration signals across meetings, mail, chats, and files (**Pattern 3**; Foundry IQ Work IQ bridge is `Preview`). |
+| *"What was Q3 net return rate under Finance's DAX logic?"* | **Fabric Data Agent / Fabric IQ MCP (`GA`; Ontology `Preview`)** | Governed semantic measures and OneLake analytical aggregates (**Pattern 7**). |
+| *"What is the live payout status of return case #734?"* | **Microsoft Dataverse (`GA` table grounding, Ask API, & `/api/mcp`)** | Operational row/column permissions and live transactional state (**Pattern 12**). |
 
-**Signals this fits:**
+**Signals this fits:** Custom or multi-agent applications needing governed, citation-backed retrieval across mixed Azure and enterprise document repositories.
 
-- The agent needs governed access to enterprise documents across multiple repositories with user-level permission enforcement.
-- Compliance teams require citation-backed responses with traceable source attribution.
-- You want a shared knowledge layer that multiple agents can query without duplicating indexing infrastructure.
-
-**When to pivot:** Use **Pattern 3** (M365 Knowledge Grounding) when data lives exclusively in M365 and users consume the agent inside Copilot. Use **Pattern 2** (Pro-Code First) with direct Azure AI Search calls when you need full control over the retrieval pipeline.
+**When to pivot:** Choose **Pattern 3** when content lives inside Microsoft 365 for Copilot users, **Pattern 7** for governed BI metrics, or **Pattern 12** for live operational records.
 
 **Sources:**
 
-- [Foundry IQ overview](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq)[^foundry-iq-overview]
-- [Connect Foundry IQ to Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect)[^foundry-iq-connect]
-- [Foundry IQ FAQ](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/foundry-iq-faq)[^foundry-iq-faq]
+- [What's new in Foundry IQ (Azure AI Search, `2026-10-01` GA)](https://learn.microsoft.com/en-us/azure/search/whats-new#november-2026) · [Agentic retrieval overview](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview) · [Document-level access control](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview)
+- [Foundry IQ overview](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq)[^foundry-iq-overview] · [Connect Foundry IQ to Foundry Agent Service (`Preview` MCP bridge)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect)[^foundry-iq-connect]
 
-**Status:** Agentic retrieval **GA via the 2026-04-01 REST API; portal experiences preview-only** + GA Foundry Agent Service. Underneath it is **Azure AI Search**, which **was not renamed** in the Foundry rebrand.
-**Confidence Level:** Medium-High (GA REST surface, preview portal tooling, GA runtime)
+**Status:** Foundry IQ `2026-10-01` REST data plane (`minimal`/`low`/`medium`, synthesis, document ACLs) and Content Understanding (`2025-11-01`) **`GA`**; portal KB authoring, Foundry Agent Service `RemoteTool`/MCP bridge, `2026-11-01-preview` (`auto` / Microsoft Retriever 1), Remote SharePoint/MCP/IQ sources, and Purview label enforcement **`Public Preview`**
+**Confidence Level:** High
 
 ---
 
 ## Pattern 11: Responses API Migration (Assistants → Agents)
+{: #pattern-11-responses-api-migration-assistants--agents }
 
-The Assistants API is on a documented sunset path toward the Foundry Agents Service and the Responses API. This is not a deprecation warning buried in release notes. It is a cutoff, and if you have production workloads on the Assistants API, migration is not a backlog item. It is the work.
+**The Trade-off: A Wire-Protocol Cutover Disguised as an SDK Upgrade**
+
+Migrating off the **Assistants API** or **Classic Foundry Agents v1** is not a package bump. You are cutting over from server-polled state machines (`Threads` + `Runs`) to item streams and caller-owned tool loops (`Conversations` + `Responses`), with **zero server-side state migration**.
 
 {: .warning }
-> **The sunset date has passed.** Learn's [classic navigation guide](https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic) (updated 2026-09-14) confirms **August 26, 2026** as the Assistants API sunset date (alongside the `azure-ai-inference` SDK retirement). If you still have workloads on the Assistants API, treat migration to the Foundry Agent Service and Responses API as an immediate cutover.
+> **Track the four verified Foundry cutover dates (`2026-11-24`).**
+> - **August 26, 2026 (PASSED):** Official sunset date for the **Assistants API** (`client.beta.assistants` / Azure OpenAI Assistants) and `azure-ai-inference` SDK ([Migrate from Foundry classic](https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic); classic doc banners still display static future-tense text, so treat any surviving workload as an emergency cutover).
+> - **October 14, 2026 (PASSED):** **Azure OpenAI On Your Data** retired (move retrieval to **Pattern 10**).
+> - **December 1, 2026 (IMMINENT):** **Foundry Workflows** visual portal designer retires (**Pattern 5**).
+> - **March 31, 2027 (ACTIVE DEADLINE):** **Classic Foundry Agents v1** (`create_agent()`, classic Threads/Runs) retires ([Classic Agent Service What's New](https://learn.microsoft.com/en-us/azure/foundry-classic/agents/whats-new)).
 
-The good news: you don't have to do this alone, and you don't have to do it by hand.
+**Five Engineering Cutover Gates:**
 
-**Approach: Three Migration Paths**
+1. **Audit target region and dropped Classic tools first:** Verify your Foundry resource sits in a Responses API-supported region (`navigate-from-classic`), and pick either persisted **Foundry Agents v2 (`GA`)** or app-owned **Ephemeral Responses API (`GA`)** calls. Per the [agent tool availability matrix](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate#agent-tool-availability), **three Classic Foundry tools do not carry over** and require redesign:
+   - **Azure Functions (`Dropped`):** Rebuild as a `Function` tool, `OpenAPI` tool, Logic Apps action, or custom MCP server on Azure Functions (`/runtime/webhooks/mcp`).
+   - **Connected Agents (`Dropped`):** Replace with **Agent to Agent (`A2A` v1.0 `GA`; v0.3 `Preview`)** or **Microsoft Agent Framework** (**Pattern 5**).
+   - **Deep Research tool (`Dropped`):** Switch to the **Deep Research model** paired with the **Web Search (`GA`)** tool.
+   *(Also note: `MCP` and `Web Search` are `GA`; `Image Generation` is `Public Preview`; `Browser Automation` and `Computer Use` are `GA` in current tool guides while private-network browser access remains `Preview`; legacy `FabricTool` was deprecated Nov 6 for `FabricIQPreviewTool` `Preview`.)*
+2. **Archive historical state before endpoint shutoff:** Historical **`threads`, `runs`, and `messages` are never migrated** into `conversations`. Export required audit transcripts from still-accessible endpoints into customer-owned storage (such as BYO Cosmos DB or Blob archive) before cutover.
+3. **Refactor against the official mapping guide (ignore the dead `404` shortlink):** Do not rely on `aka.ms/agent/migrate/tool`, which returns **HTTP `404`** despite lingering in Learn's tip banner and only ever translated boilerplate syntax. Encode the [official migration guide](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate) mappings (`Threads -> Conversations`, `Runs -> Responses`, `Assistants -> Prompt/Hosted Agents`) into **`AGENTS.md`** and a `.github/agents/*.agent.md` profile so **GitHub Copilot cloud agent** (`GA`) can draft reviewed refactoring PRs, then validate explicit tool-call and `mcp_approval_request` loops.[^agents-migrate]
+4. **Adopt v2 SDKs and the two-client split:** Separate **agent administration** on `AIProjectClient` (`project.agents.create_version()`) from **runtime `conversations` and `responses`** on the **OpenAI client** (`project.get_openai_client()` in Python `azure-ai-projects>=2.3.0` and JS `@azure/ai-projects>=2.8.0` on Node.js 22+; `ProjectResponsesClient` in C#). Calling `conversations.create()` on `AIProjectClient` throws `AttributeError`. Only Python's standalone 1.x `azure-ai-agents` package is retired; **Java actively uses `com.azure:azure-ai-agents:2.2.0`**.
+5. **Recreate legacy identities and test streaming modes:** Legacy null-identity agents (`instance_identity == null`) and deprecated **Agent Applications** cannot upgrade identity in place; create a new v2 agent definition to provision **Entra Agent ID (`GA`)**, reassign renamed RBAC (**Foundry User**, **Foundry Project Manager**, **Foundry Agent Consumer**), test `background=True` separately from `stream=True` (documented combined-mode degradation), and apply **Pattern 9**'s `GA` direct-publish checks if targeting M365.[^responses-api][^foundry-publish-share]
 
-Choose the path that matches your team's velocity and codebase complexity. All three lead to the same destination: the Foundry Agents Service and Responses API.
-
-1. **Automated migration tool:** Microsoft provides a dedicated [migration tool](https://aka.ms/agent/migrate/tool) that inventories your existing Assistants API usage (threads, runs, assistant definitions) and automates structural conversion. Start here. It handles the mechanical translation: Threads become Conversations, Runs become Responses, Assistants become Agents (new), so your team can focus on testing business logic rather than rewriting boilerplate.[^agents-migrate]
-
-2. **Copilot-cloud-agent-assisted migration:** For the parts the migration tool doesn't cover (custom orchestration logic, error handling, business rules wired into tool call loops), use the **Copilot cloud agent** (renamed from "coding agent," GA on all paid plans) to accelerate the rewrite. Write the mapping rules once into **`AGENTS.md`** and a repo-scoped **custom agent** (`.github/agents/*.md`) so the same conventions apply across every PR instead of every prompt. Assign the migration as a GitHub Issue, let the cloud agent open a PR with the refactored code, and review the diff. For large codebases, this turns weeks of manual rewriting into days of review.[^agents-migrate]
-
-3. **Manual migration with the mapping guide:** For teams that prefer full control or have highly customized orchestration, use the official [migration guide](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate) as your reference. The key API primitive changes are straightforward:[^agents-migrate]
-
-   | Before (Assistants API) | After (Responses API) | What Changed |
-   |---|---|---|
-   | Threads | Conversations | Supports streams of items, not just messages |
-   | Runs | Responses | Input/output items with explicit tool call loop management |
-   | Assistants | Current agents | Prompt Agent or Hosted Agent definitions with current endpoints and identity |
-
-4. **Update SDK packages:** Install `azure-ai-projects` 2.x (replaces 1.x) and initialize the `AIProjectClient` pointing to your Foundry project endpoint. The standalone `azure-ai-agents` package is deprecated, so remove it and use `AIProjectClient` in `azure-ai-projects` as the single entry point. Ensure the SDK version matches the portal experience. Mixing 1.x SDK with new portal (or vice versa) causes errors.[^agents-migrate]
-
-5. **Test and validate.** The new agents support all existing tools (file search, code interpreter, function calling) plus capabilities the Assistants API never had: MCP tool calling, image generation, browser automation (Preview), background mode for long-running operations, and durable streams for disconnect/reconnect resilience. Run integration tests against the new endpoint before cutting over.[^agents-migrate][^responses-api]
-
-**What you gain by migrating:**
-
-- **Future-proof.** New features and model support are only added to the new agents. The Assistants API is a frozen feature set counting down to removal.[^agents-migrate]
-- **Single-tenant storage.** Bring your own Cosmos DB for conversation state, keeping data in your security boundary instead of Microsoft-managed storage.[^agents-migrate]
-- **Current endpoints and identity.** Current agents expose endpoint and identity through the current model. Microsoft 365 distribution is GA and requires the Pattern 9 channel-by-channel checks.[^foundry-publish-share]
-- **Background responses.** Long-running tools return continuation tokens for polling or stream resumption, eliminating the timeout cliff that plagued complex Assistants API runs.[^responses-api]
-
-**Trade-offs:**
-
-- This is a breaking API change, not a configuration update. The migration tool and GitHub Copilot reduce the effort, but they don't eliminate testing.
-- Tool call loop management is now explicit rather than runtime-managed. This gives you more control but requires updating orchestration logic that previously relied on the Assistants API runtime to drive loops automatically.
-- The migration tool automates structure but not custom business logic. Plan for manual validation of complex workflows even when using automated paths.
-
-**Signals this fits:**
-
-- You have production workloads on the Assistants API. The documented sunset means this pattern applies to you. Confirm the effective date against the official migration guide.
-- You need current agent endpoints, single-tenant storage, or MCP integration that the Assistants API cannot provide.
-- You want to invest migration effort once and land on the platform where all future agent capabilities will ship.
-
-**When to pivot:** If you're starting a *new* agent project, skip migration entirely and build directly on the new agents experience from day one. Don't learn the old API just to migrate off it.
+**When to pivot:** Net-new projects skip this pattern and build directly on **Foundry Agents v2** or the **Responses API (`GA`)** from day one.
 
 **Sources:**
 
-- [Migrate to the new agents developer experience](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate)[^agents-migrate]
-- [Migration tool](https://aka.ms/agent/migrate/tool)
-- [Use the Azure OpenAI Responses API](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses)[^responses-api]
-- [Migrate legacy Agent Applications](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-agent-applications)[^foundry-publish-share]
+- [Migrate to the current Foundry agents experience](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate)[^agents-migrate] · [Agent tool availability matrix](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate#agent-tool-availability)
+- [Navigate from Foundry classic (`2026-08-26` Assistants sunset)](https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic) · [Classic Agent Service (`2027-03-31` retirement)](https://learn.microsoft.com/en-us/azure/foundry-classic/agents/whats-new) · [Responses API](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses)[^responses-api]
 
-**Status:** GA (Foundry Agents Service and Responses API). Assistants API sunset date (**August 26, 2026**) is confirmed on Learn and has passed; classic agents (v1) retirement date remains unconfirmed
-**Confidence Level:** High for the migration path and Assistants API sunset; **Low for any specific classic agents (v1) retirement date**
+**Status:** Foundry Agents v2 and Responses API **`GA`**; Assistants API sunset **passed `2026-08-26`**; Classic Foundry Agents v1 **retires `2027-03-31`**
+**Confidence Level:** High
 
 ---
 
-### Pattern Selection Guide
-{: .no_toc }
+## Pattern 12: System-of-Record Agents on Dataverse
+{: #pattern-12-system-of-record-agents-on-dataverse }
 
-| **Pattern** | **Time to Market** | **Complexity** | **Control Level** | **Best User Experience** |
-|-------------|-------------------|----------------|-------------------|--------------------------|
-| **Pattern 1 (Studio → Azure)** | Fast (days to weeks) | Start Simple → Scale Complex | Low → High | M365 Copilot, Teams |
-| **Pattern 2 (Pro-Code First)** | Moderate (weeks to months) | High | Full | M365 Copilot, Custom Apps |
-| **Pattern 3 (M365 Knowledge)** | Fast (days) | Low | Medium | M365 Copilot (native) |
-| **Pattern 4 (Multi-Channel SDK)** | Moderate (weeks) | High | Full | 10+ channels |
-| **Pattern 5 (Agent Framework)** | Moderate (weeks to months) | Very High | Full | Multi-agent workflows |
-| **Pattern 6 (Progressive)** | Moderate (weeks) | Medium | High | M365 Copilot, Teams |
-| **Pattern 7 (Translytical)** | Fast (days) | Medium | Medium | Power BI, Fabric |
-| **Pattern 8 (Agentic DevOps)** | Moderate (weeks) | Medium | High | GitHub, Azure DevOps |
-| **Pattern 8b (Copilot SDK → Foundry)** | Moderate (weeks) | High | Full | Developer-built agents promoted to enterprise hosting |
-| **Pattern 9 (Foundry → M365)** | Moderate (weeks) | Medium | High | M365 Copilot, Custom Apps |
-| **Pattern 10 (Foundry IQ)** | Moderate (weeks) | High | Full | Custom agents with governed data |
-| **Pattern 11 (API Migration)** | Moderate (weeks) | Medium | N/A | Existing Assistants API workloads |
+**The Trade-off: Turnkey Domain Governance vs. Storage and Throttle Economics**
+
+Start with the business question that separates an operational agent from a document bot: ***who may see this record, and what must be true before it changes?*** When an agent checks an entitlement, triages a warranty claim, or updates a renewal, neither chunked document RAG nor raw LLM-selected SQL `UPDATE` calls is safe. A sequence of model-chosen CRUD calls is not a database transaction. If **Dynamics 365** or **Power Platform** already owns the process, **Microsoft Dataverse** acts as a governed transactional clearinghouse: row/business-unit/hierarchy RLS, Column-Level Security profiles, synchronous server-side invariants, and SDK-layer auditing execute inside the data plane across human and agent callers alike.
+
+```mermaid
+%%{init: {'theme':'dark'}}%%
+flowchart LR
+    EMP(["Employee / M365 Copilot"]) -->|Delegated OBO| WIQ["Business Apps in Work IQ & Ask API (GA)<br/>D365 ERP & Cowork <i>Preview</i>"]
+    MKR(["Copilot Studio Agent"]) -->|"Table Grounding GA /<br/>Memo & File <i>Preview</i>"| DV["Microsoft Dataverse Core (GA)<br/>RLS / CLS + C# Custom APIs"]
+    TRG(["Dataverse Row Trigger<br/>Std GA (Maker Auth) /<br/>M365 Harness <i>Preview</i>"]) --> MKR
+    MKR -->|Human Exceptions| FEED["Model-Driven App +<br/>Power Apps MCP <i>Preview</i>"]
+    MAF(["VS Code / Self-Hosted MAF"]) -->|"Pinned Tools: /api/mcp"| MCP["Dataverse MCP Server (GA)<br/>/api/mcp_preview <i>Preview</i>"]
+    FND(["Managed Foundry Agent Service"]) -.->|"Agent 365 OAuth<br/>McpServers.Dataverse.All <i>Frontier</i>"| MCP
+    FND -->|"GA Non-Frontier Path:<br/>/api/data/ OBO Wrapper"| DV
+    MCP --> DV
+    DV -->|"Link to Fabric (GA, Read-Only)<br/>Strips RLS: Rebuild in Direct Lake"| FAB["OneLake / Pattern 7 (GA)"]
+
+    style WIQ fill:#0b6a0b,color:#fff
+    style DV fill:#4b2070,color:#fff
+    style TRG fill:#8c5e00,color:#fff
+    style FEED fill:#8c5e00,color:#fff
+    style MCP fill:#004578,color:#fff
+    style FND fill:#a52617,color:#fff
+    style FAB fill:#8c5e00,color:#fff
+```
+
+**Five Architectural Planes:**
+
+1. **Read Live Under Caller Identity:**
+   - **Employee & cross-agent context:** Use **Business Applications in Work IQ** and the **Dataverse Ask API** (`/api/iq/v1.0/`) (**`GA`** November 18, 2026 across Dynamics 365 Sales, Customer Service, Power Apps model-driven apps, Studio, and Work IQ MCP, replacing *Dataverse intelligence [Preview]*; Studio's `Business apps` toggle guide lags at **`Preview`**, and **Dynamics 365 ERP in Work IQ** plus the **Cowork plugin** remain **`Preview`**).
+   - **Curated Studio knowledge & exact Web API reads:** Native **Dataverse table grounding** is **`GA`** for structured columns (up to **15 tables/source** with Dataverse Search + `Authenticate with Microsoft`), while **`MemoType` (Multiline Text) and `FileType` (File)** columns are **`Preview`**. Use **Dataverse Web API (`/api/data/` OBO)** for exact deterministic lookups. Explicitly add derived **Prompt Columns (`GA`, max 5/table, unaudited)** to Column-Level Security profiles, as source field security never auto-propagates (**Filter-based ABAC is `Preview`**; **Dataverse for Teams** blocked net-new environments `2026-11-15` and excludes the Microsoft Copilot harness).
+2. **Commit State Through Named Domain Verbs:** Route consequential mutations through versioned **Dataverse Custom APIs (`GA`)** backed by **synchronous C# server-side plug-ins** (enforcing multi-table rollback, concurrency tokens, idempotency, and three-record audit separation across **Purview** AI compliance, 30-day **`ConversationTranscript`** operational logs, and **Dataverse SDK record audit**). (**Automated low-code plug-ins** and **Dataverse Functions** are **`Preview`**, replacing deprioritized instant low-code plug-ins.) A skill tells the agent *what* to propose; server-side code decides whether the ledger permits it.
+3. **Gate the Dataverse MCP Server (`/api/mcp` `GA` vs. Foundry `Frontier`):**
+   - **`https://<org>.crm.dynamics.com/api/mcp` (`GA`, 16 tools)** is production-ready for **Copilot Studio**, **VS Code / Copilot CLI**, **Claude Desktop/Code**, and **self-hosted Microsoft Agent Framework** containers using a customer-owned Entra OAuth client (**`/api/mcp_preview`** and Agent 365 catalog listing are **`Preview`**).
+   - **Avoid the composition fallacy in Foundry:** Connecting **managed Foundry Agent Service** directly to Dataverse MCP via Agent 365 OAuth identity passthrough (`McpServers.Dataverse.All`) is gated to **`Frontier` tenants**. Non-Frontier Foundry workloads requiring an end-to-end `GA` path today must invoke a bounded Custom API / OpenAPI wrapper over `/api/data/` OBO or run self-hosted Agent Framework MCP clients.
+   - **Pin tools, audit renames, & watch Triple-Meter Burn:** Never grant all 16 `/api/mcp` tools (`create_table`, `update_table`, `delete_table`, and `delete_skill` mutate schema). Pin `read_query`/`describe` for reads and `invoke_api` for writes, update allowlists for breaking tool renames (`describe_table`/`list_tables`/`fetch` replaced by `describe`; data `search` renamed to `search_data`), and model **Triple-Meter Burn**: `search_data` bills variable Copilot Credits and the other 15 tools bill the basic generative AI rate per 10 responses, **plus** Power Platform API requests **plus** Azure model tokens (direct `/api/data/` `$batch` avoids Copilot Credits).
+4. **Separate Event Triggers from Human Exception Queues:** **Standard-harness Dataverse triggers (`GA`)** require generative orchestration, filter Update events on scalar columns only, and **execute strictly under maker credentials** (guard against privilege leaks). **Microsoft Copilot harness event triggers (`Public Preview`)** add session isolation and `Share with others` user-credential execution (**Dedicated Agent Accounts** are **`Frontier Preview`** today with mandatory shared memory across users and encrypted-label exclusions, entering **`Public Preview` December 2026**). Route human exceptions into **Model-Driven Power Apps** via the **Power Apps MCP Server (`Preview`, English-only)** (`invoke_data_entry` human-approved draft staging, `request_assistance` async Needs Attention pause, `log_for_review` Completed audit), or use a standard Dataverse queue when `GA`-only is required.
+5. **Offload Analytical Scans (Pattern 7):** Project heavy reporting via **Link to Microsoft Fabric (`GA`, read-only)**, remembering that System Administrator sync strips Dataverse RLS/FLS.
+
+**Honest Trade-Offs: Dataverse vs. Azure SQL vs. Azure Cosmos DB**
+
+Azure SQL and Cosmos DB are first-class operational stores when your application code already owns the domain layer; never migrate a working high-QPS ledger into Dataverse just to match a diagram.
+
+| Decision Lever | Microsoft Dataverse | Azure SQL DB / SQL Server 2025 | Azure Cosmos DB for NoSQL |
+| :--- | :--- | :--- | :--- |
+| **Storage Economics** | **High** ($40/GB/mo add-on; PAYG $48/GB DB, $12/GB Log, $2.40/GB File; Search & Fabric Link consume DB pool; offset by D365/Power Apps seat pools). | **Low** (~$0.115-$0.25/GB/mo + vCore/DTU compute; `VECTOR_SEARCH()` `GA` on Azure SQL/Fabric SQL, `Preview` on SQL 2025). | **Low** ($0.25/GB/mo + RU/s; `flat`, `quantizedFlat`, `diskANN` vector indexes `GA`). |
+| **Throughput & Meters** | **6,000 req / 1,200s / 52+ concurrent per 5-min window per user (`HTTP 429`)**; **Triple-Meter Burn** on `/api/mcp` vs. `/api/data/`. | **Tens of thousands of QPS**; single Azure wallet (also supported as a Studio knowledge source). | **Millions of ops/sec**; single Azure wallet; native Foundry BYO thread store & Fabric mirroring. |
+| **Domain Governance** | **Turnkey clearinghouse:** Row/BU/hierarchy RLS, CLS, C# plug-ins, model-driven UI, `/api/mcp`, Work IQ. | **App-owned domain layer:** SQL RLS, Dynamic Data Masking, Always Encrypted; your code builds business workflows/MCP. | **App-owned domain layer:** RBAC & global active-active scale; your code enforces schema, field ACLs, and invariants. |
+
+**Signals this fits:** Dynamics 365 or Power Platform business processes needing row/column security, atomic C# domain validation, and human-agent exception queues.
+
+**When to pivot:** Keep >1,000 QPS state, telemetry, embeddings, and custom app-owned ledgers on **Azure Cosmos DB** or **Azure SQL** (**Pattern 2**), and route multi-repo unstructured documents to **Pattern 10**.
+
+**Sources:**
+
+- [Connect to Dataverse with MCP (`GA` `/api/mcp`)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp) · [Dataverse MCP FAQ](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-faq) · [Foundry MCP auth (`Frontier` Dataverse gate)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/mcp-authentication)
+- [Business Applications in Work IQ (`GA` Nov 18, 2026)](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/business-applications-work-iq) · [Dataverse Ask API](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/ask) · [Dataverse Custom APIs](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api)
+- [Standard event triggers (`GA`)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about) · [Microsoft Copilot harness triggers (`Preview`)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger) · [Service protection API limits](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits)
+
+**Status:** Dataverse core, Custom APIs, `/api/mcp` (16 tools), Business Apps in Work IQ (CRM/Power Apps), Ask API, structured Studio knowledge, and Standard triggers **`GA`**; `/api/mcp_preview`, Microsoft Copilot harness triggers, Power Apps MCP/Agent Feed, Dynamics ERP/Cowork Work IQ, Memo/File knowledge, ABAC, and low-code plug-ins/Functions **`Preview`**; Managed Foundry -> Dataverse MCP OAuth passthrough and Studio Agent Accounts **`Frontier`**
+**Confidence Level:** High
 
 ---
 
-### Pattern Decision Tree
-{: .no_toc }
+## Pattern Selection Guide
+{: #pattern-selection-guide }
 
+*Shortcut for experienced architects: scan by parallel bucket, ownership boundary, and post-Ignite November 2026 maturity.*
 
-#### Ground yourself first
+| **Pattern** | **Bucket & Center of Gravity** | **Time to Market** | **Complexity** | **Control Boundary** | **Primary Surface** | **Maturity & Key Non-GA Gates** |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Pattern 1 (Studio → Azure)** | *AI for You / Product* · Studio front door | Fast (days to weeks) | Low → High | Studio UX + Azure specialist | M365 Copilot, Teams, Contact Center | Core harnesses & CCI `GA`; connected-agent seam & harness upgrade `Preview` |
+| **Pattern 2 (Pro-Code First)** | *Product / AI for You* · Owned backend | Moderate (weeks to months) | High | Backend owned; engine/UI by route | Declarative actions, SDK, Direct Publish, CMR SPA | Core routes & CMR hosting `GA`; Autopilot `Frontier`; CMR Code Agents `Preview` |
+| **Pattern 3 (M365 & Dataverse Grounding)** | *AI for You* · In-place Graph, Work IQ, & CRM | Fast (days) | Low | Delegated source ACLs | M365 Copilot, SharePoint, Studio | Retrieval API, Work IQ, Business Apps, & RCD `GA`; Search API, `retrieve` spec, ERP, & Memo/File `Preview` |
+| **Pattern 4 (Multi-Channel SDK)** | *Product* · Owned channel edge | Moderate (weeks to months) | High | Full channel + engine decoupling | M365, Teams meetings, Web, 10+ channels | M365 Agents SDK, Teams SDK, Entra Agent ID, & Agent 365 `GA`; .NET Native Activity `Preview`; mailboxes `Frontier` |
+| **Pattern 5 (Agent Framework)** | *Product* · Programmable multi-agent graph | Moderate (weeks to months) | Very High | Full code/YAML graph + durability | API, Hosted Agents, AG-UI | `.NET`/Python core & Durable Ext. `GA`; Go & Logic Apps Consumption `Preview`; **Foundry Workflows retires `2026-12-01`** |
+| **Pattern 6 (Progressive)** | *AI for You / Product* · Surgical Studio seam | Moderate (weeks) | Medium | Move only the failing seam | Studio, Code Apps, CMR | Code Apps, CMR, & Custom APIs `GA`; harness copy, Foundry Skills, & `msagent` CLI `Preview`; Copilot Code `Frontier` |
+| **Pattern 7 (Translytical)** | *AI for You / Product* · OneLake & Power BI | Fast (days to weeks) | Medium | Analytical CQRS + UDF write-back | Power BI, Fabric, M365 Copilot | Data Agent, Task Flows, UDFs, Ops Agent, & IQ MCP `GA`; IQ workload, Ontology, Semantic views, & `FabricIQPreviewTool` `Preview` |
+| **Pattern 8 (Agentic DevOps)** | *Codebase* · Governed PR & SRE loop | Moderate (weeks) | Medium | Human + branch-policy two-key gate | GitHub, VS Code, Azure Repos, Azure Monitor | Cloud Sandboxes, CLI, `gh-aw`, Autofix, & Azure Repos review `GA`; Copilot Evals `Preview`; SRE Agent unbadged (4 AAU/hr) |
+| **Pattern 8b (Copilot SDK → Foundry)** | *Codebase → Product* · SDK hosting contract | Moderate (weeks) | High | ACA/AKS (`mode: "empty"`) vs. Hosted VM | Custom endpoints, Foundry Hosted | Copilot SDK 2.0 `GA` (6 langs); Hosted Agents `GA` (**Python/C# only**); Foundry Copilot harness `Preview` |
+| **Pattern 9 (Foundry → M365)** | *Product → AI for You* · Foundry store publish | Moderate (weeks) | Medium | Shared Foundry engine, inspected doors | M365 Copilot, Teams, Agent 365 | Direct store publish `GA` (4 UX/VNet limits); Foundry Autopilot `Frontier Preview` |
+| **Pattern 10 (Foundry IQ)** | *Product* · Multi-repo corpus retrieval | Moderate (weeks) | High | Owned chunking, ranking, & ACL sync | Custom & Foundry agents | `2026-10-01` REST & Content Understanding `GA`; portal, `RemoteTool` MCP, Retriever 1/`auto`, & Purview labels `Preview` |
+| **Pattern 11 (API Migration)** | *Brownfield Cutover* · Legacy OpenAI/Foundry | Immediate (days to weeks) | Medium | Explicit item streams & tool loops | Surviving Assistants & Classic Agents | Responses API & Agents v2 `GA`; Assistants **passed `2026-08-26`**; Classic Agents **retires `2027-03-31`** |
+| **Pattern 12 (Dataverse LoB)** | *Product / AI for You* · Operational ledger | Fast → Moderate (weeks) | Medium → High | Row/column RBAC + C# Custom APIs | Model-Driven Apps, Studio, MCP | Dataverse, `/api/mcp`, Ask API, & Std triggers `GA`; Copilot triggers & Power Apps MCP `Preview`; Foundry OAuth `Frontier` |
 
-1. **Run the intake gate.** Confirm viability, desirability, and feasibility in [Decision Framework Phase 1]({{ '/docs/decision-framework#phase-1-business-impact-assessment' | relative_url }}). Any red score means pause here. Check the [Scenarios]({{ '/docs/scenarios#how-to-use-this-page' | relative_url }}) catalog for a matching pattern of demand instead of forcing a pattern that doesn't fit.
+---
 
-2. **Anchor the user experience.**
-   - **M365-first surface** (Teams, Outlook, Word) → stay inside the Microsoft 365 trust boundary with **Pattern 3** for knowledge-only needs[^pattern3-knowledge] or **Pattern 1** when you need orchestrated actions and governance controls inside Copilot Studio[^pattern1-actions].
-   - **Multi-channel or custom apps** (web, mobile, SMS, API) → continue to step 3 with **Patterns 2 or 4** in play.
+## Pattern Decision Tree
+{: #pattern-decision-tree }
 
-3. **Clarify delivery ownership (avoid the low-code vs pro-code trap).** Use the skills, time, and funding matrices in [Evaluation Criteria]({{ '/docs/evaluation-criteria#2-skills--resources-delivery-team' | relative_url }}). Decide who will build and run the backlog, not which UI they click.
-   - **Maker-led or mixed squads** who will operate inside Copilot Studio, yet can still call custom APIs or child agents, start with **Pattern 1** and expand to Azure as needed.
-   - **Engineer-led product teams** with CI/CD, observability, and landing-zone governance treat **Pattern 2** (Azure-first) or **Pattern 4** (Agents SDK distribution) as the default.
-   - **Hybrid hand-offs** (makers capturing intent, engineers owning orchestration) combine **Pattern 1** for the front door with **Pattern 2**/**Pattern 4** services behind it.[^skills-matrix]
+Select a **base pattern** by authority and ownership, then layer data or channel overlays only where needed. Never let a data source dictate your UI host, and never assume `GA` travels automatically across an arrow.
 
-4. **Decide the governance boundary.** Align with the governance table in [Evaluation Criteria]({{ '/docs/evaluation-criteria#5-governance--compliance-the-security-perimeter' | relative_url }}).
-   - **Stay inside Microsoft 365 tenant controls** → **Pattern 1** or **Pattern 3**.
-   - **Require VNet isolation, private endpoints, or custom compliance** → **Pattern 2** or **Pattern 4**.
-   - **Hybrid front door** (Copilot Studio + Azure runtime) → combine **Pattern 1** and **Pattern 2** as described in Pattern 1’s “Scale with Azure” step.
+```mermaid
+%%{init: {'theme':'dark'}}%%
+flowchart TD
+    Start(["Start: Architecture Intake"]) --> G0{"Active brownfield<br/>retirement deadline?"}
+    G0 -->|"Assistants API past 2026-08-26<br/>or Classic Agents 2027-03-31"| P11["Pattern 11: Responses API Cutover (GA)"]
+    G0 -->|"Foundry Workflows<br/>retiring 2026-12-01"| P5["Pattern 5: Agent Framework 1.0 (GA)<br/>Go & Logic Apps Loop <i>Preview</i>"]
+    G0 -->|"AOAI On Your Data<br/>retired 2026-10-14"| P10["Pattern 10: Foundry IQ (2026-10-01 REST GA)<br/>Portal, KB MCP, & Retriever 1 <i>Preview</i>"]
+    G0 -->|"Net-new or active baseline"| G1{"Which parallel<br/>AI Bucket?"}
 
-5. **Assess orchestration complexity.** Mirror the “Multi-Agent Orchestration” diagram in [Visual Framework]({{ '/docs/visual-framework#multi-agent-orchestration' | relative_url }}).
-   - **Managed connected/inline agents or Logic Apps agentic workflows suffice** → stay with **Patterns 1 or 2** and lean on those tooling features. Flag the maturity: Copilot Studio's "Connect other agents" is **Preview**, and Logic Apps **Consumption agentic workflows are explicitly in preview** while Standard carries no GA statement.
-   - **Need programmable routing, checkpointing, or specialized agent collaboration** → invest in **Pattern 5** (Agent Framework workflows) and surface them through **Pattern 2** or **Pattern 4** channels.[^agent-workflows][^agentsdk-overview]
+    G1 -->|"AI for Your Codebase"| DevQ{"Repo remediation or<br/>promoting SDK agent?"}
+    DevQ -->|"Repo PRs, Autofix, SRE"| P8["Pattern 8: Agentic DevOps (GA)<br/>Evals <i>Preview</i>"]
+    DevQ -->|"Promote Copilot SDK 2.0"| P8b["Pattern 8b: Copilot SDK Seam (GA)<br/>Hosted Python/C# or ACA/AKS,<br/>Foundry Harness <i>Preview</i>"]
 
-**Before you decide:** Validate your choice against the scenario playbooks in [Scenarios]({{ '/docs/scenarios' | relative_url }}) and the capability groupings in [Capability Model]({{ '/docs/capability-model' | relative_url }}) to ensure the pattern supports the right part of Microsoft’s AI portfolio. Use the comparison matrices in [Quick Reference]({{ '/docs/quick-reference' | relative_url }}) to double-check complexity, skills, budget, and governance trade-offs.
+    G1 -->|"AI for You /<br/>AI as a Product"| G2{"Where does authoritative<br/>truth & state live?"}
+    G2 -->|"M365 files, Work IQ,<br/>read-focused CRM"| P3["Pattern 3: M365 & Dataverse Grounding (GA)<br/>Search API & ERP <i>Preview</i>"]
+    G2 -->|"OneLake, Power BI,<br/>semantic analytics"| P7["Pattern 7: Translytical Fabric + BI (GA)<br/>IQ Workload & Ontology <i>Preview</i>"]
+    G2 -->|"Multi-repo corpus<br/>with synced ACLs"| P10
+    G2 -->|"Dataverse operational<br/>records & invariants"| P12["Pattern 12: Dataverse System of Record (GA)<br/>Agent Feed <i>Preview</i> / Foundry OAuth <i>Frontier</i>"]
+    G2 -->|"Custom APIs, Azure SQL,<br/>or Cosmos DB"| G3{"Who owns runtime,<br/>UI, & distribution?"}
 
-[^pattern3-knowledge]: Add SharePoint as a knowledge source in Copilot Studio, Microsoft Learn. Updated: 2026-01-12. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint)
-[^pattern1-actions]: Microsoft 365 Copilot release notes, August 19, 2025, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/previous-year-release-notes#august-19-2025](https://learn.microsoft.com/en-us/microsoft-365/copilot/previous-year-release-notes#august-19-2025)
-[^skills-matrix]: Evaluation Criteria: Skills & Resources, Microsoft AI Decision Framework. See `docs/evaluation-criteria.md`.
-[^agent-workflows]: Microsoft Agent Framework Workflows overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/workflows/](https://learn.microsoft.com/en-us/agent-framework/workflows/)
-[^agentsdk-overview]: Create and deploy a custom engine agent with Microsoft 365 Agents SDK, Microsoft Learn. Updated: 2025-12-02. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)
+    P3 -.->|"Needs runtime/channel overlay"| G3
+    P10 -.->|"Needs runtime/channel overlay"| G3
+    P12 -.->|"Needs runtime/channel overlay"| G3
+
+    G3 -->|"Fusion squad, Studio<br/>owns useful front door"| StudioQ{"New build or<br/>extending live bot?"}
+    StudioQ -->|"New Studio + Azure seam"| P1["Pattern 1: Studio, Scale with Azure (GA)<br/>Connected Agent Seam <i>Preview</i>"]
+    StudioQ -->|"Surgical seam, Code App,<br/>or CMR workbench"| P6["Pattern 6: Progressive Enhancement (GA)<br/>Harness Copy & Skills <i>Preview</i>"]
+
+    G3 -->|"Pro-code backend,<br/>declarative action, or CMR"| P2["Pattern 2: Pro-Code First in Copilot (GA)<br/>Autopilot <i>Frontier</i>"]
+    G3 -->|"Existing Foundry agent<br/>entering M365 / Teams"| PubQ{"Do 4 direct-publish<br/>limits pass?"}
+    PubQ -->|"Yes: store publish"| P9["Pattern 9: Foundry Direct Publish (GA)<br/>Autopilot Blueprint <i>Frontier</i>"]
+    PubQ -->|"No: need citations,<br/>streaming, or custom OBO"| P4["Pattern 4: M365 Agents / Teams SDK (GA)<br/>Mailboxes <i>Frontier</i>"]
+    G3 -->|"10+ channels or<br/>Teams meeting UX"| P4
+
+    P1 -.->|"Single agent hits<br/>graph/checkpoint wall"| G4{"Need typed multi-agent<br/>graph & durable replay?"}
+    P2 -.-> G4
+    P4 -.-> G4
+    G4 -->|"Yes: earned boundaries"| P5
+
+    style P11 fill:#a52617,color:#fff
+    style P8 fill:#4b2070,color:#fff
+    style P8b fill:#8c5e00,color:#fff
+    style P3 fill:#0b6a0b,color:#fff
+    style P7 fill:#8c5e00,color:#fff
+    style P10 fill:#004578,color:#fff
+    style P12 fill:#4b2070,color:#fff
+    style P1 fill:#004578,color:#fff
+    style P6 fill:#004578,color:#fff
+    style P2 fill:#0b6a0b,color:#fff
+    style P9 fill:#a52617,color:#fff
+    style P4 fill:#4b2070,color:#fff
+    style P5 fill:#a52617,color:#fff
+```
+
+1. **Gate 0 (Triage Brownfield Deadlines First):** Cut over surviving **Assistants API** (`2026-08-26` passed) or **Classic Foundry Agents v1** (`2027-03-31`) workloads with **Pattern 11**, retired **Azure OpenAI On Your Data** (`2026-10-14` passed) with **Pattern 10**, and retiring **Foundry portal Workflows** (`2026-12-01`) with **Pattern 5**, Logic Apps, or A2A.
+2. **Gate 1 (Intake & Parallel Bucket):** Pass Viability, Desirability, and Feasibility in [Decision Framework Phase 1]({{ '/docs/decision-framework#phase-1-business-impact-assessment' | relative_url }}), and stop if built-in M365 Copilot or deterministic code solves the job. In *AI for Your Codebase*, route governed repo/incident loops to **Pattern 8**, and route **Microsoft Copilot SDK 2.0** enterprise hosting to **Pattern 8b** (Python/C# on Hosted Agents; TypeScript/Go/Java/Rust on ACA/AKS via **Pattern 2**).
+3. **Gate 2 (Where Truth & Write Authority Live):** Route M365 collaboration and read-focused CRM context to **Pattern 3**, governed OneLake/Power BI analytics and UDF write-back to **Pattern 7**, multi-repository ACL-trimmed document search to **Pattern 10** (`2026-10-01` REST `GA`; managed KB MCP `Preview`), operational business records and C# domain commands to **Pattern 12**, and app-owned Azure SQL/Cosmos DB stacks to **Pattern 2**.
+4. **Gate 3 (Runtime, UI, & Channel Ownership):** Use **Pattern 1** when a fusion squad owns a Copilot Studio front door, or **Pattern 6** to add one surgical Custom API, skill, or **Power Apps Code App / CMR** workbench to an existing Studio agent. For pro-code teams, use **Pattern 2** (nested Declarative Agent actions, CMR SPAs, or custom backends), **Pattern 9** (`GA` Foundry Direct Publish when its four citation/streaming/file/VNet constraints pass), or **Pattern 4** (`M365 Agents SDK` / `Teams SDK` when you must own channel rendering, external channels, or custom OBO).
+5. **Gate 4 (Earn Multi-Agent Graphs):** Keep a single Soloist agent with scoped MCP tools by default; escalate to **Pattern 5** (`Microsoft Agent Framework 1.0` + `Durable Task Extension GA`) only when separate security perimeters, domain ownership, or checkpointed fan-out/fan-in boundaries earn the handoff cost. Validate final scoring in [Scenarios]({{ '/docs/scenarios' | relative_url }}), [Evaluation Criteria]({{ '/docs/evaluation-criteria' | relative_url }}), and [Quick Reference]({{ '/docs/quick-reference' | relative_url }}).
 
 ---
 
@@ -667,43 +714,30 @@ Choose the path that matches your team's velocity and codebase complexity. All t
 
 ---
 
-[^studio-overview]: Microsoft Copilot Studio overview, Microsoft Learn. Retrieved: 2026-02-09. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)
-[^studio-publish]: Add custom Copilot Studio agents to Microsoft 365, Microsoft Learn. Retrieved: 2026-01-13. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/publish](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/publish)
-[^agentservice-overview]: Foundry Agent Service overview, Microsoft Learn. Retrieved: 2026-01-21. [https://learn.microsoft.com/en-us/azure/foundry/agents/overview?view=foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/overview?view=foundry)
-[^connected-agents]: Add other agents (Preview), Microsoft Copilot Studio documentation. Retrieved: 2025-12-03. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents)
-[^agent-framework]: Microsoft Agent Framework overview, Microsoft Learn. Retrieved: 2026-02-20. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)
-[^integrate-mcs]: Integrate with Copilot Studio using the Microsoft 365 Agents SDK, Microsoft Learn. Retrieved: 2025-11-26. [https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/integrate-with-mcs](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/integrate-with-mcs)
-[^feature-comparison]: See `docs/feature-comparison.md` for the detailed comparison matrices referenced in this pattern.
-[^evaluation-governance]: See Governance & Compliance in `docs/evaluation-criteria.md#governance--compliance` for scoring guidance.
-[^api-plugins]: Plugins for Microsoft 365 Copilot, Microsoft Learn. Retrieved: 2026-03-23. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-plugins)
-[^agents-toolkit]: Microsoft 365 Agents Toolkit overview, Microsoft Learn. Retrieved: 2026-01-29. [https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit)
-[^agentsdk-build]: Custom engine agents for Microsoft 365 overview, Microsoft Learn. Updated: 2026-07-02. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent)
-[^agentframework-overview]: Microsoft Agent Framework overview, Microsoft Learn. Retrieved: 2026-02-20. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)
-[^agent-orchestrations]: Agent Framework orchestration overview, Microsoft Learn. Retrieved: 2026-02-13. [https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/)
-[^agent-checkpoint]: Checkpointing and resuming workflows, Microsoft Learn. Retrieved: 2026-03-11. [https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints)
-[^agent-azure-workflow]: Agents in Workflows tutorial, Microsoft Learn. Retrieved: 2026-03-11. [https://learn.microsoft.com/en-us/agent-framework/workflows/agents-in-workflows](https://learn.microsoft.com/en-us/agent-framework/workflows/agents-in-workflows)
-[^agent-azure-agent]: Microsoft Foundry Agents integration, Microsoft Learn. Retrieved: 2026-03-20. [https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry)
-[^agent-transparency]: Foundry Agent Service transparency note, Microsoft Learn. Retrieved: 2026-02-27. [https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/agents/transparency-note?view=foundry#capabilities](https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/agents/transparency-note?view=foundry#capabilities)
-[^agui-integration]: AG-UI integration with Agent Framework, Microsoft Learn. Preview, Updated: 2025-11-07. [https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/)
-[^graph-connectors]: Microsoft 365 Copilot connectors overview (external data indexing into Microsoft 365), Microsoft Learn. Retrieved: 2026-02-25. [https://learn.microsoft.com/en-us/plugins/overview-copilot-connector](https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)
-[^declarative-agents]: Declarative Agents for Microsoft 365 Copilot overview, Microsoft Learn. Retrieved: 2025-12-01. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent)
-[^knowledge-sharepoint]: Add SharePoint as a knowledge source in Copilot Studio, Microsoft Learn. Retrieved: 2026-01-12. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint)
-[^knowledge-sources]: Add knowledge sources to Declarative Agents in Microsoft 365 Copilot, Microsoft Learn. Retrieved: 2025-12-18. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge)
-[^bring-agents]: Bring your agents into Microsoft 365 Copilot, Microsoft Learn. Retrieved: 2025-05-19. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/bring-agents-to-copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/bring-agents-to-copilot)
-[^byo-model]: Upgrade agents to the Microsoft Copilot harness (Preview), Microsoft Learn. Updated: 2026-10-05. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-github-copilot-from-standard-harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-github-copilot-from-standard-harness)
-[^agent-handoff]: Connected agents overview (Microsoft Copilot harness), Microsoft Learn. Updated: 2026-10-14. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-other-agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-other-agents)
-[^shared-knowledge]: Connect to Foundry IQ, Microsoft Learn. Updated: 2026-09-16. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/foundry-iq-connect](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/foundry-iq-connect)
-[^fabric-copilot]: Microsoft Fabric Copilot overview, Microsoft Learn. Retrieved: 2026-01-25. [https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview](https://learn.microsoft.com/en-us/fabric/fundamentals/copilot-fabric-overview)
-[^fabric-iq]: Fabric IQ (Preview workload), Microsoft Learn. Updated: 2026-09-29. [https://learn.microsoft.com/en-us/fabric/iq/](https://learn.microsoft.com/en-us/fabric/iq/)
-[^fabric-onelake]: OneLake shortcuts, Microsoft Learn. Retrieved: 2026-01-08. [https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts)
-[^cosmos-mirroring]: Azure Cosmos DB mirroring in Fabric (GA), Microsoft Learn. [https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db](https://learn.microsoft.com/en-us/fabric/mirroring/azure-cosmos-db)
-[^translytical]: Translytical task flows, Microsoft Learn. Updated: 2026-08-13. [https://learn.microsoft.com/en-us/power-bi/create-reports/translytical-task-flow-overview](https://learn.microsoft.com/en-us/power-bi/create-reports/translytical-task-flow-overview)
-[^foundry-publish]: Foundry Agent Service overview, Microsoft Learn. Updated: 2026-09-25. [https://learn.microsoft.com/en-us/azure/foundry/agents/overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
-[^foundry-publish-share]: Migrate legacy Agent Applications, Microsoft Learn. Updated: 2026-05-27. [https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-agent-applications](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-agent-applications)
-[^foundry-to-copilot]: Publish an agent to Microsoft 365 Copilot and Teams (GA), Microsoft Learn. Updated: 2026-09-28. [https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot)
-[^foundry-agent-evaluation]: Evaluate your AI agents, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent)
+[^studio-overview]: Microsoft Copilot Studio overview, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)
+[^studio-publish]: Publish Copilot Studio agents to Microsoft Teams and Microsoft 365, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams](https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams)
+[^integrate-mcs]: Integrate with Copilot Studio using the Microsoft 365 Agents SDK, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/integrate-with-mcs](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/integrate-with-mcs)
+[^api-plugins]: MCP and API plugins for declarative agents, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/overview-plugins](https://learn.microsoft.com/en-us/plugins/overview-plugins)
+[^agentsdk-overview]: Create and deploy a custom engine agent with Microsoft 365 Agents SDK, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)
+[^knowledge-sharepoint]: Add SharePoint as a knowledge source in Copilot Studio, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint)
+[^knowledge-sources]: Add knowledge sources to Declarative Agents, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge](https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge)
+[^graph-connectors]: Microsoft 365 Copilot connectors overview (Synced and Federated), Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/overview-copilot-connector](https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)
+[^agents-toolkit]: Microsoft 365 Agents Toolkit overview, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit)
+[^agent-framework]: Microsoft Agent Framework overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)
+[^agentsdk-build]: Custom engine agents for Microsoft 365 overview, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent)
+[^agentframework-overview]: Microsoft Agent Framework overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)
+[^agent-workflows]: Microsoft Agent Framework Workflows overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/workflows/](https://learn.microsoft.com/en-us/agent-framework/workflows/)
+[^agent-orchestrations]: Agent Framework orchestration patterns, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/](https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/)
+[^agent-checkpoint]: Checkpointing and resuming workflows, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints](https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints)
+[^agui-integration]: AG-UI integration with Agent Framework, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/)
+[^agent-azure-agent]: Host Agent Framework agents on Foundry Hosted Agents, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent](https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent)
+[^byo-model]: Bring your own model for prompts in AI Builder and Copilot Studio, Microsoft Learn. [https://learn.microsoft.com/en-us/ai-builder/byom-for-your-prompts](https://learn.microsoft.com/en-us/ai-builder/byom-for-your-prompts)
+[^translytical]: Translytical task flows in Power BI (`GA`), Microsoft Learn. [https://learn.microsoft.com/en-us/power-bi/create-reports/translytical-task-flow-overview](https://learn.microsoft.com/en-us/power-bi/create-reports/translytical-task-flow-overview)
+[^fabric-iq]: What is Fabric IQ (`Preview` workload), Microsoft Learn. [https://learn.microsoft.com/en-us/fabric/iq/overview](https://learn.microsoft.com/en-us/fabric/iq/overview)
+[^foundry-publish-share]: Migrate legacy Agent Applications, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-agent-applications](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate-agent-applications)
+[^foundry-to-copilot]: Publish agents to Microsoft Copilot and Microsoft Teams (`GA`), Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot)
+[^foundry-agent-evaluation]: Evaluate your AI agents in Microsoft Foundry, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent](https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/evaluate-agent)
 [^foundry-iq-overview]: Foundry IQ overview, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq)
-[^foundry-iq-connect]: Connect Foundry IQ to Foundry Agent Service, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect)
-[^foundry-iq-faq]: Foundry IQ FAQ, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/foundry-iq-faq](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/foundry-iq-faq)
+[^foundry-iq-connect]: Connect Foundry IQ to Foundry Agent Service (`Preview` MCP bridge), Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect)
 [^agents-migrate]: Migrate to the current Foundry agents experience, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate)
 [^responses-api]: Use the Responses API, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses)

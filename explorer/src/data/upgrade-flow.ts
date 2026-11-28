@@ -1,63 +1,227 @@
 import type { Node, Edge } from '@xyflow/react';
 import type { FlowDefinition, NodeData, EdgeData } from '../types';
 
-const BASE = '/Microsoft-AI-Decision-Framework/docs';
-
 const nodes: Node<NodeData>[] = [
-  { id: 'Start', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Start: Low-Code\nAgent or App', category: 'start', branch: 'overview' } },
-  { id: 'Q0', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'What are you\nupgrading?', category: 'question', branch: 'upgrade' } },
-  { id: 'Q1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Need more\ncapability?', category: 'question', branch: 'upgrade' } },
-  { id: 'Stay', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Stay on the\nstandard harness', category: 'recommendation', branch: 'upgrade', color: '#1e3a5f', description: 'Learn points well-defined, rule-based scenarios at the standard harness, which stays documented and licensed on its own page.' } },
-  { id: 'Q2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'What kind of\ncapability?', category: 'question', branch: 'upgrade' } },
-  { id: 'Path1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Enhance\nMicrosoft Copilot harness', category: 'recommendation', branch: 'upgrade', status: 'preview', color: '#78350f', description: 'The upgrade tool is Preview; the target harness is GA (announced 2026-08-03). Ask Copilot Studio to upgrade the agent.' } },
-  { id: 'Warn1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Copy, not transfer\nUses credits\nSkips knowledge, Power Fx', category: 'warning', branch: 'upgrade', description: 'Carries instructions, tools, and suggested prompts. Topics can be rebuilt as skills or workflows. Not migrated: knowledge sources, Power Fx expressions, child agents. Reconnect knowledge with the Foundry IQ tool or other harness knowledge. No way back to the standard harness.' } },
-  { id: 'Result1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'GitHub Copilot\nharness agent', category: 'outcome', branch: 'upgrade' } },
-  { id: 'Path2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Extend\nConnect a specialist agent', category: 'recommendation', branch: 'upgrade', status: 'preview', color: '#7f1d1d' } },
-  { id: 'Ext1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Which harness runs\nthe primary agent?', category: 'question', branch: 'upgrade' } },
-  { id: 'Result2a', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Standard harness:\nFoundry agent', category: 'outcome', branch: 'upgrade', status: 'preview', description: 'The Foundry connection is Preview; A2A is GA on this harness. Two wallets: Copilot Credits plus Azure.' } },
-  { id: 'Result2b', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Microsoft Copilot harness:\nFoundry, A2A, SDK,\nor Studio agents', category: 'outcome', branch: 'upgrade', status: 'preview', description: 'Release feed lists Preview; how-to pages carry no banner. Foundry agents need the Activity protocol enabled (a preview feature flag) and must come from the current portal. SDK agents have no agent card: supply the name and description. Handoffs have a payload limit and the orchestrator rewrites the request.' } },
-  { id: 'Path3', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Migrate\nM365 Agents SDK\nor Foundry', category: 'recommendation', branch: 'upgrade', color: '#4c1d95' } },
-  { id: 'Result3', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Full pro-code\nsolution', category: 'outcome', branch: 'upgrade' } },
-  { id: 'A1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'How was the\napp built?', category: 'question', branch: 'upgrade' } },
-  { id: 'B1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Copilot Managed\nRuntime', category: 'recommendation', branch: 'upgrade', status: 'preview', color: '#1e3a5f', docsUrl: `${BASE}/feature-comparison#app-building-comparison`, description: 'Git-backed: platform-managed repository or your own GitHub repository, fixed at creation. Entry points: Cowork or Copilot Studio apps. Copilot Code apps use the same foundation per Microsoft, but Learn does not list Code as a creation path.' } },
-  { id: 'B2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Outgrown its\nbuilder?', category: 'question', branch: 'upgrade' } },
-  { id: 'B3', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Stay: name an owner,\nbudget the run bill', category: 'outcome', branch: 'upgrade' } },
-  { id: 'B4', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Same repository\nGitHub Copilot or ms CLI', category: 'recommendation', branch: 'upgrade', status: 'preview', color: '#4c1d95', description: 'The launch blog shows this for Cowork; a Studio-specific handoff is not described on the pages reviewed. Runtime entitlement applies to developers running locally.' } },
-  { id: 'Warn2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Decide at creation\nGit pushes not audited', category: 'warning', branch: 'upgrade', docsUrl: `${BASE}/scenarios#scenario-11-business-teams-building-their-own-apps`, description: 'Repository type is fixed when the app is created. Bind your own GitHub repository to keep branch policies and pull-request reviews; Purview lists Git pushes as not audited.' } },
-  { id: 'V1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Power Apps vibe', category: 'recommendation', branch: 'upgrade', status: 'preview', color: '#78350f' } },
-  { id: 'V2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Power Apps code app\nnew app, no sync back', category: 'recommendation', branch: 'upgrade', color: '#1e3a5f', description: 'Conversion creates a new code app disconnected from the original plan. Code apps are GA per the official GitHub README; the Learn overview states no status. No Learn page reviewed describes a migration between Managed Runtime and code apps.' } },
+  {
+    id: 'Start',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Progressive Enhancement\n& Platform Migrations',
+      description: 'Diagnose the measured bottleneck or sunset deadline before moving an agent across harnesses or clouds.',
+      category: 'start',
+      branch: 'overview',
+    },
+  },
+  {
+    id: 'Q1',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Starting baseline?',
+      category: 'question',
+      branch: 'upgrade',
+    },
+  },
+
+  // 1. Declarative Agent -> Studio
+  {
+    id: 'DeclCopy',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'One-Way Copy:\nAgent Builder -> Studio',
+      description: 'Copies a declarative agent into Copilot Studio (one-way, leaves original intact) when you outgrow M365 Copilot orchestration and need custom harnesses, triggers, or channels.',
+      category: 'recommendation',
+      branch: 'upgrade',
+      status: 'ga',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview',
+    },
+  },
+
+  // 2. Copilot Studio Progressive Seams & Harness Copy Gate
+  {
+    id: 'Q2',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Studio bottleneck?',
+      description: 'Fix instructions, grounding, or narrow APIs before switching harnesses or rewriting in code.',
+      category: 'question',
+      branch: 'upgrade',
+    },
+  },
+  {
+    id: 'HarnessGate',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'FinOps & Channel Gate!\nForfeits USL Waiver &\nDrops Features',
+      description: 'Stop and check before copying Standard -> Microsoft Copilot harness: (1) forfeits M365 Copilot USL zero-rated B2E runtime waiver (bills Copilot Credits for build, preview/test, eval, and run), (2) drops native Azure AI Search knowledge, Power Fx, child agents, custom entities, manual auth, and SharePoint / WhatsApp / Dynamics Contact Center channels, (3) requires full Dataverse (not Dataverse for Teams).',
+      category: 'warning',
+      branch: 'upgrade',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness',
+    },
+  },
+  {
+    id: 'HarnessCopy',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'One-Way Copy (Preview):\nStandard -> MS Copilot\nHarness (GA)',
+      description: 'Preview copy utility creates a new Microsoft Copilot harness agent + migration report (no in-place transfer, no reverse path). Rewire AI Search via Foundry IQ tool (Preview, max 1 connection) or connector actions.',
+      category: 'recommendation',
+      branch: 'upgrade',
+      status: 'public-preview',
+      statusScope: 'Copy utility Preview; target MS Copilot harness GA',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness',
+    },
+  },
+  {
+    id: 'PathBYOM',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Extend in Place:\nPrompt BYOM, Dataverse\nAPIs, or MCP',
+      description: 'Keep Standard harness: add Dataverse Custom APIs (GA), pinned /api/mcp tools (GA), or AI Builder prompt-level BYOM to Foundry (GA, requires Chat Completions endpoint, excludes GPT-5+, NOT a primary orchestrator swap; bills Copilot Credits + Foundry tokens).',
+      category: 'recommendation',
+      branch: 'upgrade',
+      status: 'ga',
+      color: '#064e3b',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/bring-your-own-model-prompts',
+    },
+  },
+  {
+    id: 'PathSpecialist',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Delegate Specialist:\nStudio -> Foundry Agent',
+      description: 'Public Preview on Standard harness: keep Studio front door and delegate narrow reasoning to a Foundry v2 agent over an Activity endpoint (1-hop limit; test identity, citations, and dual wallets).',
+      category: 'recommendation',
+      branch: 'upgrade',
+      status: 'public-preview',
+      color: '#7f1d1d',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-agent-foundry-agent',
+    },
+  },
+
+  // 3. Code & Infrastructure Retirement Migrations
+  {
+    id: 'Q3',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Legacy code or\nservice stack?',
+      category: 'question',
+      branch: 'upgrade',
+    },
+  },
+  {
+    id: 'MigResponses',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Assistants (Aug 26 Passed)\n& Classic v1 (Mar 31, 2027)\n-> Responses API v2',
+      description: 'Follow the manual Foundry migration guide (aka.ms/agent/migrate/tool returns 404!). Zero server-side Thread/Run history migrates (Threads -> Conversations, Messages -> Items, Runs -> Responses). Classic Azure Functions (-> Remote MCP), Connected Agents (-> A2A), and Deep Research (o3-deep-research retired Nov 19) do not carry over.',
+      category: 'warning',
+      branch: 'upgrade',
+      status: 'ga',
+      lifecycle: 'retiring',
+      statusScope: 'Assistants sunset passed Aug 26; Classic Agents v1 retires Mar 31, 2027',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate',
+    },
+  },
+  {
+    id: 'MigAgentFW',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'AutoGen (Archived Nov 20)\n& Foundry Workflows (Dec 1)\n-> Agent Framework 1.0',
+      description: 'AutoGen was archived Nov 20, 2026 and Foundry portal Workflows retires Dec 1, 2026. Migrate to Microsoft Agent Framework 1.0 (GA .NET/Python; Go Preview) + Durable Task Extension (GA).',
+      category: 'recommendation',
+      branch: 'upgrade',
+      status: 'ga',
+      statusScope: 'Agent Framework .NET/Python GA; Go Preview',
+      color: '#4c1d95',
+      docsUrl: 'https://learn.microsoft.com/en-us/agent-framework/overview/',
+    },
+  },
+  {
+    id: 'MigRedis',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Azure Cache for Redis\n-> Azure Managed Redis GA',
+      description: 'Azure Cache for Redis Enterprise/Flash retires March 31, 2027 (Basic/Std/Premium Sept 30, 2028). Migrate vector/state caches to Azure Managed Redis (GA; note Flash Optimized tier lacks vector search).',
+      category: 'recommendation',
+      branch: 'upgrade',
+      status: 'ga',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq',
+    },
+  },
+
+  // Outcomes
+  {
+    id: 'OutStudio',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Cutover Verified:\nKeep Source Agent Intact\nUntil Evals Pass',
+      category: 'outcome',
+      branch: 'upgrade',
+    },
+  },
+  {
+    id: 'OutCode',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Modern v2 Runtime:\nResponses API, Agent FW\n& Managed Redis',
+      category: 'outcome',
+      branch: 'upgrade',
+    },
+  },
 ];
 
 const edges: Edge<EdgeData>[] = [
-  { id: 'e-start', source: 'Start', target: 'Q0', data: { variant: 'default' } },
-  { id: 'e-q0-agent', source: 'Q0', target: 'Q1', label: 'An agent', data: { variant: 'default' } },
-  { id: 'e-q0-app', source: 'Q0', target: 'A1', label: 'A business-built app', data: { variant: 'default' } },
-  { id: 'e-q1-no', source: 'Q1', target: 'Stay', label: 'No', data: { variant: 'no' } },
-  { id: 'e-q1-yes', source: 'Q1', target: 'Q2', label: 'Yes', data: { variant: 'yes' } },
-  { id: 'e-q2-p1', source: 'Q2', target: 'Path1', label: 'Better reasoning, skills, memory', data: { variant: 'default' } },
-  { id: 'e-q2-p2', source: 'Q2', target: 'Path2', label: 'Complex orchestration', data: { variant: 'default' } },
-  { id: 'e-q2-p3', source: 'Q2', target: 'Path3', label: 'Custom UI or protocol', data: { variant: 'default' } },
-  { id: 'e-p1-w1', source: 'Path1', target: 'Warn1', data: { variant: 'default' } },
-  { id: 'e-w1-r1', source: 'Warn1', target: 'Result1', data: { variant: 'default' } },
-  { id: 'e-p2-ext', source: 'Path2', target: 'Ext1', data: { variant: 'default' } },
-  { id: 'e-ext-std', source: 'Ext1', target: 'Result2a', label: 'Standard', data: { variant: 'default' } },
-  { id: 'e-ext-gh', source: 'Ext1', target: 'Result2b', label: 'GitHub Copilot', data: { variant: 'default' } },
-  { id: 'e-p3-r3', source: 'Path3', target: 'Result3', data: { variant: 'default' } },
-  { id: 'e-a1-b1', source: 'A1', target: 'B1', label: 'Cowork or Studio app', data: { variant: 'default' } },
-  { id: 'e-a1-v1', source: 'A1', target: 'V1', label: 'Power Apps vibe', data: { variant: 'default' } },
-  { id: 'e-b1-b2', source: 'B1', target: 'B2', data: { variant: 'default' } },
-  { id: 'e-b1-w2', source: 'B1', target: 'Warn2', data: { variant: 'default' } },
-  { id: 'e-b2-no', source: 'B2', target: 'B3', label: 'No', data: { variant: 'no' } },
-  { id: 'e-b2-yes', source: 'B2', target: 'B4', label: 'Yes', data: { variant: 'yes' } },
-  { id: 'e-v1-v2', source: 'V1', target: 'V2', label: 'Convert', data: { variant: 'default' } },
+  { id: 'e-start-q1', source: 'Start', target: 'Q1', data: { variant: 'default' } },
+  { id: 'e-q1-decl', source: 'Q1', target: 'DeclCopy', label: 'Declarative Agent Builder', data: { variant: 'default' } },
+  { id: 'e-q1-studio', source: 'Q1', target: 'Q2', label: 'Copilot Studio Standard', data: { variant: 'default' } },
+  { id: 'e-q1-code', source: 'Q1', target: 'Q3', label: 'Foundry / OSS / Azure Cache', data: { variant: 'default' } },
+
+  { id: 'e-decl-q2', source: 'DeclCopy', target: 'OutStudio', data: { variant: 'default' } },
+
+  // Studio branches
+  { id: 'e-q2-byom', source: 'Q2', target: 'PathBYOM', label: 'Prompt model or Dataverse API', data: { variant: 'recommended' } },
+  { id: 'e-q2-spec', source: 'Q2', target: 'PathSpecialist', label: 'Specialist Azure reasoning', data: { variant: 'default' } },
+  { id: 'e-q2-hgate', source: 'Q2', target: 'HarnessGate', label: 'Adaptive skills / file sandbox', data: { variant: 'depends' } },
+  { id: 'e-hgate-copy', source: 'HarnessGate', target: 'HarnessCopy', label: 'Budget & channels approved', data: { variant: 'yes' } },
+  { id: 'e-hgate-stay', source: 'HarnessGate', target: 'PathBYOM', label: 'Need USL waiver / WhatsApp / SP', data: { variant: 'no' } },
+
+  { id: 'e-byom-out', source: 'PathBYOM', target: 'OutStudio', data: { variant: 'default' } },
+  { id: 'e-spec-out', source: 'PathSpecialist', target: 'OutStudio', data: { variant: 'default' } },
+  { id: 'e-hcopy-out', source: 'HarnessCopy', target: 'OutStudio', data: { variant: 'default' } },
+
+  // Code & Infra Migrations
+  { id: 'e-q3-resp', source: 'Q3', target: 'MigResponses', label: 'Assistants / Classic Agents v1', data: { variant: 'default' } },
+  { id: 'e-q3-af', source: 'Q3', target: 'MigAgentFW', label: 'AutoGen / SK / Foundry Workflows', data: { variant: 'default' } },
+  { id: 'e-q3-redis', source: 'Q3', target: 'MigRedis', label: 'Azure Cache for Redis', data: { variant: 'default' } },
+
+  { id: 'e-resp-out', source: 'MigResponses', target: 'OutCode', data: { variant: 'default' } },
+  { id: 'e-af-out', source: 'MigAgentFW', target: 'OutCode', data: { variant: 'default' } },
+  { id: 'e-red-out', source: 'MigRedis', target: 'OutCode', data: { variant: 'default' } },
 ];
 
 export const upgradeFlow: FlowDefinition = {
   title: 'Upgrade Paths',
-  description: 'Progressive enhancement of low-code agents and promotion of business-built apps.',
-  frameworkRef: 'Implementation Patterns: Progressive Enhancement; Scenario 11 (app promotion)',
+  description: 'One-way harness copy gates, low-code-to-pro-code seams, Responses API v2 migration, Agent Framework 1.0, and Azure Managed Redis.',
+  frameworkRef: 'Implementation Patterns: Pattern 6 & Pattern 11',
   docsSection: '/docs/visual-framework#upgrade-paths',
+  lastValidated: '2026-11-24',
   nodes,
   edges,
 };
-

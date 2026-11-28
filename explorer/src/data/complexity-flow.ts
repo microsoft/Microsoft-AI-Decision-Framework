@@ -1,59 +1,301 @@
 import type { Node, Edge } from '@xyflow/react';
 import type { FlowDefinition, NodeData, EdgeData } from '../types';
 
-const BASE = '/Microsoft-AI-Decision-Framework/docs';
-
 const nodes: Node<NodeData>[] = [
-  { id: 'Start', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Assess Use Case', category: 'start', branch: 'overview' } },
-  { id: 'Q1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Does it change a\nsystem of record?', category: 'question', branch: 'complexity', description: 'The assist-to-execute line. Drafting, answering, and summarizing assist a person who owns the outcome. Updating a record, submitting a ticket, or moving money executes.' } },
-  { id: 'Q2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'One knowledge domain,\nlittle durable state?', category: 'question', branch: 'complexity', description: 'Source count is not a tier input. Many read-only sources change retrieval design, not the tier.' } },
-  { id: 'Q3', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Steps, API calls and\napprovals fixed up front?', category: 'question', branch: 'complexity' } },
-  { id: 'Q4', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Long-running, multi-agent\nor self-correcting?', category: 'question', branch: 'complexity' } },
-  { id: 'T1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Tier 1 Informational\nRead-only', category: 'decision', branch: 'complexity', color: '#064e3b', description: 'Evidence to demand: citation quality, access trimming, freshness, data boundary, failure behavior.' } },
-  { id: 'T2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Tier 2 Transactional\nDeterministic', category: 'decision', branch: 'complexity', color: '#78350f', description: 'Evidence to demand: idempotency, connector identity, rollback, approval ownership, audit trail.' } },
-  { id: 'T3', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Tier 3 Reasoning\nPlan and execute', category: 'decision', branch: 'complexity', color: '#78350f', description: 'Evidence to demand: tool accuracy, state recovery, latency budget, evaluation thresholds, runtime ownership.' } },
-  { id: 'T4', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Tier 4 Autonomous\nBounded, multi-agent', category: 'decision', branch: 'complexity', color: '#7f1d1d', description: 'Evidence to demand: bounded autonomy, isolation, stop conditions, escalation, protocol direction, end-to-end observability.' } },
-  { id: 'P1', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'M365 Copilot or\nDeclarative Agent\nRunway: days', category: 'recommendation', branch: 'complexity', color: '#1e3a5f' } },
-  { id: 'P2', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Logic Apps, Power Automate\nor Studio agent flows\nRunway: weeks', category: 'recommendation', branch: 'complexity', color: '#1e3a5f' } },
-  { id: 'P3a', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Copilot Studio harness\nor Foundry Prompt Agent\nRunway: weeks', category: 'recommendation', branch: 'complexity', color: '#1e3a5f', description: 'Managed orchestration. In Copilot Studio the harness is the lever: the Microsoft Copilot harness is for reasoning-heavy work and bills credits from first build.' } },
-  { id: 'P3b', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Agent Framework or\nM365 Agents SDK\nRunway: months', category: 'recommendation', branch: 'complexity', color: '#4c1d95' } },
-  { id: 'P4a', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Agent Framework\nmulti-agent patterns\nRunway: months', category: 'recommendation', branch: 'complexity', color: '#4c1d95', description: 'Host on Azure Container Apps or AKS. Foundry Hosted Agents only when the constraint card fits (Python and C# only, mixed SDK maturity).' } },
-  { id: 'P4b', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Connected agents or\nFoundry A2A endpoint', category: 'recommendation', branch: 'complexity', status: 'preview', color: '#1e3a5f', description: 'Connected agents: the Copilot Studio release feed lists Preview and the how-to pages carry no banner. Foundry A2A: v1.0 is GA while v0.3 is Preview and served by default if no version header is sent.' } },
-  { id: 'RefData', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'More sources change\nretrieval design,\nnot the tier', category: 'reference', branch: 'complexity', docsUrl: `${BASE}/visual-framework#data-grounding-decision` } },
-  { id: 'RefGate', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Trust boundary and\naction safety', category: 'reference', branch: 'complexity', docsUrl: `${BASE}/visual-framework#governance--compliance-path` } },
+  {
+    id: 'Start',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Assess Architectural\nLoad & Risk',
+      description: 'Authority, reversibility, identity, and state recovery decide complexity, not how many data sources you count.',
+      category: 'start',
+      branch: 'overview',
+    },
+  },
+  {
+    id: 'Q1',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Authority & write\nreversibility?',
+      description: 'One irreversible payroll write carries higher architectural complexity than four read-only policy repositories.',
+      category: 'question',
+      branch: 'complexity',
+    },
+  },
+  {
+    id: 'Tier1',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Tier 1: Informational\nRead-Only Grounding',
+      description: 'Permission-trimmed Q&A or drafting with user-in-the-loop verification and zero autonomous mutations.',
+      category: 'decision',
+      branch: 'complexity',
+      color: '#064e3b',
+    },
+  },
+  {
+    id: 'Q2',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Execution control\npattern?',
+      description: 'Distinguish deterministic step-by-step transactions from adaptive multi-step planning or custom sandboxes.',
+      category: 'question',
+      branch: 'complexity',
+    },
+  },
+  {
+    id: 'Tier2',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Tier 2: Transactional\nDeterministic Rules',
+      description: 'Known sequence of business steps, explicit approvals, idempotent APIs, or Dataverse Custom APIs.',
+      category: 'decision',
+      branch: 'complexity',
+      color: '#78350f',
+    },
+  },
+  {
+    id: 'Tier3',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Tier 3: Adaptive\nMulti-Step Reasoning',
+      description: 'Model-directed planning over bounded tools, files, or subagents where steps vary per request.',
+      category: 'decision',
+      branch: 'complexity',
+      color: '#78350f',
+    },
+  },
+  {
+    id: 'Tier4',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Tier 4: Code-Owned Loop\n& Custom Recovery',
+      description: 'Custom state graphs, crash-resilient checkpoints, VNet-isolated containers, or strict latency/SLO guarantees.',
+      category: 'decision',
+      branch: 'complexity',
+      color: '#7f1d1d',
+    },
+  },
+
+  // Tier 1 paths
+  {
+    id: 'T1_Copilot',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Microsoft Copilot,\nDeclarative Agent, or\nFabric Data Agent',
+      description: 'Built-in Copilot + Work IQ (GA), Declarative Agent (GA), or read-only Fabric Data Agent (GA, F2+/P1+).',
+      category: 'recommendation',
+      branch: 'complexity',
+      status: 'ga',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/plugins/agents-overview',
+    },
+  },
+
+  // Tier 2 paths
+  {
+    id: 'T2_Choice',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Integration surface?',
+      category: 'question',
+      branch: 'complexity',
+    },
+  },
+  {
+    id: 'T2_Studio',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Studio Standard Harness\n+ Dataverse Custom APIs',
+      description: 'Topics, Agent Flows (GA), Power Fx, and synchronous Dataverse plug-ins / Custom APIs (GA) enforcing state invariants.',
+      category: 'recommendation',
+      branch: 'complexity',
+      status: 'ga',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview',
+    },
+  },
+  {
+    id: 'T2_Logic',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Logic Apps Workflows\nDeterministic GA |\nAgentic Loop Preview',
+      description: 'Use standard deterministic Logic Apps (GA) first; add Logic Apps agentic workflows (Consumption Preview; Standard unbadged; Automation/Decision actions Preview) only for bounded judgment steps.',
+      category: 'recommendation',
+      branch: 'complexity',
+      status: 'public-preview',
+      statusScope: 'Deterministic GA; Consumption agentic & Decision actions Preview',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts',
+    },
+  },
+
+  // Tier 3 paths
+  {
+    id: 'T3_Choice',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Managed SaaS vs\nAzure Foundry?',
+      category: 'question',
+      branch: 'complexity',
+    },
+  },
+  {
+    id: 'T3_StudioMCH',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Studio MS Copilot or\nCustomer Conversation\nHarness',
+      description: 'Both harnesses are GA: Microsoft Copilot harness for multi-step skills/files/Work IQ; Customer Conversation for voice/chat + sub-agent escalation.',
+      category: 'recommendation',
+      branch: 'complexity',
+      status: 'ga',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview',
+    },
+  },
+  {
+    id: 'T3_Foundry',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Foundry Ephemeral or\nPrompt Agent (+ Copilot\nHarness Preview)',
+      description: 'Ephemeral Agents via direct Responses API (GA, config in Git) or persisted Prompt Agents (GA default; Public Preview on Microsoft Copilot harness in Foundry).',
+      category: 'recommendation',
+      branch: 'complexity',
+      status: 'ga',
+      statusScope: 'Ephemeral & Prompt GA; Foundry MS Copilot harness Public Preview',
+      color: '#7f1d1d',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/foundry/agents/overview',
+    },
+  },
+
+  // Tier 4 paths & Retirement Warning
+  {
+    id: 'RetireWarn',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Do NOT Start on\nFoundry Workflows!\nRetires Dec 1, 2026',
+      description: 'Foundry portal visual Workflows retires December 1, 2026. Export existing YAML now and build new orchestrations on Microsoft Agent Framework 1.0, Logic Apps, or A2A.',
+      category: 'warning',
+      branch: 'complexity',
+      status: 'preview',
+      lifecycle: 'retiring',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow#migration-guide',
+    },
+  },
+  {
+    id: 'T4_Code',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Agent Framework 1.0 GA\n+ Foundry Hosted Agents\nor Copilot SDK 2.0 GA',
+      description: 'Agent Framework 1.0 (.NET & Python GA; Go Public Preview) + Durable Task Extension (GA). Host Python/C# on Foundry Hosted Agents (GA) or TS/Go/Java/Rust (e.g., Microsoft Copilot SDK 2.0 GA) on ACA/AKS.',
+      category: 'recommendation',
+      branch: 'complexity',
+      status: 'ga',
+      statusScope: 'AF .NET/Py, Hosted Py/C# & Copilot SDK 2.0 GA; AF Go Preview',
+      color: '#4c1d95',
+      docsUrl: 'https://learn.microsoft.com/en-us/agent-framework/overview/',
+    },
+  },
+
+  // Readiness Evidence Outcomes
+  {
+    id: 'Gate1',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Readiness Gate: ACL\nAudit & Oversharing Check',
+      description: 'Schedule depends on SharePoint RCD / Purview DSPM hygiene and Work IQ licensing, not code volume.',
+      category: 'outcome',
+      branch: 'complexity',
+    },
+  },
+  {
+    id: 'Gate2',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Readiness Gate: OBO Auth,\nIdempotency & Approvals',
+      description: 'Commit launch dates only after connector DLP, caller OBO vs maker auth, and duplicate-write guards pass.',
+      category: 'outcome',
+      branch: 'complexity',
+    },
+  },
+  {
+    id: 'Gate3',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Readiness Gate: Multi-Turn\nEvals & Cost Caps',
+      description: 'Validate multi-turn eval benchmarks, tool blast-radius pins, and token/credit budgets before rollout.',
+      category: 'outcome',
+      branch: 'complexity',
+    },
+  },
+  {
+    id: 'Gate4',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Readiness Gate: VNet, CI/CD,\nCheckpoints & On-Call',
+      description: 'Require replay-safe handlers, OpenTelemetry tracing, VNet egress verification, and rollback ownership.',
+      category: 'outcome',
+      branch: 'complexity',
+    },
+  },
 ];
 
 const edges: Edge<EdgeData>[] = [
-  { id: 'e-start', source: 'Start', target: 'Q1', data: { variant: 'default' } },
-  { id: 'e-q1-no', source: 'Q1', target: 'Q2', label: 'No: answers, drafts, summarizes', data: { variant: 'no' } },
-  { id: 'e-q1-yes', source: 'Q1', target: 'Q3', label: 'Yes: writes, submits, moves money', data: { variant: 'yes' } },
-  { id: 'e-q2-yes', source: 'Q2', target: 'T1', label: 'Yes', data: { variant: 'yes' } },
-  { id: 'e-q2-no', source: 'Q2', target: 'Q4', label: 'No: planning, tool choice, state', data: { variant: 'no' } },
-  { id: 'e-q3-yes', source: 'Q3', target: 'T2', label: 'Yes', data: { variant: 'yes' } },
-  { id: 'e-q3-no', source: 'Q3', target: 'Q4', label: 'No: the model chooses', data: { variant: 'no' } },
-  { id: 'e-q4-no', source: 'Q4', target: 'T3', label: 'No', data: { variant: 'no' } },
-  { id: 'e-q4-yes', source: 'Q4', target: 'T4', label: 'Yes', data: { variant: 'yes' } },
-  { id: 'e-t1-p1', source: 'T1', target: 'P1', data: { variant: 'default' } },
-  { id: 'e-t2-p2', source: 'T2', target: 'P2', data: { variant: 'default' } },
-  { id: 'e-t3-p3a', source: 'T3', target: 'P3a', label: 'Platform owns the runtime', data: { variant: 'default' } },
-  { id: 'e-t3-p3b', source: 'T3', target: 'P3b', label: 'Your team owns the runtime', data: { variant: 'default' } },
-  { id: 'e-t4-p4a', source: 'T4', target: 'P4a', label: 'Code-owned orchestration', data: { variant: 'default' } },
-  { id: 'e-t4-p4b', source: 'T4', target: 'P4b', label: 'Connect specialist agents', data: { variant: 'default' } },
-  { id: 'e-p1-data', source: 'P1', target: 'RefData', data: { variant: 'default' } },
-  { id: 'e-p1-gate', source: 'P1', target: 'RefGate', data: { variant: 'default' } },
-  { id: 'e-p2-gate', source: 'P2', target: 'RefGate', data: { variant: 'default' } },
-  { id: 'e-p3a-gate', source: 'P3a', target: 'RefGate', data: { variant: 'default' } },
-  { id: 'e-p3b-gate', source: 'P3b', target: 'RefGate', data: { variant: 'default' } },
-  { id: 'e-p4a-gate', source: 'P4a', target: 'RefGate', data: { variant: 'default' } },
-  { id: 'e-p4b-gate', source: 'P4b', target: 'RefGate', data: { variant: 'default' } },
+  { id: 'e-start-q1', source: 'Start', target: 'Q1', data: { variant: 'default' } },
+  { id: 'e-q1-t1', source: 'Q1', target: 'Tier1', label: 'Read-only / assistive', data: { variant: 'recommended' } },
+  { id: 'e-q1-q2', source: 'Q1', target: 'Q2', label: 'Mutates state / acts', data: { variant: 'default' } },
+
+  { id: 'e-q2-t2', source: 'Q2', target: 'Tier2', label: 'Fixed rules / steps', data: { variant: 'default' } },
+  { id: 'e-q2-t3', source: 'Q2', target: 'Tier3', label: 'Adaptive planning', data: { variant: 'default' } },
+  { id: 'e-q2-t4', source: 'Q2', target: 'Tier4', label: 'Custom state / VNet / SLO', data: { variant: 'default' } },
+
+  { id: 'e-t1-cop', source: 'Tier1', target: 'T1_Copilot', data: { variant: 'default' } },
+  { id: 'e-t1-g1', source: 'T1_Copilot', target: 'Gate1', data: { variant: 'default' } },
+
+  { id: 'e-t2-ch', source: 'Tier2', target: 'T2_Choice', data: { variant: 'default' } },
+  { id: 'e-t2-stud', source: 'T2_Choice', target: 'T2_Studio', label: 'M365 / Dataverse', data: { variant: 'default' } },
+  { id: 'e-t2-log', source: 'T2_Choice', target: 'T2_Logic', label: 'Enterprise SaaS / ERP', data: { variant: 'default' } },
+  { id: 'e-t2s-g2', source: 'T2_Studio', target: 'Gate2', data: { variant: 'default' } },
+  { id: 'e-t2l-g2', source: 'T2_Logic', target: 'Gate2', data: { variant: 'default' } },
+
+  { id: 'e-t3-ch', source: 'Tier3', target: 'T3_Choice', data: { variant: 'default' } },
+  { id: 'e-t3-mch', source: 'T3_Choice', target: 'T3_StudioMCH', label: 'Managed Studio SaaS', data: { variant: 'default' } },
+  { id: 'e-t3-fnd', source: 'T3_Choice', target: 'T3_Foundry', label: 'Azure models / Git config', data: { variant: 'default' } },
+  { id: 'e-t3m-g3', source: 'T3_StudioMCH', target: 'Gate3', data: { variant: 'default' } },
+  { id: 'e-t3f-g3', source: 'T3_Foundry', target: 'Gate3', data: { variant: 'default' } },
+
+  { id: 'e-t4-warn', source: 'Tier4', target: 'RetireWarn', label: 'Check retirement', data: { variant: 'blocked' } },
+  { id: 'e-t4-code', source: 'Tier4', target: 'T4_Code', label: 'Supported build path', data: { variant: 'recommended' } },
+  { id: 'e-warn-code', source: 'RetireWarn', target: 'T4_Code', label: 'Migrate YAML / code', data: { variant: 'default' } },
+  { id: 'e-t4c-g4', source: 'T4_Code', target: 'Gate4', data: { variant: 'default' } },
 ];
 
 export const complexityFlow: FlowDefinition = {
   title: 'Complexity Assessment',
-  description: 'Four behavior-and-authority tiers from the Evaluation Criteria, from read-only retrieval to bounded autonomy.',
-  frameworkRef: 'Evaluation Criteria: Complexity (Tiers 1 to 4)',
+  description: 'Four-tier architectural load evaluation driven by authority, write reversibility, runtime control, and readiness gates.',
+  frameworkRef: 'Evaluation Criteria: Criterion 1 (Complexity Assessment)',
   docsSection: '/docs/visual-framework#complexity-assessment-flow',
+  lastValidated: '2026-11-24',
   nodes,
   edges,
 };
-

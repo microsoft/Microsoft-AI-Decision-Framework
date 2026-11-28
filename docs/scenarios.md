@@ -106,10 +106,11 @@ Where it *does* start to earn the word: **agentic retrieval**, where the system 
 | If the content and audience look like this | Reach for | Because |
 | :--- | :--- | :--- |
 | Documents in a SharePoint library, employees asking | A **SharePoint agent** pointed at the library | Zero build. Permissions inherited. Often finishes the project. |
-| M365 content plus a few external sources, employees asking | **Copilot Studio** knowledge, or **Copilot/Graph connectors** into Microsoft 365 Copilot | Extends the reasoning surface without moving the data |
-| Content spanning on-prem, third-party stores, or line-of-business systems | **Azure AI Search** with **agentic retrieval**, fronted by a **Microsoft Foundry** agent | You control the index, the ranking, and, necessarily, the ACLs |
-| Many sources that several agents will all need | A **Foundry IQ** knowledge base | Retrieval becomes a shared asset instead of per-agent plumbing |
-| Customer-facing | **Foundry**, with **Foundry IQ** when several agents share the same knowledge, or **Azure AI Search** directly when you need private networking or a formal service-level guarantee | There is no inherited permission model outside your tenant, so retrieval and authorization are yours to design either way |
+| M365 content plus collaboration signals or external sources, employees asking | **Work IQ** (APIs GA; Studio Microsoft Copilot harness GA with writes enabled by default, so strip writes for read-only Q&A), **Copilot Studio** knowledge, or **Copilot connectors** (synced vs. federated) | Extends the reasoning surface without duplicating data. Note that **Restricted SharePoint Search** is retiring in favor of **Restricted Content Discovery**. |
+| Live operational business records (CRM, cases, entitlements) | **Microsoft Dataverse** table grounding (GA up to 15 tables/source; multiline/file Preview) or **Business Applications in Work IQ & Dataverse Ask API** (GA Nov 2026) | Reads live records under Dataverse row-level and field-level security ([Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }})). |
+| Content spanning on-prem, third-party stores, or line-of-business files | **Foundry IQ (Azure AI Search)** (`2026-10-01` GA REST data plane for planning, synthesis, and ACL filtering; portal authoring, `RemoteTool` MCP bridge, and **Microsoft Retriever 1** in Preview), fronted by a **Microsoft Foundry** agent | You control the index, ranking, layout-aware extraction (**Azure Content Understanding**, GA), and ACL enforcement. |
+| Custom engine app querying M365 content | **Copilot Retrieval API** (GA for permission-trimmed chunks, one source per call) or **Copilot Search API** (Preview, OneDrive discovery) | Keeps M365 security trimming without re-indexing SharePoint into Azure ([Pattern 3]({{ '/docs/implementation-patterns#pattern-3-microsoft-365-knowledge-grounding' | relative_url }})). |
+| Customer-facing | **Microsoft Foundry**, backed by **Foundry IQ (Azure AI Search)** (`2026-10-01` GA REST or direct hybrid Search for strict SLA/private networking) | There is no inherited M365 permission model outside your tenant, so retrieval and authorization are yours to design either way. |
 
 Check current availability and licensing for any of these in [Technologies]({{ '/docs/technologies' | relative_url }}) before you commit to a date.
 
@@ -167,11 +168,11 @@ The escalation path is part of the agent's design, not a fallback bolted on afte
 
 **The decision point: is voice a channel on your agent, or is your agent a component in a contact center?** Those are two different products and two different owners.
 
-If the contact center is the system of record (queues, routing, workforce management, agent desktops), then the AI belongs *inside* it. **Dynamics 365 Contact Center** is the anchor, with **Copilot Studio** authoring the conversational behavior and the actions, published to voice and Teams Phone channels. The business owns it, the routing already exists, and the escalation path is a product feature rather than an integration project.
+If the contact center is the system of record (queues, routing, workforce management, agent desktops), then the AI belongs *inside* it. **Dynamics 365 Contact Center** and **Microsoft Contact Center Intelligence (GA November 18, 2026)** are the anchors, paired with **Copilot Studio's Customer Conversation harness (GA announced November 18, 2026; Learn changelog lags as Preview)** for customer-facing voice and digital chat with contextual escalation to live agents. Note that Copilot Studio speech channels do not support end-user sign-in for user-authenticated knowledge sources, and new WhatsApp connections via Azure Communication Services closed October 23, 2026.
 
-If you own the telephony and the latency budget yourself (an embedded product, a device, a bespoke IVR you are replacing), the code-first path is a **Microsoft Foundry** agent fronted by **Voice Live**, which supplies the real-time speech loop and connects the agent to telephony. You get control of the model, the interruption behavior, and the evaluation harness. You also get the pager.
+If you own the telephony and the latency budget yourself (an embedded product, a device, a bespoke IVR you are replacing), the code-first path is **Microsoft Foundry Voice Agents**: the core voice-agent WebSocket and runtime APIs are **GA** (native speech-to-speech or cascaded ASR-LLM-TTS, integrated through Teams Phone extensibility or Twilio rather than direct customer SIP), while the **Foundry portal Voice Live** authoring surface and opt-in `V1Preview` SIP/sub-agent/campaign capabilities remain **Preview**. You get control of the model, the interruption behavior, and the evaluation harness. You also get the pager.
 
-Transactions land the same way in both paths: connectors or MCP tools into the order system, CRM, and billing, invoked under the authenticated customer's context.
+Transactions land the same way in both paths: connectors, **Dataverse Custom APIs**, or MCP tools into the order system, CRM, and billing, invoked under the authenticated customer's context.
 
 **Write forward:** real-time voice agents are young, moving quickly, and unevenly available across surfaces. The architecture below is stable; the feature matrix is not. Check [Technologies]({{ '/docs/technologies' | relative_url }}) and [Feature Comparison]({{ '/docs/feature-comparison' | relative_url }}) for current status before you commit a launch date to a marketing team.
 
@@ -228,7 +229,7 @@ The acting half is where it becomes an agent: resetting a credential, provisioni
 
 **The decision point: start in the catalog, and only build what the catalog does not cover.**
 
-The surface should be **Microsoft Teams**, because that is where the person having the problem already is, and because it brings authenticated identity with it for free. The authoring surface is **Copilot Studio**, which ships templated employee self-service agents and connects to the major ITSM platforms (ServiceNow, Jira Service Management, and the rest) through the Power Platform connector library. Confirm the current template catalog and entitlement in [Technologies]({{ '/docs/technologies' | relative_url }}) rather than assuming what is included; this part of the portfolio moves.
+The surface should be **Microsoft Teams** or **Microsoft 365 Copilot**, because that is where the person having the problem already is, and because it brings authenticated identity with it for free. Start with Microsoft's built-in **Employee Self-Service** starter agents where eligible, then step up to **Copilot Studio** (Standard harness for bounded IT topics and conditional M365 Copilot USL inclusion, or Microsoft Copilot harness for adaptive multi-step workflows) connected to **Microsoft Dataverse** or major ITSM platforms (ServiceNow, Jira Service Management) through Power Platform connectors or MCP. When case resolution requires complex diagnostic reasoning or bespoke Azure integrations, attach a **Microsoft Foundry** specialist ([Pattern 1]({{ '/docs/implementation-patterns#pattern-1-start-in-studio-scale-with-azure' | relative_url }})) and keep case-state writes behind deterministic APIs ([Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }})). Confirm the current template catalog and entitlement in [Technologies]({{ '/docs/technologies' | relative_url }}) rather than assuming what is included; this part of the portfolio moves.
 
 Actions that touch identity and infrastructure (license assignment, group membership, credential reset) should run through governed connectors with an explicit approval step, not through a service account with standing administrative rights. If you find yourself creating a broadly privileged account so the agent "just works," stop; that account is the entire security review, and it will fail it.
 
@@ -287,9 +288,9 @@ This is why the honest sequence is: define the semantics, *then* point an agent 
 
 **The decision point: do you have a semantic layer, or do you have tables?** Everything downstream follows from that answer.
 
-If your data estate is on **Microsoft Fabric**, the direct path is a **Fabric data agent**: conversational question-answering over OneLake sources that respects the underlying data permissions, and that can be consumed from Copilot Studio, Microsoft 365 Copilot, and Microsoft Foundry (via the Fabric IQ OneLake Catalog tool) so the answer appears where people already work. Note that while the core Fabric data agent is GA, those cross-platform consumption routes are in preview, and the older Foundry "Microsoft Fabric" tool stops being supported on November 6, 2026. The agent is a thin layer over a governed estate, which is exactly the right proportion.
+If your data estate is on **Microsoft Fabric**, the direct path is a **Fabric data agent (GA, strictly read-only Q&A, F2+ or P1+ capacity)** over OneLake sources and governed Power BI semantic models, consumed via **Copilot Studio (GA)**, **Microsoft 365 Copilot**, or the **Fabric IQ MCP Server for Power BI (GA)** (which enforces delegated user OAuth 2.0). When insights need a governed write-back action from a Power BI report, use **Power BI Translytical Task Flows (GA)** backed by **Fabric User Data Functions (GA)**, and use **Fabric Real-Time Intelligence Operations Agent (GA)** for continuous event monitoring ([Pattern 7]({{ '/docs/implementation-patterns#pattern-7-translytical-agent-fabric--power-bi' | relative_url }})). Note that **Power BI Q&A retires in February 2027**, and Foundry's legacy `FabricTool` was deprecated November 6, 2026 in favor of **`FabricIQPreviewTool` (Public Preview)**.
 
-The semantics live one layer down. **Fabric IQ** is where the business is defined rather than merely stored: ontologies that state what a *customer* or an *order* actually is, semantic models, and graph relationships an agent can reason across. If you are serious about this scenario, that layer is the project. The agent is the last two weeks of it.
+The semantics live one layer down. **Fabric IQ** (**Public Preview** for the parent workload and ontologies; legacy ontology experience retiring January 31, 2027; **Graph in Fabric** core **GA**) is where the business is defined rather than merely stored. **Critical governance boundary:** if operational records live in **Microsoft Dataverse** and you expose them to Fabric via **Link to Fabric / OneLake shortcuts**, Dataverse row-level security does **not** carry across the shortcut; re-author analytical security in Fabric and semantic models, or query Dataverse live ([Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }})).
 
 Outside Fabric, the code-first assembly is a **Microsoft Foundry** agent with tools that query your warehouse through a governed connection, plus whatever semantic definitions you already maintain. You get flexibility; you also inherit responsibility for every guardrail Fabric would have enforced for you.
 
@@ -355,7 +356,7 @@ So the framing inverts from most scenarios in this catalog. The question is not 
 
 This scenario has split into two lanes that bill differently, live in different consoles, and carry very different maturity. Most readers belong in the first.
 
-**Lane A: Alert and incident triage (reactive).** This is where the volume is and where the prebuilt story is strongest. **Security Copilot agents in Microsoft Defender** cover the patterns above directly:
+**Lane A: Alert and incident triage (reactive).** This is where the volume is and where the prebuilt story is strongest. **Microsoft Security Copilot** (now included with **Microsoft 365 E5** and **Microsoft 365 E7** entitlements alongside SCU capacity for scale) ships purpose-built **Security Copilot agents in Microsoft Defender** covering the patterns above directly:
 
 | Agent | What it does |
 | :--- | :--- |
@@ -372,7 +373,7 @@ Two of these deserve more attention than they get. **The Security Analyst Agent 
 
 **Lane B is early.** It is in private preview, and it carries a constraint you must understand before piloting it. See *What Usually Goes Wrong*. **Pilot it; do not architect around it yet.** (Microsoft's setup page still describes the MAI-Augmented profile as CLI-only; the MSEM release notes have since extended it to on-demand scans triggered from the Defender portal. The two pages disagree, so check both before you plan around either.) Note also that discovery is not remediation: the scanner produces proven findings and exported reports, and somebody still has to turn a finding into work that ships. That handoff is [Scenario 6](#scenario-6-delegated-developer-work-and-review-throughput): a bounded issue, delegated, reviewed, merged by a human.
 
-Above both lanes sits **Project Perception**, which Microsoft has announced as a coordinating system for red-team, blue-team, and remediation agents. Treat it as direction rather than a decision input. It tells you where this is heading, which is useful, but you cannot build on an announcement.
+Above both lanes sits **Microsoft Perception** (formerly Project Perception, **GA November 17, 2026**), coordinating security investigation and remediation context across the estate. Separately on the developer code-security seam, **GitHub Agentic Autofix for CodeQL default-branch alerts reached GA October 15, 2026**, batching eligible alerts into draft pull requests and billing from a dedicated **Code Security AI Credits** SKU budget plus Actions minutes rather than developer Copilot seat pools.
 
 **The third meaning of "buy": a managed service.** For an organization without a real SOC, the correct answer is often neither a product nor a build. **Microsoft Defender Experts MDR** puts human analysts on your triage and investigation, with an expanded tier extending to third-party and multicloud sources through Sentinel, and **Defender Experts Threat Intelligence** delivers curated intelligence tailored to your environment. This framework's buy-before-build axis usually reads as *product versus code*. Here there is a legitimate third position, and for many organizations it is the right one.
 
@@ -446,11 +447,14 @@ Beware the aspirational framing of an "end-to-end lifecycle" where agents carry 
 | Component | Technology | Purpose |
 | :--- | :--- | :--- |
 | **House style** | `AGENTS.md`, GitHub's "agent instructions" | Build commands, test commands, conventions, the things reviewers keep repeating |
-| **Specialists** | **Custom agents** in `.github/agents/` | Narrow, task-scoped workers: test coverage, dependency hygiene, migrations |
-| **Delegation** | **GitHub Copilot cloud agent** | Take a bounded issue, return a pull request |
-| **Review evidence** | **Copilot code review** | Mechanical findings surfaced before a human opens the diff |
-| **Work intake** | Security alerts, **Azure SRE Agent** findings, deprecation tracking | Turn signals into bounded, well-specified issues |
-| **Escalation** | **GitHub Copilot SDK** | Only when the loop itself becomes something you ship |
+| **Specialists** | **Custom agents** in `.github/agents/*.agent.md` | Narrow, task-scoped workers: test coverage, dependency hygiene, migrations |
+| **Delegation** | **GitHub Copilot cloud agent** (**Cloud Sandboxes GA Oct 28, 2026** or Actions) & **Copilot CLI (GA)** | Take a bounded issue, return a pull request; run locally or in resumable cloud sandboxes |
+| **Review evidence** | **Copilot code review** (**Azure Repos GA Nov 17, 2026**; adaptive effort & secret detection **Public Preview**) | Mechanical findings surfaced before a human opens the diff |
+| **Scheduled / event ops** | **GitHub Agentic Workflows (`gh-aw`, GA Oct 28, 2026)** & Copilot automations | Version-controlled Markdown compiled to locked Actions YAML with read-only defaults and explicit safe outputs |
+| **Work intake** | Security alerts (**Agentic Autofix GA**), **Azure SRE Agent** findings (4 AAU/hr until deleted), deprecation tracking | Turn signals into bounded, well-specified issues |
+| **Escalation** | **Microsoft Copilot SDK 2.0** (formerly GitHub Copilot SDK, **GA** in 6 languages, Rust core) | Only when the loop itself becomes something you ship ([Pattern 8b]({{ '/docs/implementation-patterns#pattern-8b-the-copilot-sdk--foundry-hosted-agents-seam' | relative_url }})) |
+
+Note on billing: **GitHub AI Credits ($0.01/credit)** replaced PRUs on June 1, 2026 (legacy annual Pro/Pro+ plans retain PRUs until expiry), with Business pooling 1,900 credits/user/month and Enterprise pooling 3,900 credits/user/month (promotional uplift ended September 1, 2026). Cloud sandbox compute bills separately starting November 23, 2026.
 
 **On the operations handoff: two keys, not one.** When a production investigation produces a root cause, the useful pattern is a human-triaged issue carrying the evidence and the acceptance criteria, which is then delegated like any other bounded task. The investigating agent writes the work order; the coding agent prepares the repair; a human and your branch policy hold the keys to merge and deploy. Resist the temptation to wire them directly together. The triage step is where a bad diagnosis stops being expensive.
 
@@ -574,11 +578,11 @@ There is exactly one variant that flips the answer, and it is not about the docu
 
 | Document reality | Extraction layer |
 | :--- | :--- |
-| Standard business documents: invoices, receipts, IDs, contracts | **AI Builder** prebuilt models, or **Azure Document Intelligence** prebuilts |
+| Standard business documents: invoices, receipts, IDs, contracts | **AI Builder** prebuilt models (note legacy AI Builder credit add-on renewals ended Nov 1, 2026; plan capacity in Copilot Credits), or **Azure Document Intelligence** prebuilts |
 | Your own recurring formats | **Document Intelligence** custom models, trained on your samples |
-| Mixed media: scans, images, audio, handwriting, unpredictable layouts | **Azure AI Content Understanding** |
+| Mixed media: scans, images, audio, video, handwriting, unpredictable layouts | **Azure Content Understanding** (**GA** for core document, image, audio, and video extraction) |
 
-The rest of the architecture is deliberately unglamorous, and that is the point: **Power Automate** for the workflow and approvals, **Dataverse** to hold extracted data before it posts, and the Power Platform connector library to reach the ERP. A finance systems analyst can own the whole thing.
+The rest of the architecture is deliberately unglamorous, and that is the point: **Power Automate** or **Azure Logic Apps** for deterministic workflow routing and approvals, **Microsoft Dataverse** (with **Custom APIs** and server-side validation rules; see [Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }})) to hold and govern extracted records before posting, and the Power Platform connector library to reach the ERP. A finance systems analyst can own the whole thing.
 
 The extraction model's job ends at the field level. Everything after it (comparison, threshold, approval, posting) is ordinary, testable, boring automation, and boring is the correct texture for a process that touches money.
 
@@ -638,7 +642,7 @@ A recorded macro replays a fixed path. A computer-use agent looks at a screen, f
 
 If the screens are stable and yours, deterministic UI automation (recorded desktop flows in **Power Automate**) is faster, cheaper, fully auditable, and does exactly the same thing every run. Computer use earns its price when the interface belongs to someone else and changes without telling you.
 
-When you do need it: **Copilot Studio** exposes computer use as a governed capability for maker-built automations, and **Microsoft Foundry** offers a computer-use tool for code-first agents where you own the loop, the limits, and the evaluation. Confirm current availability and governance controls in [Technologies]({{ '/docs/technologies' | relative_url }}).
+When you do need it: **Copilot Studio** exposes **Computer Use (GA on Standard harness; planned on Microsoft Copilot harness)** as a governed capability for maker-built automations, and **Microsoft Foundry** offers **Browser Automation (GA; private network access Preview)** and computer-use tools for code-first agents where you own the loop, the limits, and the evaluation. Confirm current availability and governance controls in [Technologies]({{ '/docs/technologies' | relative_url }}).
 
 **Whose Hands Were on the Keyboard?** Here is the question that should stop the design review. An agent driving a user interface with credentials a human handed it is, in every log your organization owns, *that human*. The application's audit trail says Sarah approved the purchase order. Sarah's session, Sarah's account, Sarah's accountability. There is no field in that vendor's log for "an agent did this on Sarah's behalf, and Sarah was in a meeting."
 
@@ -706,7 +710,10 @@ That said, the framework's whole thesis lands here. Every other scenario in this
 
 **Microsoft Entra Agent ID** is the load-bearing piece. Agents become first-class identities in the directory, subject to the machinery you already run for humans: conditional access, risk detection, access packages, and, the part most teams underuse, a named **sponsor** who is accountable for the agent's lifecycle, with sponsorship transferring automatically to their manager if that person leaves. That last mechanism is the direct answer to the orphaned-agent problem, and it is the reason to do this now rather than after the audit.
 
-**Microsoft Agent 365** is the control plane above it: a registry of what exists, a map of where it came from, risk signals aggregated from Entra, Defender, and Purview onto each agent, and the admin surfaces to act. **Microsoft Purview** extends information protection to what agents read and produce. **Defender** carries threat detection. For maker-built agents, the **Power Platform admin center** still owns environment strategy and DLP policy.
+**Microsoft Agent 365 (GA, $15/user, included in M365 E7)** is the control plane above it: a registry of what exists, a map of where it came from, manual read-only **Connected Platforms** discovery across seven external ecosystems (including AWS Bedrock and Vertex AI), risk signals aggregated from Entra, Defender, and Purview onto each agent, and the admin surfaces to act. **Microsoft Foundry governance** (formerly Foundry Control Plane) tracks Azure-hosted fleet posture. **Microsoft Purview** extends information protection to what agents read and produce (noting Purview PAYG is required to govern Copilot Studio agents published to non-Microsoft channels, and Cowork commercial Purview DLP does not yet extend to GCC). **Defender** carries threat detection. For maker-built agents, the **Power Platform admin center** owns Managed Environments, Dataverse transcript controls (24-hour disable lag, up to 28-day retention), and DLP policy. For code-owned runtime guardrails, **Agent Governance Toolkit** (MIT OSS SemVer `v4.1.0`, commercial stage labels removed) supplies optional middleware without a managed Azure SLA.
+
+{: .warning }
+> **Watch the shared-memory hazard on Dedicated Agent Accounts.** Copilot Studio **Dedicated Agent Accounts** (**Frontier Preview**, entering broader **Public Preview** in December 2026; requires E5 + Agent 365 or E7 plus a per-agent *Frontier for AI Teammates* license) use **mandatory, non-opt-out shared memory across all users**. Microsoft Learn explicitly warns that files or chats shared with an agent account can be summarized and included in responses to other users regardless of source permissions or sensitivity labels, and these accounts cannot read encrypted sensitivity-labeled documents. Audit this boundary before giving any autonomous agent its own mailbox or user account.
 
 **But you must understand the coverage gradient, because it is the difference between governance and the feeling of governance.** Discovery is not uniform, and it degrades in a predictable direction:
 
@@ -764,75 +771,6 @@ Availability, licensing, and prerequisites across these controls vary considerab
 
 ---
 
-## Scenario 11: Business Teams Building Their Own Apps
-{: #scenario-11-business-teams-building-their-own-apps }
-
-**Bucket:** *AI for Your Codebase*
-
-### Business Context
-{: #scenario11-business-context .no_toc }
-
-**The request IT was never going to prioritize just became an afternoon's work. Nobody has decided who owns the result.**
-
-An operations lead runs a twelve-person team on a spreadsheet. It goes out by email every Monday, and by Wednesday she is reconciling four versions of the truth by hand. Her request for a proper tracking app has sat in IT's queue for eighteen months, and it will stay there, because a team tracker never beats a platform migration in a prioritization meeting. IT is not wrong about that.
-
-Now she can describe the app in a paragraph and use a working version before lunch. The tool has stopped being the constraint. The constraint is everything after lunch: who else opens it, what data it reaches, whose name is on it when the Monday numbers are wrong, and what becomes of it when she changes jobs. Building got cheap. Owning didn't.
-
-### Is This Actually Agentic?
-{: #scenario11-agentic .no_toc }
-
-**Usually no. The agent is the builder, not the product.**
-
-An agent does the building: it asks questions, proposes a plan, writes the code, and revises it in conversation. Then it leaves, and what remains is a tracker that behaves the same way every time someone opens it. AI built it, which is what puts this scenario in the codebase bucket, and what it built is ordinary software you can test.
-
-The exception is an app that calls a model while it runs, say to draft replies. Evaluate that step, and open the *AI as a Product or Feature* conversation alongside this one. It still isn't an agent. Microsoft's own guidance draws that line: *"If the task doesn't need tools or multistep reasoning, an agent is unnecessary."*
-
-### Key Requirements
-{: #scenario11-key-requirements .no_toc }
-
-- **A named owner before the first share link.** Not necessarily the builder: the person who will answer for the app in a year, often the builder's manager.
-- **A sharing scope chosen on purpose, and tested** before anyone else can open the app.
-- **Connector policy you have checked, not assumed.** Microsoft documents a combination of environment-group settings under which classic data policies are ignored and connectors go unrestricted.
-- **Testing in layers.** Known-good cases the owner can judge, rerun after every change, then the checks [Microsoft's guidance for Copilot Studio apps](https://learn.microsoft.com/en-us/microsoft-copilot-studio/faq-apps) lists: *"calculations, sample data, links, permissions, connections, accessibility, and error handling"*. A developer or platform reviewer covers what the owner can't assess.
-- **A budget for the iterations.** In Copilot Studio, each build and test can consume Copilot Credits.
-- **A retirement rule** for an app nobody has opened in a quarter.
-
-### Recommended Technologies
-{: #scenario11-recommended .no_toc }
-
-**The decision point: who else will use it, and who owns it when it breaks?** Microsoft's runtime overview says who each creation path is for, and its Power Apps vibe page recommends Cowork and Copilot Studio *"moving forward"*; the split below is ours. All of it is early, and the Copilot Studio and Power Apps vibe pages say what that means: *"Preview features aren't meant for production use and might have restricted functionality."* Pilot on a tracker the team could lose for a week, not on payroll, and check [Technologies]({{ '/docs/technologies#copilot-managed-runtime' | relative_url }}) for current status.
-
-| If the app and its audience look like this | Reach for | Because |
-| :--- | :--- | :--- |
-| Just you: a widget, a personal dashboard, a one-off tracker | **Copilot Code** *(Frontier preview)* | Copilot picks the approach, from desktop widget to shareable app. For a one-time question, skip the app and ask Copilot in Excel |
-| Your team, over its own Microsoft 365 content: a stand-up board, a request tracker | The **App skill** in Copilot Cowork *(Frontier)* | Built where your people delegate work, and shared by link, which is why the owner comes first |
-| One step in a business process | **Copilot Studio** apps *(Preview)* | Built beside the agents and flows around it, with more control over build and publish. Data is reached as the signed-in user |
-| An app the department now depends on | A developer on the **same repository**, with GitHub Copilot and the Managed Runtime CLI or plugin *(Preview)* | Promotion without the rewrite (below) |
-| Customers will use it | Settle hosting and sign-in first | Copilot Managed Runtime hosts Microsoft 365 line-of-business apps. A customer audience changes where the app runs, not its bucket |
-
-**Promotion without the rewrite.** Every app on Copilot Managed Runtime has a Git repository, and Microsoft's launch post describes a developer continuing a Cowork-built app *"without forking"*. Power Apps vibe forks on purpose: *"Converting a vibe app creates a new code app"*. Choose the handoff before the app becomes a dependency, and hand over the repository with the requirements and tests. Either path still needs a review.
-
-### Alternative Approaches
-{: #scenario11-alternatives .no_toc }
-
-- **A list, not an app.** A Microsoft List or SharePoint list with two good views is a tracker that inherits its site's permissions. It still needs an owner, and it is often the whole answer.
-- **Keep the spreadsheet, fix the Monday.** One shared workbook, co-authored instead of emailed, cures the four-versions problem without adding software to anyone's estate.
-- **Check whether someone already built it.** The admin center's app inventory shows every app built on the runtime, and another department may have made the same tracker last month.
-- **Buy it.** If the "tracker" is really a software category, such as applicant tracking, a SaaS product with a vendor on call beats an app whose owner has a day job.
-
-### What Usually Goes Wrong
-{: #scenario11-failure .no_toc }
-
-**The orphaned app.** The builder leaves; the app stays. Name the next owner, and review app access and source permissions separately, because Microsoft's FAQ says no single operation removes both. An inventory is not an offboarding plan.
-
-**The share link that shared the data.** Cowork's documentation says anyone with an app's link can use it *"including all its data"*; the runtime FAQ says sharing *"doesn't grant access to the app's underlying data"*; Copilot Studio's FAQ says it *"might not automatically share its underlying data"*. Test with an account that can't see the source before real data goes in, or a tracker built over the team's HR spreadsheet may become an HR disclosure with a friendly interface.
-
-**The wrong number nobody checked.** The app totals the Monday figures, everyone trusts it because it is software now, and the logic has been wrong since week two. That is [the Spreadsheet Precedent]({{ '/docs/capability-model#everyone-has-a-codebase-now' | relative_url }}) in app form. No runtime can tell you whether the number is right. The known-good cases are your first defense, not your only one.
-
-**Code changes outside the audit trail.** Purview lists a Git push or code change on the runtime as *"Not audited"*, and that gap opens just as a developer picks up the repository. Bind the app to your own GitHub repository at creation and your *"existing branch policies and pull request reviews continue to apply"*. On the platform-managed default, define a review gate yourself.
-
----
-
 ## A Warning About Multi-Agent Orchestration
 {: #multi-agent-orchestration-warning }
 
@@ -872,7 +810,7 @@ Look at what the work actually is. Demand forecasting is a time-series problem w
 ## A Niche Entry: Offline and On-Device Work
 {: #niche-offline-and-on-device-work }
 
-**Explicitly not one of the eleven.** The demand signal for this is narrow and constraint-driven rather than broad. It is here because when it applies, it applies absolutely, and because the test it teaches is useful well beyond it.
+**Explicitly not one of the ten.** The demand signal for this is narrow and constraint-driven rather than broad. It is here because when it applies, it applies absolutely, and because the test it teaches is useful well beyond it.
 
 **Bucket:** *AI as a Product or Feature*
 
@@ -882,7 +820,7 @@ Look at what the work actually is. Demand forecasting is a time-series problem w
 
 **Key Requirements.** Function with networking disabled. No data egress, proven rather than asserted. Latency measured on the actual device profile. Predictable cost at high query volume.
 
-**Recommended Technologies.** **Foundry Local** runs supported models on the device; Windows on-device text recognition handles printed labels and annotations. The decision point is the **device profile**: pin the Windows version, the silicon, the memory, and the accelerator path before selecting a model, because availability and performance vary by both and a model that runs on the demo laptop may not run on the fleet.
+**Recommended Technologies.** **Foundry Local** runs supported models on the device (CLI **Preview**; embeddable SDK unbadged; **Agents and Tools with Foundry Local** on Azure Local/Arc is **GA** with its Agent Service in **Preview**); **Windows 11 Microsoft Execution Containers (MXC, GA)** provides isolated on-device execution (Local Micro VMs **Experimental**); Windows on-device text recognition and Windows ML handle local extraction. The decision point is the **device profile**: pin the Windows version, the silicon, the memory, and the accelerator path before selecting a model, because availability and performance vary by both and a model that runs on the demo laptop may not run on the fleet.
 
 **The Airplane-Mode Test.** *"Local" is a deployment claim. "Offline and private" is a test result.* Disable networking and prove the application starts, extracts, reasons, and writes output. Then inspect telemetry, crash reporting, update checks, model downloads, and temporary files. Local inference alone does not prove zero egress, and a model that downloads on first run is not an offline deployment.
 
@@ -900,18 +838,17 @@ Look at what the work actually is. Demand forecasting is a time-series problem w
 
 | # | Scenario | Bucket | Actually agentic? | The decision point | Anchor technologies |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [Grounded Q&A over enterprise content](#scenario-1-grounded-qa-over-enterprise-content) | AI for You | **Mostly no**, retrieval is the product | Trust boundary: permissions **inherited** or **implemented** | SharePoint agents, Copilot Studio, Copilot connectors / Azure AI Search + Foundry |
-| 2 | [Customer service: voice and transactions](#scenario-2-customer-service-voice-and-transactions) | Product or Feature | **Yes**, it commits, not just converses | Is voice a channel on your agent, or your agent a component in a contact center? | Dynamics 365 Contact Center + Copilot Studio / Foundry + Voice Live |
-| 3 | [IT helpdesk and employee service desk](#scenario-3-it-helpdesk-and-the-employee-service-desk) | AI for You | **Half**, answering no, acting yes | Start in the catalog; build only the gap | Copilot Studio templates + ITSM connectors, Teams |
-| 4 | [Conversational analytics over governed data](#scenario-4-conversational-analytics-over-governed-data) | Product or Feature | **Yes, but** the agent is the easy part | Semantics before agency: define the terms first | Fabric data agent, Fabric IQ / Foundry + governed warehouse tools |
-| 5 | [Security operations triage](#scenario-5-security-operations-triage) | Product or Feature | **Yes, and already built** | Buy the prebuilt, extend only at the edges | Security Copilot agents in Defender; Defender Experts as a service |
-| 6 | [Delegated developer work and review throughput](#scenario-6-delegated-developer-work-and-review-throughput) | Your Codebase | **Yes**, bounded task delegation | Write the house style down before you turn on supply | `AGENTS.md`, custom agents, Copilot cloud agent, Copilot code review |
+| 1 | [Grounded Q&A over enterprise content](#scenario-1-grounded-qa-over-enterprise-content) | AI for You | **Mostly no**, retrieval is the product | Trust boundary: permissions **inherited** or **implemented** | SharePoint agents, Work IQ, Dataverse table grounding / Ask API, Copilot Retrieval API, **Foundry IQ (Azure AI Search)** |
+| 2 | [Customer service: voice and transactions](#scenario-2-customer-service-voice-and-transactions) | Product or Feature | **Yes**, it commits, not just converses | Is voice a channel on your agent, or your agent a component in a contact center? | Dynamics 365 Contact Center, **Contact Center Intelligence (GA)**, Copilot Studio **Customer Conversation harness (GA)** / Foundry **Voice Agents (GA API; Portal Preview)** |
+| 3 | [IT helpdesk and employee service desk](#scenario-3-it-helpdesk-and-the-employee-service-desk) | AI for You | **Half**, answering no, acting yes | Start in the catalog; build only the gap | Employee Self-Service starter, Copilot Studio + **Dataverse** / ITSM connectors, Foundry specialist escalation |
+| 4 | [Conversational analytics over governed data](#scenario-4-conversational-analytics-over-governed-data) | Product or Feature | **Yes, but** the agent is the easy part | Semantics before agency: define the terms first | **Fabric data agent (GA)**, **Fabric IQ MCP (GA)**, Fabric IQ ontology (Preview), **Translytical Task Flows + UDFs (GA)** |
+| 5 | [Security operations triage](#scenario-5-security-operations-triage) | Product or Feature | **Yes, and already built** | Buy the prebuilt, extend only at the edges | **Security Copilot (included in M365 E5/E7)** + Defender agents, **Microsoft Perception (GA)**, **Agentic Autofix (GA)**, Defender Experts |
+| 6 | [Delegated developer work and review throughput](#scenario-6-delegated-developer-work-and-review-throughput) | Your Codebase | **Yes**, bounded task delegation | Write the house style down before you turn on supply | `AGENTS.md`, custom agents, Copilot cloud agent (**Cloud Sandboxes GA**), Copilot code review, **GitHub Agentic Workflows (GA)**, **Microsoft Copilot SDK 2.0 (GA)** |
 | 7 | [Legacy application modernization](#scenario-7-legacy-application-modernization) | Your Codebase | **Yes**, the build is the oracle | Assessment is portfolio work; execution is repository work | GitHub Copilot Modernization (CLI + IDE) |
-| 8 | [Document-in, system-out back office](#scenario-8-document-in-system-out-back-office) | Product or Feature | **No**, extraction plus workflow | How variable are the documents? | AI Builder / Document Intelligence / Content Understanding + Power Automate + Dataverse |
-| 9 | [UI automation where no API exists](#scenario-9-ui-automation-where-no-api-exists) | Product or Feature | **Yes**, perception-action loop | Stable interface → deterministic RPA; drifting → computer use | Power Automate desktop flows, Copilot Studio computer use, Foundry computer use, Entra Agent ID |
-| 10 | [Agent governance and agent sprawl](#scenario-10-agent-governance-and-agent-sprawl) | Cross-cutting | **Wrong question**, this is a don't-build | Treat agents as principals, not features | Entra Agent ID, Agent 365, Power Platform admin center, Purview |
-| 11 | [Business teams building their own apps](#scenario-11-business-teams-building-their-own-apps) | Your Codebase | **Usually no**, the agent is the builder, not the product | Who else uses it, and who owns it when it breaks? | Copilot Code (Frontier rollout); Cowork App skill (Frontier); Copilot Studio apps and Copilot Managed Runtime (Preview); GitHub Copilot for the handoff; Power Apps vibe (Preview, hands over by fork) |
-| - | [Offline and on-device work](#niche-offline-and-on-device-work) *(niche)* | Product or Feature | **Rarely** | Pin the device profile before choosing a model | Foundry Local, Windows on-device text recognition |
+| 8 | [Document-in, system-out back office](#scenario-8-document-in-system-out-back-office) | Product or Feature | **No**, extraction plus workflow | How variable are the documents? | AI Builder / Document Intelligence / **Content Understanding (GA)** + Power Automate / Logic Apps + **Dataverse** ([Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }})) |
+| 9 | [UI automation where no API exists](#scenario-9-ui-automation-where-no-api-exists) | Product or Feature | **Yes**, perception-action loop | Stable interface → deterministic RPA; drifting → computer use | Power Automate desktop flows, Copilot Studio **Computer Use (GA Standard)**, Foundry **Browser Automation (GA)**, Entra Agent ID |
+| 10 | [Agent governance and agent sprawl](#scenario-10-agent-governance-and-agent-sprawl) | Cross-cutting | **Wrong question**, this is a don't-build | Treat agents as principals, not features | **Entra Agent ID (GA)**, **Agent 365 (GA)**, **Microsoft Foundry governance**, Power Platform admin center, Purview, Agent Governance Toolkit (MIT OSS) |
+| - | [Offline and on-device work](#niche-offline-and-on-device-work) *(niche)* | Product or Feature | **Rarely** | Pin the device profile before choosing a model | Foundry Local, **Windows 11 MXC (GA)**, Windows ML / on-device OCR |
 
 Two sections above are not scenarios and belong in this table only as warnings: [multi-agent orchestration](#multi-agent-orchestration-warning) is what people build instead of the right answer, and [the forecasting problem wearing an agent hat](#anti-pattern-forecasting-problem-agent-hat) is what vendors sell instead of it.
 

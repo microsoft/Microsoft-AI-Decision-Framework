@@ -29,8 +29,12 @@ const DOCS_BASE = '/Microsoft-AI-Decision-Framework';
 const STATUS_COLORS: Record<string, string> = {
   ga: '#0b6a0b',
   preview: '#8c5e00',
+  'public-preview': '#8c5e00',
+  'private-preview': '#4b2070',
+  frontier: '#4b2070',
   limited: '#4b2070',
   experimental: '#a52617',
+  unverified: '#535c66',
   deprecated: '#a52617',
   unstated: '#535c66',
 };
@@ -38,10 +42,19 @@ const STATUS_COLORS: Record<string, string> = {
 const STATUS_LABELS: Record<string, string> = {
   ga: 'GA',
   preview: 'PREVIEW',
+  'public-preview': 'PUBLIC PREVIEW',
+  'private-preview': 'PRIVATE PREVIEW',
+  frontier: 'FRONTIER',
   limited: 'LIMITED ACCESS',
   experimental: 'EXPERIMENTAL',
+  unverified: 'UNVERIFIED',
   deprecated: 'DEPRECATED',
   unstated: 'GA NOT STATED',
+};
+
+const LIFECYCLE_LABELS: Record<string, string> = {
+  retiring: 'RETIRING',
+  retired: 'RETIRED',
 };
 
 /** Read URL search params once on mount. */
@@ -101,11 +114,8 @@ export default function Explorer() {
   }, [layoutNodes, layoutEdges, setNodes, setEdges]);
 
   const openNode = useCallback((data: NodeData) => {
-    if (data.docsUrl) {
-      window.open(data.docsUrl, isEmbed ? '_parent' : '_blank', 'noopener');
-    }
     setSelectedNode(data);
-  }, [isEmbed]);
+  }, []);
 
   const onNodeClick: NodeMouseHandler<Node<NodeData>> = useCallback((_event, node) => {
     openNode(node.data as NodeData);
@@ -204,6 +214,12 @@ export default function Explorer() {
           <span className="flow-context-title">{flow.title}</span>
           <span className="flow-context-sep">·</span>
           <span className="flow-context-ref">{flow.frameworkRef}</span>
+          {flow.lastValidated && (
+            <>
+              <span className="flow-context-sep">·</span>
+              <span className="flow-context-ref">Validated {flow.lastValidated}</span>
+            </>
+          )}
           <a
             className="flow-context-link"
             href={`${DOCS_BASE}${flow.docsSection}`}
@@ -279,22 +295,36 @@ export default function Explorer() {
                 <path d="M4 4l8 8M12 4l-8 8" />
               </svg>
             </button>
-            <h3>{selectedNode.label}</h3>
-            {selectedNode.status && (
-              <span
-                className="status-badge"
-                style={{ background: STATUS_COLORS[selectedNode.status] ?? '#535c66' }}
-              >
-                {STATUS_LABELS[selectedNode.status] ?? selectedNode.status.toUpperCase()}
-              </span>
+            <h3 style={{ whiteSpace: 'pre-line' }}>{selectedNode.label}</h3>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
+              {selectedNode.status && (
+                <span
+                  className="status-badge"
+                  style={{ background: STATUS_COLORS[selectedNode.status] ?? '#535c66' }}
+                >
+                  {STATUS_LABELS[selectedNode.status] ?? selectedNode.status.toUpperCase()}
+                </span>
+              )}
+              {selectedNode.lifecycle && LIFECYCLE_LABELS[selectedNode.lifecycle] && (
+                <span className="status-badge" style={{ background: '#a52617' }}>
+                  {LIFECYCLE_LABELS[selectedNode.lifecycle]}
+                </span>
+              )}
+            </div>
+            {selectedNode.statusScope && (
+              <p className="detail-meta">Scope: {selectedNode.statusScope}</p>
             )}
             {selectedNode.description && <p>{selectedNode.description}</p>}
             <p className="detail-meta">
               Category: {selectedNode.category} · Branch: {selectedNode.branch}
             </p>
             {selectedNode.docsUrl && (
-              <a href={selectedNode.docsUrl} target="_blank" rel="noopener noreferrer">
-                Open documentation →
+              <a
+                href={selectedNode.docsUrl}
+                target={isEmbed && selectedNode.docsUrl.startsWith('/') ? '_parent' : '_blank'}
+                rel="noopener noreferrer"
+              >
+                {selectedNode.category === 'linkout' ? 'Open linked decision tree →' : 'Open documentation →'}
               </a>
             )}
           </div>

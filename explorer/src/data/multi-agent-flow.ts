@@ -1,47 +1,322 @@
 import type { Node, Edge } from '@xyflow/react';
 import type { FlowDefinition, NodeData, EdgeData } from '../types';
 
-const BASE = '/Microsoft-AI-Decision-Framework/docs';
-
 const nodes: Node<NodeData>[] = [
-  { id: 'Start', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Need more than one agent?', category: 'start', branch: 'overview', description: 'Every added agent multiplies handoffs, tokens, latency and failure surface, and Copilot Studio harness agents consume credits from the first test run. Earn the second agent with evidence, not a hunch.' } },
-  { id: 'Why', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'What forces a\nsecond agent?', category: 'question', branch: 'multi-agent', description: 'Cloud Adoption Framework triggers: a security or compliance boundary, separate teams, planned growth. Copilot Studio adds a measured one: tool choice degrades past roughly 30 to 40 actions. Roles alone are not a reason. This framework treats growth as a forecast, not evidence.' } },
-  { id: 'Solo', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Single agent with tools\nand skills. Not multi-agent', category: 'outcome', branch: 'multi-agent', color: '#064e3b', description: 'Microsoft calls a single agent with tools often the right default for enterprise use. Persona switching, conditional prompting and a workflow around one agent cover most role and step needs. Re-evaluate when a boundary or a measured failure appears.' } },
-  { id: 'SoloLink', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Event triggers, schedules\nSee Question 9', category: 'linkout', branch: 'multi-agent', description: 'Single-agent event triggers (Logic Apps, Functions, Event Grid) are not multi-agent orchestration. Choose the trigger path in Decision Framework, Question 9.', docsUrl: `${BASE}/decision-framework#question-9-does-the-agent-need-to-initiate-actions` } },
-  { id: 'C_Platform', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Where does each\nagent run?', category: 'question', branch: 'multi-agent', description: 'Each connected agent keeps its own owner, identity, deployment and release cadence. Protocols are a wire detail: A2A lets agents on different platforms delegate to each other.' } },
-  { id: 'C_Studio', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Copilot Studio\nconnected agents', category: 'recommendation', branch: 'multi-agent', status: 'preview', color: '#1e3a5f', description: 'Connects Copilot Studio, Foundry, remote A2A and Microsoft 365 Agents SDK agents. A2A is GA (April 2026, classic experience); classic Foundry, Fabric data agent and Agents SDK connections are labeled Preview. The newer harness page lists Studio, Foundry, A2A and Agents SDK targets with no status. Exposing a Studio agent over MCP or A2A is Preview.' } },
-  { id: 'C_Foundry', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Foundry Agent Service\nA2A v1.0', category: 'recommendation', branch: 'multi-agent', color: '#1e3a5f', description: 'Incoming and outgoing A2A v1.0 are GA. Preview v0.3 is served when a request names no version, so send the A2A-Version header. v1.0 is JSON-RPC only; Foundry agent targets are text only with no streaming. The .NET SDK for the GA tool is beta.' } },
-  { id: 'W_Style', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'How will you\nbuild it?', category: 'question', branch: 'multi-agent', description: 'Inside one ownership boundary, choose by build style and by what you already own. The patterns (sequential, concurrent, handoff, group chat, Magentic) look the same in every framework. A model-decided next step adds tokens and variance.' } },
-  { id: 'W_Studio', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Copilot Studio\nchild agents', category: 'recommendation', branch: 'multi-agent', status: 'unstated', color: '#1e3a5f', description: 'Lightweight agents inside one agent, for one team, one deployment and one publish. Microsoft guidance calls them inline agents, also known as child agents. Learn states no GA status for them.' } },
-  { id: 'W_MAF', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Microsoft Agent Framework\nPython, .NET GA. Go Preview', category: 'recommendation', branch: 'multi-agent', color: '#4c1d95', description: 'Microsoft stated successor to Semantic Kernel and AutoGen: sequential, concurrent, handoff, group chat and Magentic patterns. Core is GA for Python and .NET; Go is Public Preview and the A2A packages are beta. Check versions before you pin.' } },
-  { id: 'W_SDK', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Need Teams or Copilot reach?\nM365 Agents SDK hosts it', category: 'reference', branch: 'multi-agent', color: '#4c1d95', description: 'A channel and hosting SDK, not an orchestrator: you bring the orchestrator, such as Agent Framework.' } },
-  { id: 'W_SK', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Semantic Kernel or AutoGen\nSuccessor: Agent Framework', category: 'recommendation', branch: 'multi-agent', color: '#4c1d95', description: 'Microsoft supports Semantic Kernel v1.x for the foreseeable future with critical and security fixes, and puts most new features in Agent Framework. No sunset date is announced and migration guides exist.' } },
-  { id: 'W_Third', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'LangGraph and others\nThird-party, host anywhere', category: 'recommendation', branch: 'multi-agent', color: '#78350f', description: 'State-graph frameworks outside the Microsoft stack. Host them in Foundry Hosted Agents, Container Apps or AKS. Governance is inherited from the host.' } },
-  { id: 'W_Retire', position: { x: 0, y: 0 }, type: 'decision', data: { label: 'Foundry Workflows today?\nSee the Migration Calendar', category: 'linkout', branch: 'multi-agent', description: 'Foundry Workflows are retiring: the visual designer and in-portal execution stop. Paths are Agent Framework, Logic Apps and A2A. The Migration Calendar has the date.', docsUrl: `${BASE}/quick-reference#lifecycle-status-quick-reference` } },
+  {
+    id: 'Start',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Need Multi-Agent\nCoordination?',
+      description: 'Default to one agent + tools until separate ownership, security boundaries, or measured quality gains justify splitting.',
+      category: 'start',
+      branch: 'overview',
+    },
+  },
+  {
+    id: 'IsMulti',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Separate principals, owners,\nor specialist runtimes?',
+      description: 'Note: M365 Agents SDK and Teams SDK are channel/Activity adapters, NOT multi-agent orchestrators.',
+      category: 'question',
+      branch: 'multi-agent',
+    },
+  },
+  {
+    id: 'SingleExit',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Keep Single Agent or\nEvent-Driven Lane',
+      description: 'Avoid the AI Podcast Problem: use one agent with well-scoped tools, or trigger a single invocation from an event.',
+      category: 'decision',
+      branch: 'multi-agent',
+      color: '#4c1d95',
+    },
+  },
+  {
+    id: 'Q1',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Coordination topology?',
+      category: 'question',
+      branch: 'multi-agent',
+    },
+  },
+
+  // 1. Connected Agents & A2A Handoffs
+  {
+    id: 'Connected',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Connected Specialists\n& A2A Delegation',
+      description: 'Direct handoff or sub-agent invocation; a handoff is NOT deterministic state-graph orchestration.',
+      category: 'decision',
+      branch: 'multi-agent',
+      color: '#064e3b',
+    },
+  },
+  {
+    id: 'C_Platform',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Primary caller\nharness?',
+      category: 'question',
+      branch: 'multi-agent',
+    },
+  },
+  {
+    id: 'C_Studio',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Studio Child & Connected\nAgents (1-Hop Limit)',
+      description: 'Standard inline child agents & Standard A2A (GA April 2026). Studio -> Foundry connected agent (Preview on Standard, requires Activity endpoint), Studio -> Fabric connected-agent route (Preview; Fabric IQ Data MCP tool is GA), and Microsoft Copilot harness external A2A / MCP-A2A publication (Preview; no cross-harness Studio bridge).',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      status: 'ga',
+      statusScope: 'Standard A2A & child agents GA; Foundry/Fabric links & MS Copilot harness A2A Preview',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-add-other-agents',
+    },
+  },
+  {
+    id: 'C_CustConv',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Studio Customer\nConversation Sub-Agents',
+      description: 'GA harness (Nov 18 per VP Jason Moore; changelog Preview) routing customer voice/chat across specialist sub-agents with context handoff to live human agents (Contact Center Intelligence Public Preview).',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      status: 'ga',
+      statusScope: 'Harness & sub-agents GA; Contact Center Intelligence Preview',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation',
+    },
+  },
+  {
+    id: 'C_Foundry',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Foundry A2A v1.0 GA\nPrompt vs Hosted Limits',
+      description: 'Classic Connected Agents dropped in v2. Prompt Agent inbound & outbound A2A v1.0 is GA (v0.3 Preview, default if version header omitted). Hosted Agents A2A supports single-turn SendMessage only with no async task polling (Learn v1.0 GA vs Nov 18 tools blog Public Preview coming soon; verify region).',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      status: 'ga',
+      statusScope: 'Prompt A2A v1.0 GA (v0.3 Preview); Hosted A2A single-turn only',
+      color: '#7f1d1d',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/enable-agent-to-agent-endpoint',
+    },
+  },
+
+  // 2. Deterministic & Graph Multi-Agent Workflows
+  {
+    id: 'Workflows',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Explicit Workflow Graph\n& State Checkpoints',
+      category: 'decision',
+      branch: 'multi-agent',
+      color: '#78350f',
+    },
+  },
+  {
+    id: 'WF_Retire',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Foundry Workflows\nRetires Dec 1, 2026!',
+      description: 'Portal visual designer and in-portal execution end December 1, 2026. Export YAML now; migrate to Microsoft Agent Framework (YAML reusable as Hosted Agent), Azure Logic Apps, or A2A.',
+      category: 'warning',
+      branch: 'multi-agent',
+      status: 'preview',
+      lifecycle: 'retiring',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow#migration-guide',
+    },
+  },
+  {
+    id: 'W_Framework',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Code Orchestration\nEngine?',
+      category: 'question',
+      branch: 'multi-agent',
+    },
+  },
+  {
+    id: 'W_AgentFW',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Agent Framework 1.0 GA\n+ Durable Task Ext GA',
+      description: 'Direct successor to Semantic Kernel and archived AutoGen (Nov 20, 2026). Python & .NET GA (Go Public Preview); Sequential, Concurrent, Handoff, Group Chat, Magentic + Durable Task Extension GA for crash-resilient state.',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      status: 'ga',
+      statusScope: '.NET, Python & Durable Task GA; Go Public Preview',
+      color: '#4c1d95',
+      docsUrl: 'https://learn.microsoft.com/en-us/agent-framework/overview/',
+    },
+  },
+  {
+    id: 'W_SK',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Semantic Kernel (Existing)\nAutoGen Archived Nov 20',
+      description: 'Semantic Kernel has no announced sunset date, while AutoGen was archived November 20, 2026. Start all net-new Microsoft code orchestrations on Agent Framework 1.0.',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      status: 'ga',
+      color: '#4c1d95',
+      docsUrl: 'https://learn.microsoft.com/en-us/semantic-kernel/frameworks/agent/',
+    },
+  },
+  {
+    id: 'W_LangGraph',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'LangGraph State Graphs\nSelf-Hosted or Hosted Py',
+      description: 'Third-party Python/JS state-machine orchestration; Python graphs can run on Foundry Hosted Agents (GA) or ACA/AKS.',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      color: '#78350f',
+    },
+  },
+
+  // 3. Single-Agent Event-Driven Lane
+  {
+    id: 'E_Type',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Single-invocation\nevent source?',
+      category: 'question',
+      branch: 'multi-agent',
+    },
+  },
+  {
+    id: 'E_Logic',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Logic Apps Connector\nTrigger -> Single Agent',
+      description: 'Deterministic workflow trigger or Consumption agentic loop (Preview). Triggers one bounded run, not a multi-agent mesh.',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      status: 'public-preview',
+      statusScope: 'Standard deterministic GA; Consumption agentic Preview',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts',
+    },
+  },
+  {
+    id: 'E_Functions',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Event Grid / Functions\n-> Foundry Responses API',
+      description: 'GA serverless event intake invoking Foundry Responses/Agents v2 (note: classic in-agent Azure Functions tool was dropped in v2; expose tools via Remote MCP instead).',
+      category: 'recommendation',
+      branch: 'multi-agent',
+      status: 'ga',
+      color: '#1e3a5f',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/foundry/agents/overview',
+    },
+  },
+
+  // Outcomes
+  {
+    id: 'Out_Mesh',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Validated A2A / Sub-Agent\nProtocol, Hop & Auth',
+      description: 'Verify A2A version header (v1.0), 1-hop limits, caller identity forwarding, and dual-wallet billing.',
+      category: 'outcome',
+      branch: 'multi-agent',
+    },
+  },
+  {
+    id: 'Out_Graph',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Durable Checkpointed\nWorkflow Host',
+      description: 'Deploy on Foundry Hosted Agents (Python/C#) or ACA/AKS with idempotent tool writes and OpenTelemetry.',
+      category: 'outcome',
+      branch: 'multi-agent',
+    },
+  },
+  {
+    id: 'Out_Single',
+    position: { x: 0, y: 0 },
+    type: 'decision',
+    data: {
+      label: 'Bounded Single-Agent\nEvent Consumer',
+      description: 'Enforce dead-letter queues, deduplication keys, and explicit service/maker identity guards.',
+      category: 'outcome',
+      branch: 'multi-agent',
+    },
+  },
 ];
 
 const edges: Edge<EdgeData>[] = [
-  { id: 'e1-Start-Why', source: 'Start', target: 'Why', data: { variant: 'default' } },
-  { id: 'e2-Why-Solo', source: 'Why', target: 'Solo', label: 'More steps or roles,\nor a growth forecast', data: { variant: 'default' } },
-  { id: 'e3-Why-C_Platform', source: 'Why', target: 'C_Platform', label: 'Security boundary or\nseparate teams own it', data: { variant: 'default' } },
-  { id: 'e4-Why-W_Style', source: 'Why', target: 'W_Style', label: 'Measured failure,\ntool overload', data: { variant: 'default' } },
-  { id: 'e5-Solo-SoloLink', source: 'Solo', target: 'SoloLink', data: { variant: 'default' } },
-  { id: 'e6-C_Platform-C_Studio', source: 'C_Platform', target: 'C_Studio', label: 'Low-code,\nMicrosoft 365 reach', data: { variant: 'default' } },
-  { id: 'e7-C_Platform-C_Foundry', source: 'C_Platform', target: 'C_Foundry', label: 'Azure,\npro-code', data: { variant: 'default' } },
-  { id: 'e8-W_Style-W_Studio', source: 'W_Style', target: 'W_Studio', label: 'Low-code makers', data: { variant: 'default' } },
-  { id: 'e9-W_Style-W_MAF', source: 'W_Style', target: 'W_MAF', label: 'New code-first build', data: { variant: 'default' } },
-  { id: 'e10-W_Style-W_SK', source: 'W_Style', target: 'W_SK', label: 'Existing SK or\nAutoGen code', data: { variant: 'default' } },
-  { id: 'e11-W_Style-W_Third', source: 'W_Style', target: 'W_Third', label: 'Existing LangGraph\nor other framework', data: { variant: 'default' } },
-  { id: 'e12-W_Style-W_Retire', source: 'W_Style', target: 'W_Retire', label: 'Foundry Workflows\ntoday', data: { variant: 'default' } },
-  { id: 'e13-W_MAF-W_SDK', source: 'W_MAF', target: 'W_SDK', data: { variant: 'default' } },
+  { id: 'e-start-multi', source: 'Start', target: 'IsMulti', data: { variant: 'default' } },
+  { id: 'e-multi-no', source: 'IsMulti', target: 'SingleExit', label: 'No, single agent fits', data: { variant: 'no' } },
+  { id: 'e-multi-yes', source: 'IsMulti', target: 'Q1', label: 'Yes, justified split', data: { variant: 'yes' } },
+
+  // Single-agent event lane
+  { id: 'e-single-etype', source: 'SingleExit', target: 'E_Type', label: 'Event-triggered?', data: { variant: 'default' } },
+  { id: 'e-et-logic', source: 'E_Type', target: 'E_Logic', label: 'SaaS / ERP connectors', data: { variant: 'default' } },
+  { id: 'e-et-func', source: 'E_Type', target: 'E_Functions', label: 'Azure events / queues', data: { variant: 'default' } },
+  { id: 'e-el-out', source: 'E_Logic', target: 'Out_Single', data: { variant: 'default' } },
+  { id: 'e-ef-out', source: 'E_Functions', target: 'Out_Single', data: { variant: 'default' } },
+
+  // Multi-agent pattern split
+  { id: 'e-q1-conn', source: 'Q1', target: 'Connected', label: 'Dynamic delegation / A2A', data: { variant: 'default' } },
+  { id: 'e-q1-work', source: 'Q1', target: 'Workflows', label: 'Sequential / parallel / Magentic', data: { variant: 'default' } },
+
+  // Connected / A2A
+  { id: 'e-conn-plat', source: 'Connected', target: 'C_Platform', data: { variant: 'default' } },
+  { id: 'e-cp-studio', source: 'C_Platform', target: 'C_Studio', label: 'Studio B2E / Standard / MCH', data: { variant: 'default' } },
+  { id: 'e-cp-cust', source: 'C_Platform', target: 'C_CustConv', label: 'Customer voice / chat', data: { variant: 'default' } },
+  { id: 'e-cp-foundry', source: 'C_Platform', target: 'C_Foundry', label: 'Foundry A2A v1.0', data: { variant: 'default' } },
+  { id: 'e-cs-out', source: 'C_Studio', target: 'Out_Mesh', data: { variant: 'default' } },
+  { id: 'e-cc-out', source: 'C_CustConv', target: 'Out_Mesh', data: { variant: 'default' } },
+  { id: 'e-cf-out', source: 'C_Foundry', target: 'Out_Mesh', data: { variant: 'default' } },
+
+  // Workflow Orchestration + Dec 1 Retirement Gate
+  { id: 'e-work-retire', source: 'Workflows', target: 'WF_Retire', label: 'Portal visual workflow?', data: { variant: 'blocked' } },
+  { id: 'e-work-fw', source: 'Workflows', target: 'W_Framework', label: 'Code state graph', data: { variant: 'recommended' } },
+  { id: 'e-retire-fw', source: 'WF_Retire', target: 'W_Framework', label: 'Export YAML -> code', data: { variant: 'default' } },
+  { id: 'e-retire-logic', source: 'WF_Retire', target: 'E_Logic', label: 'Keep visual designer', data: { variant: 'default' } },
+
+  { id: 'e-wf-af', source: 'W_Framework', target: 'W_AgentFW', label: 'Microsoft greenfield', data: { variant: 'recommended' } },
+  { id: 'e-wf-sk', source: 'W_Framework', target: 'W_SK', label: 'Legacy SK / AutoGen', data: { variant: 'default' } },
+  { id: 'e-wf-lg', source: 'W_Framework', target: 'W_LangGraph', label: 'Third-party OSS', data: { variant: 'default' } },
+
+  { id: 'e-waf-out', source: 'W_AgentFW', target: 'Out_Graph', data: { variant: 'default' } },
+  { id: 'e-wsk-out', source: 'W_SK', target: 'Out_Graph', data: { variant: 'default' } },
+  { id: 'e-wlg-out', source: 'W_LangGraph', target: 'Out_Graph', data: { variant: 'default' } },
 ];
 
 export const multiAgentFlow: FlowDefinition = {
   title: 'Multi-Agent Orchestration',
-  description: 'Do you need a second agent, and how to connect or orchestrate it.',
-  frameworkRef: 'Decision Framework: Question 4 (Orchestration Complexity)',
+  description: 'Multi-agent coordination across Agent Framework 1.0, Durable Task Extension, A2A v1.0, Studio harnesses, and the Dec 1 2026 Foundry Workflows sunset.',
+  frameworkRef: 'Quick Reference: Orchestration Complexity & Evaluation Criteria',
   docsSection: '/docs/visual-framework#multi-agent-orchestration',
+  lastValidated: '2026-11-24',
   nodes,
   edges,
 };
-

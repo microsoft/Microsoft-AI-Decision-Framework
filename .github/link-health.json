@@ -1,26 +1,12 @@
 {
-  "lastRun": "2026-11-23",
+  "lastRun": "2026-11-24",
   "urls": {
-    "https://aka.ms/agent/migrate/tool": {
-      "firstFailed": "2026-11-09",
-      "failCount": 3,
-      "lastStatus": "404",
-      "state": "dead",
-      "note": "The Foundry migration tool's GitHub destination returned 404; Microsoft's migration guide still describes the tool. A correction requires editorial review."
-    },
-    "https://doi.org/10.7551/mitpress/1020.001.0001": {
-      "firstFailed": "2026-11-09",
-      "failCount": 3,
-      "lastStatus": "403",
-      "state": "dead",
-      "note": "Nardi's end-user computing book: consecutive 403 responses and a failed second-opinion fetch meet the two-strike rule, but bot blocking remains possible. A Google Books preview was verified."
-    },
-    "https://github.com/microsoft/agent-framework": {
-      "firstFailed": "2026-11-23",
+    "https://marketplace.visualstudio.com/items?itemName=TeamsDevApp.ms-teams-vscode-extension": {
+      "firstFailed": "2026-08-17",
       "failCount": 1,
-      "lastStatus": "404",
-      "state": "dead",
-      "note": "Agent Framework source repository links in resources.md and technologies.md returned 404 anonymously and through the authenticated GitHub API; no equivalent public repository was verified."
+      "lastStatus": "000",
+      "state": "suspect",
+      "note": "connection timeout; Marketplace is bot-hostile. Microsoft 365 Agents Toolkit (formerly Teams Toolkit) for VS Code citation in docs/technologies.md and docs/resources.md"
     }
   }
 }

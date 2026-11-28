@@ -54,11 +54,11 @@ Two things this rung asks of you that the others don't. First, somebody has to a
 
 **Rung 3: Configure with your knowledge.** The agents admin guide draws this rung explicitly: *"you can configure and deploy out-of-the-box agents without having to create and publish a new agent."* The lightest useful version is a **SharePoint agent**. Point it at a document library and you have a grounded, permission-respecting **Recommend**-level agent without writing anything.
 
-**Rung 4: Extend with connectors.** When the answer lives outside Microsoft 365, **Graph connectors** bring that content into the reasoning surface rather than sending users to fetch it.
+**Rung 4: Extend with connectors.** When the answer lives outside Microsoft 365, **Copilot connectors** bring that content into the reasoning surface rather than sending users to fetch it. Distinguish synced connectors (which copy content into an index on a schedule) from federated connectors (which query external systems live under delegated permissions).
 
 **Rungs 5 and 6: a warning sign, not a milestone.** If an employee-productivity problem is driving you toward a declarative build or a custom engine, the usual cause is a problem statement that quietly grew a second problem inside it. Split it before you build it.
 
-**Open a parallel conversation when** AI becomes part of an app or process you deliver (Journey 2), or starts helping you build or maintain software ([Journey 3](#journey-3-ai-for-your-codebase)). The easy one to miss is the day Copilot hands back an app instead of an answer: that opens Journey 3 without closing this one.
+**The beneficiary and accountability change when** the thing you are building serves customers, or serves a business process rather than an individual person. That is Journey 2.
 
 ### Journey 2: AI as a Product or Feature
 
@@ -74,31 +74,29 @@ Two things this rung asks of you that the others don't. First, somebody has to a
 
 **Rung 4: Extend the copilot your users already open.** Don't ship a new app; borrow one. You supply instructions, knowledge, and actions; Microsoft 365 Copilot supplies the model, the chat surface, the identity, and the security perimeter. If your users already live in Teams, this is the highest-leverage rung on the whole ladder, and it is the one teams skip most often on their way to something that sounds harder.
 
-**Rung 5: Configuration, not code.** Somewhere past instructions-in-a-file, behavior needs branching, state, human handoff, memory, and connectors, but still doesn't need you to own a runtime. This is the widest rung on the ladder and the one most people misunderstand, because they think it's a single product. It isn't. It's a *shape* of agent, defined by configuration rather than code, and Microsoft offers it on two authoring surfaces:
+**Rung 5: Configuration, not code.** Somewhere past instructions-in-a-file, behavior needs branching, state, human handoff, memory, and connectors, but still doesn't need you to own a runtime. This is the widest rung on the ladder and the one most people misunderstand, because they think it's a single product. It isn't. It's a *configuration-first* shape of agent, and Microsoft offers it on two authoring surfaces:
 
-- **Copilot Studio**, where the agent is a **declarative agent**. Agents here are created on a chosen **harness**, and the **Microsoft Copilot harness** is the one built for reasoning-heavy work. It organizes an agent into parts with distinct jobs: **instructions** for what is always true, **knowledge** for searchable facts, **tools** for system actions, **memory** for persistent context, **skills** for situational procedures, and **connected agents** for genuine specialist domains. Microsoft's CAT team states the design rule more usefully than any feature list would: *"every behavior belongs in the smallest component that makes it reliable and inspectable."* The failure it warns against is worth quoting too, because it is the shape most first agents take: *"one instruction blob with 43 tools and a prayer."*
-- **Microsoft Foundry**, where the same shape is called a **prompt agent**. In Microsoft's words: *"defined entirely through configuration: instructions, model selection, and tools,"* authored in the portal or programmatically through the SDK and REST API for CI/CD. *"Foundry runs the agent for you; there's no application code to maintain, no compute to pay for."*
+- **Copilot Studio**, where configuration-first agents run on a chosen **harness**. The **Microsoft Copilot harness** (formerly GitHub Copilot harness) is built for adaptive, reasoning-heavy work across tools and files; the **Standard harness** fits bounded, predictable topics and flows; the **Customer Conversation harness** targets customer-facing voice and chat with live-agent escalation. Within adaptive authoring, an agent breaks into distinct parts: **instructions** for what is always true, **knowledge** for searchable facts, **tools** for system actions, **memory** for persistent context, **skills** for situational procedures, and **connected agents** for genuine specialist domains. Microsoft's CAT team states the design rule more usefully than any feature list would: *"every behavior belongs in the smallest component that makes it reliable and inspectable."* The failure it warns against is worth quoting too, because it is the shape most first agents take: *"one instruction blob with 43 tools and a prayer."*
+- **Microsoft Foundry**, where the configuration-first shape is called a **prompt agent**: defined through instructions, model selection, and tools, authored in the portal or programmatically through the SDK and REST API for CI/CD. Foundry manages the execution service for you, which changes who operates the infrastructure, not whether inference and tool execution cost money.
 
-**The two names are not interchangeable, and the distinction is worth keeping:** *declarative agent* is Copilot Studio and Microsoft 365 Copilot; *prompt agent* is Foundry Agent Service. Same idea, two products, two vocabularies.
+**Keep the product names distinct:** *declarative agent* is the Microsoft 365 Copilot extensibility runtime contract (instructions, knowledge, and scoped API or MCP actions); *prompt agent* is the configuration-defined agent type in Foundry Agent Service. Copilot Studio can build declarative extensions and standalone multi-harness agents. Same configuration-first idea, different runtimes and vocabularies.
 
 {: .note }
-> **Choose the harness on fit, and know what reuse you get.** Within the Microsoft Copilot harness, **skills** are a reuse unit: instructions and resources packaged as Markdown and files, exportable from one agent and importable into another. That is real leverage inside a harness, not a promise that an agent transfers between harnesses. The trade itself is the familiar one, with the standard harness giving explicit rule-based control and the Microsoft Copilot harness reasoning across files, tools, and knowledge while deciding more of its own path. For customer support over voice and chat, the **Customer Conversation harness** makes predictable topic handling and human escalation central to the choice. Shared vocabulary does not make these runtimes interchangeable. See [Technologies]({{ '/docs/technologies' | relative_url }}) for availability, capability differences, and billing.
+> **Selection is not portability.** Copilot Studio can create a new Microsoft Copilot harness agent from a standard-harness agent as a one-way copy; it does not move the original, knowledge sources and certain behaviors must be rebuilt and verified, and there is no documented reverse transfer. Within the Microsoft Copilot harness, **skills** package reusable instructions and files cleanly across compatible agents, while harness-specific capabilities, channels, and billing still diverge sharply. Choose the harness on workload fit and channel requirements first, then check [Technologies]({{ '/docs/technologies' | relative_url }}) for current exclusions and metering.
 
-**Here is the part that should change how you choose.** Both surfaces publish to the same places. Foundry describes it plainly. You *"version agents, create stable endpoints, and share through **Microsoft Teams, Microsoft 365 Copilot, and the Entra Agent Registry**."* Copilot Studio publishes to those channels too.
+**Here is the part that should change how you choose.** Both Copilot Studio and Microsoft Foundry can surface agents inside Microsoft Teams and Microsoft 365 Copilot, and register them in the enterprise agent catalog. Publishing to the same catalog destination does not make the user experience identical (streaming, citations, attachments, and network ingress still differ by route), so check the route details before promising parity. What you are choosing at rung 5 is **which authoring and ownership model fits the team running this for the next three years**: a maker-friendly canvas with Power Platform governance, or a developer surface with SDK authoring, source control, and CI/CD. And when users need a structured operational UI (a reconciliation grid or approval workbench) rather than another chat window, Microsoft ships managed app hosting (**Copilot Managed Runtime** and **Power Apps Code Apps**) so you do not force every workflow into prose.
 
-So the destination is not the decision. Your users end up in Microsoft 365 Copilot and Teams either way. What you are actually choosing at rung 5 is **which authoring surface fits the team that will own this thing for the next three years**: a maker-friendly canvas with governance built into Power Platform, or a developer surface with SDK authoring, source control, and CI/CD. Pick for the owner, not for the destination.
+**Rung 6: Build a custom engine.** You are here when the model choice, the eval harness, the hosting boundary, or the orchestration semantics must be *yours*. Not configured, but written. **Microsoft Foundry** is the engine room, putting models, agents, and tools under one management plane; a Foundry **Hosted agent** is the container-based sibling of the prompt agent for when configuration genuinely runs out, and direct Responses API calls cover ephemeral app-owned agents. **Microsoft Agent Framework** is the code-first orchestration path, described by Microsoft as the *"direct successor… next generation of both"* Semantic Kernel and AutoGen, with migration guides from each.
 
-**Rung 6: Build a custom engine.** You are here when the model choice, the eval harness, the hosting boundary, or the orchestration semantics must be *yours*. Not configured, but written. **Microsoft Foundry** is the engine room, putting a very large model catalog, agents, and tools under one management plane; a Foundry **Hosted agent** is the container-based sibling of the prompt agent, for when configuration genuinely runs out. **Microsoft Agent Framework** is the code-first orchestration path, described by Microsoft as the *"direct successor… next generation of both"* Semantic Kernel and AutoGen, with migration guides from each.
-
-**One structural fact to design around.** Foundry Workflows is on a retirement path, so do not start new work on it. Move by role: **Agent Framework** for code-first graphs (recommended, since exported definitions carry over with little change), **Azure Logic Apps** when you want to keep a visual designer for business-process automation, and **agent-to-agent handoffs** for lightweight cases. The retirement date and the exact support boundaries live in [Technologies]({{ '/docs/technologies' | relative_url }}) and the [Migration Calendar]({{ '/' | relative_url }}#the-migration-calendar), because those are the details most likely to move.
+**Keep orchestration roles distinct.** Business integration flows belong in visual integration orchestrators (**Azure Logic Apps**), stateful multi-step code graphs belong in programmable frameworks (**Microsoft Agent Framework**), and cross-team delegation belongs on open handoff protocols (**A2A**). Legacy portal workflow builders are retiring; check the [Migration Calendar]({{ '/docs/decision-framework#the-migration-calendar' | relative_url }}) and [Technologies]({{ '/docs/technologies' | relative_url }}) for deadlines and migration paths.
 
 **And underneath all six rungs sits the foundation.** The thing that finally decides whether any of this is good isn't the rung you stopped on; it's the data the agent stands on. Hold that thought. It returns at the end of this page, because it is true for all three buckets.
 
-**Open a parallel conversation when** AI also helps build or maintain the software. That is Journey 3, whether the software serves employees or customers. Shipping AI and using AI to ship are different decisions.
+**The beneficiary and accountability shift when** the thing you're building is aimed at your own delivery pipeline rather than at an end user or a customer. That is Journey 3.
 
 ### Journey 3: AI for Your Codebase
 
-**Who's climbing:** two people. An engineering leader whose delivery pipeline, not their product, is the bottleneck. And a business team that needs a small piece of software nobody will ever prioritize, and gets it by describing it. The rungs below are the engineer's climb; the business team's build paths [come after them](#building-apps-without-writing-code).
+**Who's climbing:** an engineering leader whose delivery pipeline, not their product, is the bottleneck.
 
 **The trade-off: Generation vs. Verification.** This is the bucket where the constraint moves. Writing code stopped being the expensive part; deciding whether code is *correct* did not get cheaper at the same rate. GitHub says this out loud: as agents produce more pull requests, the pressure on code review compounds. So every rung above the second is a bet that your organization can verify more than it verifies today. And if that bet is wrong, the extra output arrives anyway and lands in a queue that was already full.
 
@@ -122,7 +120,7 @@ The second is that none of that protects the thing most likely to fail. **Those 
 
 **Rungs 3 and 4 (Configure and extend): teach the system how your team works.** The bottleneck stops being *can the model write code* and becomes *does it write code the way we write code.* Two mechanisms carry this rung, and the difference between them is the single most useful distinction in the bucket.
 
-**Instructions describe how you want work done.** They shape behavior: conventions, style, the libraries you've standardized on. And the model may still decide otherwise. **Hooks run your own code at fixed points in the agent's loop and produce a guaranteed outcome regardless of what the model decided.** One is persuasion. The other is enforcement. Get the distinction wrong and you will write a beautifully argued instruction file for something that needed to be a gate.
+**Instructions describe how you want work done.** They shape behavior: conventions, style, the libraries you've standardized on. And the model may still decide otherwise. **Hooks run your own code at fixed points in the agent's loop.** One is persuasion; the other is an enforcement point, provided the hook can block the action and fails closed when something goes wrong. Get the distinction wrong and you will write a beautifully argued instruction file for something that needed to be a deterministic gate.
 
 Both live in version control, and that is why this rung compounds. Your engineering standards stop being a wiki page nobody opens and become an input to every change: reviewed like code, versioned like code, argued about in pull requests like code. The product of this rung isn't faster typing. It's a codified opinion that scales past the people who hold it.
 
@@ -136,32 +134,11 @@ There is a second reason to take this rung seriously, and it is about attention 
 
 GitHub's own advice follows from it: learn the harness before you decorate it. You reach rung 6 when you stop *using* that loop and start *embedding* it. That is the moment a developer tool becomes a component inside something you ship, and the developer bucket quietly rejoins the product bucket.
 
-**The vocabulary settled fast, and that is the lesson.** Researchers call this an *agent-computer interface*, practitioners call it a *harness*, and GitHub calls its SDK a *"production-tested agent runtime."* Microsoft Agent Framework publishes the clearest definition: *"An agent harness is the scaffolding that turns a language model into an agent that can actually do things."* Copilot Studio now ships a page titled **Choose a harness**, so the practitioners' word became the product word, and which harness you pick determines what an agent can do and how it is billed. **The harness stopped being plumbing the moment a vendor made you choose one.** Documentation on this shifted in weeks, which is the normal rate here and the reason to learn the concept rather than memorize the label.
+**The vocabulary settled fast, and that is the lesson.** Researchers call this an *agent-computer interface*, practitioners call it a *harness*, and **Microsoft Copilot SDK** (formerly GitHub Copilot SDK) packages that developer agent loop for embedding inside custom applications. Microsoft Agent Framework publishes the clearest definition: *"An agent harness is the scaffolding that turns a language model into an agent that can actually do things."* Copilot Studio ships a page titled **Choose a harness**, so the practitioners' word became the product word, and which harness you pick determines what an agent can do and how it is billed. **The harness stopped being plumbing the moment a vendor made you choose one.** Documentation on this shifted in weeks, which is the normal rate here and the reason to learn the concept rather than memorize the label.
 
 **Be equally skeptical of the words that are not shipping yet.** Terms like *Agent HQ*, *mission control*, and *agent-native* describe where GitHub believes the platform is going. They are useful for direction and useless in a procurement document, because they do not map to something you can switch on or govern. GitHub's own engineers are blunt about the pace: much of today's magical incantation is tomorrow's anti-pattern. Prefer the simplest arrangement that produces a repeatable result, and look for shipped surfaces and administrative controls rather than vision words.
 
-**The harness has left the IDE.** GitHub says the Copilot agent runtime behind its CLI, app, and SDK also backs Copilot Cowork, Copilot Studio, and the Office apps, and Copilot Studio's documentation says its app creation *"is powered by the GitHub Copilot harness"*. The loop that shaped the developer's day now runs for people who never needed a terminal.
-
-#### Building apps without writing code
-
-**The trade-off: Building vs. Owning.** Business teams have built their own software for decades, in spreadsheets, desktop databases, and low-code platforms. Natural-language builders cut the effort again: describe the app, get the app. Building got cheap. Owning didn't. The Ladder's first lesson still holds, too: if a shared workbook, a list, or an app somebody already built solves the problem, use it.
-
-When a new app is justified, pick the build path its eventual owner can support:
-
-* **Copilot Cowork**, whose App skill turns a delegated task into a working app.
-* **Copilot Code**, where Copilot picks the approach, anywhere from a desktop widget to an internal app the team shares.
-* **Copilot Studio**, which builds apps beside the agents and workflows of a business process.
-* **A developer's own tools**: the runtime's SDK and command line, or its plugin for GitHub Copilot, Claude Code, and other coding agents.
-
-Microsoft's name for the arrangement is *"open build and managed run"*: build wherever the builder works, run somewhere IT governs. Platform engineers will hear the *paved road* in that; the comparison is ours, not Microsoft's. Apps from Cowork, Copilot Studio, and the SDK run on **Copilot Managed Runtime**, which gives each one Microsoft Entra sign-in, the tenant's default governance policy, and a line in one admin inventory. Microsoft says Code's shared apps stand on the same foundation. It's a governed host, not a completed governance review: which connector rules bind an app depends on settings IT controls, so check them.
-
-Don't read the rung off the effort. Describing an app takes a paragraph; owning it is middle-rung work, because the rungs measure responsibility: the platform runs the app, and your team owns its logic, its data, and everyone who depends on it.
-
-**Promotion without the rewrite.** Every app on the runtime is backed by a Git repository, so when an app outgrows its builder, a developer can pick it up instead of starting over. Microsoft's announcement describes exactly that, a developer continuing a Cowork app *"without forking"*. Power Platform's own natural-language builder, **Power Apps vibe**, goes the other way: converting its app to code creates a new code app, disconnected from the original. Pick the shape before the first app exists, and hand over the repository with the requirements and tests. The code is a head start, not a promise that nothing needs rework.
-
-**Where this does not land.** A managed runtime bounds who can open an app and what it can reach. It can't tell you whether the app computes the right number, and nobody's runtime can. The business owner checks the rules and the results; a developer or platform reviewer covers the risks the owner can't assess. Keeping an owner attached when the builder changes jobs is operating model, not product. Microsoft also lists code changes as not audited, so an app's change history lives in its repository. [Scenario 11]({{ '/docs/scenarios#scenario-11-business-teams-building-their-own-apps' | relative_url }}) walks the choice end to end, and [Technologies]({{ '/docs/technologies#copilot-managed-runtime' | relative_url }}) carries current status and limits.
-
-**Open a parallel conversation when** AI is part of the app's runtime behavior, including an agent your developers embed in something you ship. That is Journey 2, alongside this one. A customer audience changes the hosting, identity, and access review, not the bucket.
+**The beneficiary and accountability shift when** the agent you're building serves someone outside your engineering organization. The moment its output reaches a customer or a business process, the accountability model changes and you are in Journey 2, whatever it says on the repository.
 
 ### What all three journeys have in common
 
@@ -189,15 +166,13 @@ This grouping now spans a wider range of behavior than "chat with a document," a
 
 * **Chat, grounded two ways.** The same conversational surface answers very differently depending on what it can see: the open web, or your organization's actual work. That distinction, web-grounded versus work-grounded, is the single biggest determinant of whether users find it useful, and it is a licensing and configuration decision rather than a technical one.
 * **In-app assistance.** AI inside the application where the work already happens, rather than in a separate destination the user has to remember to visit. The value here is proximity: the assistance arrives without a context switch.
-* **Delegated work.** The newer and more interesting end of this grouping. Rather than turning around a prompt in seconds, the surface accepts an outcome, works for an extended period, and comes back with something finished. **Copilot Cowork** is the anchor. The shift is not incremental. It changes the unit of delegation from a question to a task, which changes what a person does while they wait. The finished thing can be an app rather than a document, and that quietly opens [a second conversation](#building-apps-without-writing-code).
-* **Always-on assistance.** The furthest edge: an agent that is running before you ask, watching for the moment you'd want it. [**Autopilot**]({{ '/docs/technologies#autopilot' | relative_url }}) is Microsoft's illustration. This is where the ready-made surface stops being something you open and becomes something that comes to you.
+* **Delegated work.** The newer and more interesting end of this grouping. Rather than turning around a prompt in seconds, the surface accepts an outcome, works for an extended period, and comes back with something finished. **Copilot Cowork** is the anchor. The shift is not incremental. It changes the unit of delegation from a question to a task, which changes what a person does while they wait.
+* **Always-on assistance.** The furthest edge: an agent that is running before you ask, watching for the moment you'd want it. **Copilot Autopilot** (cloud-hosted) and **Microsoft Scout** (desktop) illustrate this shape. This is where the ready-made surface stops being something you open and becomes something that comes to you.
 * **Built-in agents.** Microsoft ships agents directly into these surfaces: deep research, data analysis, document creation. They arrive as part of the experience rather than as something you install, which is precisely why teams so often rebuild capability they already own.
-
-**The range of behaviors used to mean a range of tools.** Each kind of help had its own surface, and people who didn't know the catalog stopped at the chat window. Microsoft's Copilot app puts asking, handing off, always-on assistance, and even app building behind one starting point, which goes straight at this grouping's real constraint: people not finding what already exists. It doesn't merge the decisions behind those modes. Cost, governance, and ownership still differ from one to the next. The Capability Model shows [where the buckets meet]({{ '/docs/capability-model#where-the-buckets-meet' | relative_url }}), and where they don't.
 
 **The concept that matters most here: you are consuming, not constructing.** Everything in this grouping is turned on, scoped, and adopted. That makes the constraint organizational rather than technical. The limiting factor is rarely capability, and almost always whether anyone told people it exists and trained them to use it well.
 
-**One thing to understand before you evaluate anything in this grouping: how capability reaches you.** Microsoft ships these surfaces through an audience-based release model, and the ring you are on changes what you see. An opt-in early ring gives you pre-release capability to evaluate and prepare for, on the explicit understanding that it is preview and subject to change. A standard ring delivers features once they are generally available. A deferred ring buys complex environments time to validate first. **Choosing a ring is a governance decision, not an enthusiasm decision.** Confusing "we saw it in a demo" with "we can deploy it" is one of the most common false starts in this entire model.
+**One thing to understand before you evaluate anything in this grouping: how capability reaches you.** Microsoft ships these surfaces through an audience-based release model, and the release ring you join changes what users see. **Choosing a ring is a governance decision, not an enthusiasm decision.** Confusing "we saw it in a demo" with "we can deploy it across the tenant" is one of the most common false starts in this entire model. Check [Technologies]({{ '/docs/technologies' | relative_url }}) for current release status and prerequisites before committing to a rollout date.
 
 ### 2. Extensibility into existing copilots
 
@@ -216,7 +191,7 @@ Two distinct moves live here, and teams routinely conflate them:
 
 The important idea here is one most teams get backwards. **A useful AI application is mostly not AI.** It is ordinary software (validation, routing, state, retries, permissions) with reasoning applied at the few points where judgment is genuinely required. Treat the workflow as the railroad and the agent as the rover: fixed track for known routes, reasoning only where the terrain is actually uncertain. Every step you hand to a model instead of to code buys you flexibility and costs you predictability, latency, and a debugging story.
 
-This is also where you choose how much of the runtime you want to own, a decision the Ladder already walked you through. The building blocks range from visual flows that mix deterministic steps with reasoning, through configuration-defined agents, to code-first orchestration you host yourself. Copilot Studio also builds apps alongside agents and workflows, so the screens a business process needs and the reasoning behind them can be built in one place.
+This is also where you choose how much of the runtime you want to own, a decision the Ladder already walked you through. The building blocks range from visual flows that mix deterministic steps with reasoning, through configuration-defined agents, to code-first orchestration you host yourself.
 
 ### 4. AI services and building blocks
 
@@ -252,7 +227,7 @@ That's the provenance half. The *response* half, what you actually do about unsa
 
 Microsoft IQ is the umbrella for four intelligence surfaces that give agents distinct kinds of awareness. You can adopt each layer independently, but agents that combine multiple layers answer questions no single layer can.
 
-**Four kinds of intelligence, and you pick by the question you need answered.**
+**Four kinds of intelligence (our reading of the four surfaces), and you pick by the question you need answered.**
 
 * **Memory** is what the organization has written down. Policies, contracts, specifications, reports, research. It's the accumulated knowledge base. You can search it, cite it, and trust it because it's governed. But memory alone is static. It tells you what the answer *was*, not what the situation *is*.
 
@@ -266,7 +241,7 @@ Most teams start their agent journey with Memory (connect a knowledge base) and 
 
 **The Product Anchors:**
 
-* **Foundry IQ** is the **Memory** layer: your governed document estate, made retrievable. The agent plans and executes its own lookups rather than being handed a fixed slice of context, and it answers with citations. The property that matters most is that retrieval respects the permissions and sensitivity labels the content already carries, so "what can this agent see" stays the same question you already answered for people.
+* **Foundry IQ** (formerly Azure AI Search) is the **Memory** layer: your governed document estate, made retrievable. The agent plans and executes its own lookups rather than being handed a fixed slice of context, and it can return references for verification. Permission trimming and label enforcement depend on the source and identity configuration you put underneath it, so "what can this agent see" remains an architecture contract rather than a free guarantee.
 
 * **Work IQ** is the **Awareness** layer: the same contextual intelligence that powers Microsoft 365 Copilot, made available to your own agents. Connect to it and an agent inherits an understanding of how work actually happens: who talked to whom, what was decided where, what is on the calendar, what the line-of-business systems say. Two design constraints worth knowing early, because they shape architecture rather than configuration: it acts **on behalf of a signed-in user** rather than as a standalone service principal, and the surfaces that expose it are maturing at different rates.
 
@@ -309,7 +284,7 @@ Underneath the first C sit **seven categories of agent behavior**. Microsoft's d
 **Two honest caveats before you adopt it wholesale.**
 
 1. **Scope.** The stated intent is product-neutral, and Categories and Capabilities genuinely travel. But every worked example in the docs is Copilot Studio plus Power Platform, which means the **Components** layer reads Copilot-Studio-flavored. Port the first two Cs freely; translate the third.
-2. **It's one of several.** Microsoft Learn classifies agents in other ways too: CAF's agent types, declarative-vs-custom-engine, the Agent Registry publisher types, the Integrated Apps grouping, and Foundry's line between an agent and an *autopilot*, which turns on whether it has its own agent user account (see [*"Autopilot"*]({{ '/docs/glossary#a' | relative_url }}) in the Glossary). **Microsoft's pages sometimes link to one another, but none reconciles these into one scheme.** Pick the one that fits the conversation you're in, and say which one you picked.
+2. **It's one of six.** Six concurrent agent taxonomies are documented on Microsoft Learn: this archetype framework, CAF's agent types, declarative-vs-custom-engine, the Agent Registry publisher types, the Integrated Apps grouping, and Agent 365's "types of agents." **None supersedes another and none cross-references the others.** Pick the one that fits the conversation you're in, and say which one you picked.
 
 **The idea worth stealing.** Look at that table again: **Govern and Monitor are listed as agent *behaviors*, not as operational afterthoughts.** That's a genuinely better instinct than the one most teams bring, and our delegation model doesn't carry it. An agent that can't be observed isn't a finished agent with a monitoring gap. It's an unfinished agent. Build the telemetry and the policy conformance into the thing, not around it.
 
@@ -323,13 +298,9 @@ See [The agent archetype framework](https://learn.microsoft.com/en-us/agents/age
 
 The old split assumed the tools sorted people: citizen developers on one side, engineers on the other. That is no longer how either side works. Copilot Studio now offers code views, variable management, API integrations, and a component model that rewards an engineering mindset. Meanwhile agentic coding tools mean a developer can produce deterministic logic quickly enough that "we'll just build it" is a lighter decision than it was. **The tools stopped sorting people, which quietly made "who is allowed to build this" the wrong question.**
 
-**Then the runtime stopped sorting them too.** An app a business team describes in Copilot and one a developer pushes from a terminal can land on the same governed host. With creation open and operation managed, the question left over is the one that was always hardest: who owns it once it runs?
-
 **The convergence goes deeper than tooling.** Choosing a platform used to mean accepting three things as a bundle: the **model** that reasons, the **harness** it runs in, and the **surface** where users meet it. Model choice is now an explicit setting in Copilot Studio. The harness is now an explicit choice too, with three named options and a documentation page devoted to picking one. Layers that used to be inseparable from the product are becoming things you select.
 
-The software an AI builds adds a fourth layer, the **runtime** where it keeps running, and that layer has come unbundled too: one host now takes apps from several builders, Microsoft's and other vendors' alike.
-
-**Where the convergence stops is worth knowing: selection is not portability.** Copilot Studio says an agent built on its Microsoft Copilot harness can't be transferred to the standard harness, or the other way around, and the reuse story is strongest inside a harness rather than across them. The rung 5 note above has the detail. The runtime has the same edge. An app's code lives in Git where a developer can take it, but the sign-in, connectors, and policy it calls belong to the platform, so choosing where to build is not the same as being able to leave.
+**Where the convergence stops is worth knowing: selection is not portability.** Copilot Studio can create a new Microsoft Copilot harness agent from a standard-harness agent as a one-way copy, while leaving the original behind and requiring knowledge and select behaviors to be re-verified. There is no documented reverse transfer, and reuse is strongest inside a harness rather than across them. The rung 5 note above has the detail.
 
 **The New Rule:** choose the tool for the **problem**, not the job title. A principal architect should use Copilot Studio when it solves the problem faster. A business analyst working in Foundry is using the right tool for their use case. The tool does not define the role.
 
@@ -359,6 +330,7 @@ Do not think of this as "Copilot Studio vs. Microsoft Foundry." Think of it as a
 * **The Analogy: The Water Table.** Nobody admires it, nobody demos it, and every building on the site depends on it. When an agent hallucinates, the instinct is to blame the model. Nine times out of ten the model was answering honestly about the only data it could reach.
 * **The Role:** This is where "the agent is wrong" stops being a guessing game about prompts and becomes a fixable engineering problem. The concepts worth understanding before you shop:
     * **Search and retrieval**: the agent plans and executes its own lookups against a governed index, rather than being handed one static chunk of context. Permission trimming lives here, which is why retrieval is a security decision as much as a quality one.
+    * **The governed system of record**: the policy says who may approve a renewal, and the dashboard says how many are late, while the system of record says whether this one was approved. When Dynamics 365 or Power Apps owns that record in **Microsoft Dataverse**, read it live under the caller's identity and send changes through the business rules and custom APIs that own the decision.
     * **Vectors next to your operational data**: you can add semantic search to the relational and document databases you already run, instead of standing up a separate store and keeping two copies of the truth in sync.
     * **The analytical estate**: when the grounding set is curated business data rather than documents, the lakehouse becomes the source, and the semantics of your business become something an agent can reason in.
     * **Memory and cache**: the fast tier that makes conversation state and repeated retrieval affordable at scale.
@@ -367,7 +339,7 @@ Do not think of this as "Copilot Studio vs. Microsoft Foundry." Think of it as a
 
 **5. The Governance Plane (identity and oversight)**
 * **Focus:** Who is this agent, what may it touch, and who answers for it.
-* **The Analogy: The Badge Office.** The moment your organization had more than a handful of employees, "everyone knows Dave" stopped being an access-control strategy. Agents crossed that threshold faster than anyone planned for. An agent without an identity isn't lightweight. It's untraceable. Apps built by describing them are crossing that threshold now, and a managed runtime badges them with a sign-in, the policies IT has set, and a line in one inventory. Whose name goes next to that line is still your call.
+* **The Analogy: The Badge Office.** The moment your organization had more than a handful of employees, "everyone knows Dave" stopped being an access-control strategy. Agents crossed that threshold faster than anyone planned for. An agent without an identity isn't lightweight. It's untraceable.
 * **The Role:** Agents are becoming principals in your directory, and the tooling is catching up rapidly, though gaps remain and it is worth checking which of these your scenario actually has today. Three concepts carry this plane. **Identity** gives an agent something to *be*: its own directory principal, so its actions are attributable to it rather than to whichever human's token it borrowed. **Inventory** gives you a single place to see every agent in the estate, who owns it, and which ones nobody owns. **Oversight** adds the detection and data-protection layer that turns "we think that's all of them" into something you can actually assert.
 
     The order matters and it is the opposite of most rollouts. Identity first, then inventory, then controls. A control you cannot attribute to a named principal is a control you cannot enforce, and an agent nobody owns is not a governance gap you close later; it is the one that shows up in the incident.
@@ -375,13 +347,13 @@ Do not think of this as "Copilot Studio vs. Microsoft Foundry." Think of it as a
 **Why these two planes come last.** Not because they matter least, but because they matter to *everyone*. Walk the three bucket journeys and you'll notice the employee, the product team, and the engineering org disagree about almost everything except two facts: their agents are only as good as the data underneath them, and every one of those agents needs an identity and an owner. Layers 1 to 3 are choices. Planes 4 and 5 are the bill that arrives regardless.
 
 ### The "Better Together" Architecture
-A production AI solution often spans all five:
+A production AI solution often spans all five planes, with explicit identity and governance checks at each hop:
 
-1. **Foundry** hosts and evaluates the model that analyzes proprietary engineering specs.
-2. **Foundry IQ** (built on Azure AI Search) provides the managed knowledge base, so retrieval is agentic and the same grounded knowledge can serve more than one agent. Connect Azure AI Search directly instead when you need private networking or direct control of the index and ranking.
-3. **Copilot Studio** consumes that model, adds a "Human Handoff" logic flow, and enforces access controls.
-4. **Microsoft 365 Copilot** acts as the user interface, allowing an engineer in Teams to query the specs without leaving their chat.
-5. **Entra Agent ID and Agent 365** make the resulting agent a first-class, owned, observable thing rather than an orphan.
+1. **Microsoft Foundry** hosts and evaluates the specialist model or agent that analyzes proprietary engineering specs.
+2. **Foundry IQ (Azure AI Search)** provides the managed knowledge base for document retrieval, while **Microsoft Dataverse** or an application database remains the system of record for live operational state. Connect direct Search indexes instead when you need private networking or direct control over ranking.
+3. **Copilot Studio** calls the specialist through a supported tool contract or connected-agent handoff, adds human-in-the-loop escalation logic, and orchestrates the user workflow.
+4. **Microsoft 365 Copilot** acts as the employee user surface in Teams and Office, or **Copilot Managed Runtime / Power Apps Code Apps** provides a structured workbench when chat is the wrong interface.
+5. **Entra Agent ID and Agent 365** make the resulting agent a first-class, owned, observable principal across the estate, while each downstream system still enforces its own authorization.
 
 ### Why the Economics Now Match the Architecture
 
@@ -406,48 +378,31 @@ Read the terms as well as the rates. These vehicles carry fixed terms and defaul
 
 ## Sources
 
-* [Copilot Chat overview](https://learn.microsoft.com/en-us/copilot/overview) (Updated: 2026-01-13)
-* [Microsoft Copilot overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-overview) (Updated: 2026-08-27)
-* [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) (Updated: 2026-02-09)
-* [Microsoft Foundry overview](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry?view=foundry&preserve-view=true) (Updated: 2026-03-13)
-* [When not to use AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan#when-not-to-use-ai-agents) (Updated: 2025-12-05)
-* [Cloud Adoption Framework: AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/) (Accessed: 2026-07-28)
-* [Microsoft Agents hub](https://learn.microsoft.com/en-us/agents/) (Accessed: 2026-07-29)
-* [The agent archetype framework (3Cs)](https://learn.microsoft.com/en-us/agents/agent-archetypes/) (Updated: 2026-05-20)
-* [Govern agents by risk (assist-to-execute, three risk tiers)](https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk) (Accessed: 2026-07-28)
-* [Microsoft 365 Copilot extensibility overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview) (Accessed: 2026-07-28)
-* [Microsoft 365 Copilot extensibility planning guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/planning-guide) (Accessed: 2026-07-28)
-* [Microsoft 365 agents admin guide](https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide) (Accessed: 2026-07-28)
-* [Agent Registry (publisher types)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview) (Accessed: 2026-07-28)
-* [Copilot Cowork is now generally available](https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/) (Published: 2026-06-16)
-* [Announcing the new Work IQ APIs](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/announcing-the-new-work-iq-apis/) (Published: 2026-06-02)
-* [Agent 365 tooling servers overview (Work IQ MCP)](https://learn.microsoft.com/en-us/microsoft-agent-365/tooling-servers-overview) (Updated: 2026-10-13)
-* [Fabric IQ documentation](https://learn.microsoft.com/en-us/fabric/iq/) (Updated: 2026-09-29)
-* [Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) (Updated: 2026-08-20)
-* [What is Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id) (Updated: 2026-08-13)
-* [What's new in Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id) (Updated: 2026-08-13)
-* [Foundry Models overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview) (Updated: 2026-07-28)
-* [Get started with Copilot Studio for Teams](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-get-started-teams) (Accessed: 2026-07-29)
-* [Logic Apps agentic workflows concepts](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts) (Updated: 2026-09-16)
-* [Word, Excel, and PowerPoint Agents](https://learn.microsoft.com/en-us/microsoft-365/copilot/wordexcelppt-agents) (Updated: 2026-08-28)
-* [Azure SRE Agent overview](https://learn.microsoft.com/en-us/azure/sre-agent/overview) (Updated: 2026-08-27)
-* [GitHub Copilot agents in VS Code](https://code.visualstudio.com/docs/agents/overview) (Updated: 2026-03-18)
-* [About GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github) (Updated: 2026-10-05)
-* [Microsoft Agent Prepurchase Plan](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase) (Updated: 2026-09-29)
-* [Copilot Credit Pre-Purchase Plan](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/copilot-credit-p3) (Updated: 2026-07-17)
-* [Introducing Microsoft Agent Factory](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-agent-factory/4470732) (Published: 2025-11-18)
-* [Introducing Microsoft Scout](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/) (Published: 2026-06-02)
-* [Microsoft Scout setup and FAQ](https://learn.microsoft.com/en-us/microsoft-scout/) (Updated: 2026-08-21)
-* [Introducing the new Copilot with Home, Code and Autopilot](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/) (Published: 2026-09-25)
-* [Copilot Code overview](https://learn.microsoft.com/en-us/copilot/code/overview) (Updated: 2026-10-14)
-* [What is Microsoft Copilot Managed Runtime](https://learn.microsoft.com/en-us/microsoft-365/managed-apps/) (Accessed: 2026-09-25)
-* [Build apps with the Microsoft Copilot Managed Runtime SDK](https://learn.microsoft.com/en-us/microsoft-365/managed-apps/developer/) (Accessed: 2026-09-25)
-* [Review default governance settings for apps](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance) (Accessed: 2026-09-25)
-* [Manage security and compliance for Microsoft Copilot Managed Runtime](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/security-compliance) (Accessed: 2026-09-25)
-* [Microsoft Copilot Managed Runtime: Enterprise code execution for Microsoft 365](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/build-where-you-want-run-with-confidence-now-microsoft-hosts-and-manages-the-code-created-by-copilot/) (Published: 2026-09-25)
-* [Copilot Studio apps overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/apps-overview) (Accessed: 2026-09-25)
-* [Use Copilot Cowork (Build apps with the App skill)](https://learn.microsoft.com/en-us/copilot/cowork/use-cowork) (Accessed: 2026-09-25)
-* [Overview of the new Power Apps vibe experience](https://learn.microsoft.com/en-us/power-apps/vibe/overview) (Accessed: 2026-09-25)
-* [Convert a vibe app to a code app](https://learn.microsoft.com/en-us/power-apps/vibe/convert-vibe-to-code) (Accessed: 2026-09-25)
-* [Migrating the GitHub Copilot runtime to Rust, using Copilot](https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/) (Published: 2026-09-16; Updated: 2026-09-23)
-* [What is an autopilot in Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/autopilot-overview) (Accessed: 2026-09-25)
+* [Copilot Chat overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview)
+* [Which Copilot is right for your organization](https://learn.microsoft.com/en-us/microsoft-365/copilot/which-copilot-for-your-organization)
+* [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)
+* [Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+* [Microsoft Foundry overview](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry?view=foundry&preserve-view=true)
+* [CAF: AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy)
+* [CAF: When should we use AI agents?](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy#2-when-should-we-use-ai-agents)
+* [Microsoft Agents hub](https://learn.microsoft.com/en-us/agents/)
+* [The agent archetype framework (3Cs)](https://learn.microsoft.com/en-us/agents/agent-archetypes/)
+* [Govern agents by risk (assist-to-execute, three risk tiers)](https://learn.microsoft.com/en-us/agents/center-of-excellence/govern-agents-risk)
+* [Microsoft 365 Copilot extensibility overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview)
+* [Plan your plugin and agent extensibility](https://learn.microsoft.com/en-us/plugins/planning-guide)
+* [Agent Registry overview](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview)
+* [Copilot Cowork overview](https://learn.microsoft.com/en-us/copilot/cowork/)
+* [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)
+* [Work IQ API overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview)
+* [Fabric IQ documentation](https://learn.microsoft.com/en-us/fabric/iq/overview)
+* [Foundry IQ (Azure AI Search) agentic retrieval overview](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview)
+* [Microsoft Dataverse MCP server](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp)
+* [Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview)
+* [What is Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id)
+* [Logic Apps agentic workflows concepts](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts)
+* [Azure SRE Agent overview](https://learn.microsoft.com/en-us/azure/sre-agent/overview)
+* [GitHub Copilot agents in VS Code](https://code.visualstudio.com/docs/agents/overview)
+* [About GitHub Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)
+* [Microsoft Agent Prepurchase Plan](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase)
+* [Copilot Autopilot overview](https://learn.microsoft.com/en-us/copilot/autopilot/overview)
+* [Microsoft Scout overview](https://learn.microsoft.com/en-us/microsoft-scout/overview)

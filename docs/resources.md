@@ -143,7 +143,7 @@ Read these before you read any product page. They are the maps; everything below
   - [Agentic Center of Excellence](https://learn.microsoft.com/en-us/agents/center-of-excellence/) includes agent risk tiering and evaluation guidance
 
 - **Cloud Adoption Framework**
-  - [CAF for AI](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/): Strategy → Plan → Ready → Govern → Secure → Manage
+  - [CAF for AI](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy): strategy and planning, readiness, and governance, security, and management guidance
   - [CAF for AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy): consolidated November 2026 into **Organizational readiness**, **Architecture and governance**, and **Operational standards**
 
 - **Well-Architected Framework**

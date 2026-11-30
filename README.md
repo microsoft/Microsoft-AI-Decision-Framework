@@ -88,9 +88,7 @@ If any of those made you want to argue, good. That is the reaction this is built
 
 ## Where This Sits, and Who It's For
 
-Choosing a technology is one decision inside a longer loop. Microsoft's Cloud Adoption Framework names six stops on it: **Strategy, Plan, Ready, Govern, Secure, Manage.** Think of running a restaurant rather than catering one dinner. Strategy is deciding what kind of restaurant you are; Plan is the menu and the hiring; Ready is building the kitchen; Govern and Secure are the health code and the locks; Manage is the nightly service that never stops.
-
-**This guide lives mostly in Strategy and Plan.** Keep the other four in view, because the goal is picking a tool you can actually run. ([CAF: AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/))
+Choosing a technology is one decision inside a longer loop. Microsoft's [Cloud Adoption Framework for AI](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy) connects strategy and planning with readiness and the work of governing, securing, and managing AI. Think of running a restaurant rather than catering one dinner: the plan is the menu and the hiring, readiness is building the kitchen, and operations include the health code, the locks, and the nightly service. **This guide lives mostly in strategy and planning.** Keep the rest in view, because the goal is picking a tool you can actually run.
 
 It's written for people who have to defend a choice: **architects, technical decision makers, engineering teams, and the makers and fusion teams who build alongside them.** What they share is not a job title. It's needing a reusable way to reason rather than a one-page answer, and knowing they'll be asked to explain the trade-off to someone who wasn't in the room.
 
@@ -225,7 +223,7 @@ That gap is our job. Microsoft's docs answer *"what does this product do?"* extr
 | Microsoft's guidance | What it's best at | Where we pick it up |
 | :--- | :--- | :--- |
 | [Agents hub](https://learn.microsoft.com/en-us/agents/): Plan → Implement → Adopt → Manage → Improve | The deepest agent-specific catalog Microsoft has: agent archetypes, adoption patterns, and Center of Excellence guidance | Read it for depth on any single agent concept; we point at it rather than duplicate it |
-| [CAF: AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/) | The six-stage organizational loop: Strategy → Plan → Ready → Govern → Secure → Manage | "Where This Sits," above |
+| [CAF: AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy) | Strategy and planning, readiness, and governance, security, and management guidance | "Where This Sits," above |
 | [CAF: AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy) | Consolidated November 2026 into three branches: **Organizational readiness**, **Architecture and governance**, and **Operational standards** | "The Four Doors" (from CAF's business-value quadrants) and the scoring gates in the Decision Framework |
 | [Well-Architected Framework: AI workloads](https://learn.microsoft.com/en-us/azure/well-architected/ai/) | Design areas for AI workloads once you've chosen. Note there is **no separate WAF service guide for agents**; CAF routes agent teams here | Evaluation Criteria and Implementation Patterns |
 | [BXT / Business Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/business-envisioning) and [Capability Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning) | Deciding whether an idea deserves to exist at all: Shelve, Research, Incubate, Accelerate to MVP | Phase 1 gate in the Decision Framework. *(Both pages are ISV-scoped and aged; the methodology holds, the product references don't.)* |

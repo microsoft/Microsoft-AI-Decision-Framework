@@ -10,7 +10,7 @@ description: "Three-phase decision methodology for selecting Microsoft AI techno
 
 {: .no_toc }
 
-Use this document as your intake playbook. It keeps the decision anchored in business outcomes and user experience before you select technologies. It builds primarily on Microsoft's actively maintained [CAF AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/) and [AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy) guidance, plus [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/) and Microsoft's [Responsible AI principles and approach](https://www.microsoft.com/en-us/ai/principles-and-approach). It also draws the intake scorecard from earlier [Business Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/business-envisioning) and [Capability Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning) guidance (see the currency note in Phase 1) and references the [Copilot Extensibility Planning Guide](https://learn.microsoft.com/en-us/plugins/planning-guide) and [Microsoft 365 Copilot adoption guidance](https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources) for organizational readiness.
+Use this document as your intake playbook. It keeps the decision anchored in business outcomes and user experience before you select technologies. It builds primarily on Microsoft's actively maintained [CAF AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/) and [AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy) guidance, plus [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started) and Microsoft's [Responsible AI principles and approach](https://www.microsoft.com/en-us/ai/principles-and-approach). It also draws the intake scorecard from earlier [Business Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/business-envisioning) and [Capability Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning) guidance (see the currency note in Phase 1) and references the [Copilot Extensibility Planning Guide](https://learn.microsoft.com/en-us/plugins/planning-guide) and [Microsoft 365 Copilot adoption guidance](https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources) for organizational readiness.
 
 **One rule governs every page that follows: never lead with a product.** Outcome first, then the use case, then the concept, then the analogy. And only then the name of a thing you can buy. Every question below is sequenced to make that discipline hard to skip.
 
@@ -65,7 +65,7 @@ This framework tells a **story**: how a technical leader moves from a good idea 
 1. **Envision:** Validate viability, desirability, and feasibility before you build, using the scorecard in Phase 1. [Business Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/business-envisioning)
 2. **Choose the approach:** Apply **Capability Envisioning** to select *adopt/extend a Copilot*, *build a custom copilot*, or *build on Fabric*. [Capability Envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning)
 3. **Adopt and govern:** Use the CAF AI adoption stages to sequence Strategy → Plan → Ready → Govern → Secure → Manage. [AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/)
-4. **Architect for production:** Start with CAF AI PaaS baselines and Azure Architecture Center AI guidance. [CAF AI architectures](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures), [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/)
+4. **Architect for production:** Start with CAF AI PaaS baselines and Azure Architecture Center AI guidance. [CAF AI architectures](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures), [AI architecture design](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started)
 5. **Build & run agents responsibly:** Align to CAF's three-branch AI agent adoption model (**Organizational readiness**, **Architecture and governance**, and **Operational standards**), the [Microsoft Agents Hub](https://learn.microsoft.com/en-us/agents/) journey (**Plan → Implement → Adopt → Manage → Improve**), and Microsoft's six Responsible AI principles: Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, and Accountability. [AI agent adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy), [Responsible AI](https://aka.ms/RAI), [Responsible AI policies (CAF)](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/responsible-ai-policies)
 
 This storybook view complements the three phases below without replacing them.
@@ -359,7 +359,7 @@ Choose by who owns the truth, not by the logo on the service. Exact API versions
 | Read live operational business records and enforce governed writes | **Microsoft Dataverse** (table grounding, Business Apps in Work IQ / Ask API GA, Custom APIs, `/api/mcp` GA; managed Foundry OAuth passthrough Frontier) | [Pattern 12]({{ '/docs/implementation-patterns#pattern-12-system-of-record-agents-on-dataverse' | relative_url }}) |
 | Keep vectors beside your custom operational relational or JSON data | **Azure Database for PostgreSQL** (pgvector), **Azure Cosmos DB** (vector/hybrid search), or **Azure SQL** (`VECTOR_SEARCH`) | [Feature Comparison]({{ '/docs/feature-comparison#data-grounding-technology-comparison' | relative_url }}) |
 | Conversational analytics and semantic governance over the analytical estate | **Microsoft Fabric**: **Fabric Data Agents** (GA read-only), **Fabric IQ MCP** for Power BI (GA), **Fabric IQ** workload/ontology (Preview), **OneLake** | [Pattern 7]({{ '/docs/implementation-patterns#pattern-7-translytical-agent-fabric--power-bi' | relative_url }}) |
-| Ground in the live external web | **Web IQ** (GA for paid Azure subscriptions; Commerce Private Preview) | [Technologies]({{ '/docs/technologies#web-iq' | relative_url }}) |
+| Ground in the live external web | **Web IQ** (GA for paid Azure subscriptions; Commerce Private Preview) | [Technologies]({{ '/docs/technologies#web-iq--tech-heading-' | relative_url }}) |
 | Low-latency cache, session state, and semantic caching | **Azure Managed Redis** (GA; replaces retiring Azure Cache for Redis) | [The Migration Calendar](#the-migration-calendar) |
 
 #### Document the data contract
@@ -375,7 +375,7 @@ Before selecting the platform, write these five answers down. If you cannot, you
 - **Audit trail:** Can you explain which source informed a given answer or action?
 
 {: .tip }
-> See [Implementation Patterns]({{ '/docs/implementation-patterns#pattern-3-microsoft-365-knowledge-grounding' | relative_url }}) for grounding blueprints (Patterns 3, 7, 10, and 12) and [Evaluation Criteria]({{ '/docs/evaluation-criteria#complexity-assessment-architectural-load' | relative_url }}) for scoring considerations.
+> See [Implementation Patterns]({{ '/docs/implementation-patterns#pattern-3-microsoft-365-knowledge-grounding' | relative_url }}) for grounding blueprints (Patterns 3, 7, 10, and 12) and [Evaluation Criteria]({{ '/docs/evaluation-criteria#1-complexity-assessment-architectural-load' | relative_url }}) for scoring considerations.
 
 ---
 
@@ -489,7 +489,7 @@ Two operational facts to design around: Intune policy propagation takes **15 min
 **Treat this as a decision input, not an afterthought.** If your people can install an autonomous local agent on a device that touches corporate data, that is a trust-boundary question, and you must answer it *before* you architect anything, because it changes what "inside the boundary" means. The uncomfortable version of the question: *would I know?*
 
 {: .note }
-> Detailed matrices for network isolation, identity, and governance live in [Technologies]({{ '/docs/technologies#network-isolation-decision-matrix' | relative_url }}) and [Evaluation Criteria]({{ '/docs/evaluation-criteria#governance--compliance-the-security-perimeter' | relative_url }}).
+> Detailed matrices for network isolation, identity, and governance live in [Technologies]({{ '/docs/technologies#network-isolation-decision-matrix' | relative_url }}) and [Evaluation Criteria]({{ '/docs/evaluation-criteria#5-governance--compliance-the-security-perimeter' | relative_url }}).
 
 ---
 
@@ -534,10 +534,10 @@ Microsoft offers **two distinct prepurchase plans**, and people routinely mistak
 **The principle to remember: narrow benefits burn before broad benefits.** Which means the broad plan is your safety net, not your first line of defense. Buy it to catch the spill, not to cover the core.
 
 {: .warning }
-> **Read the terms and the January 1, 2027 MCA-E cutoff before you commit.** Both plans are Azure Reservations with a **1-year term**, **auto-renew is ON by default**, and **all purchases are final**: no cancellation, exchange, split, or merge. Starting **January 1, 2027**, new purchases and renewals of both plans are restricted to EA and CSP customers, while **MCA-E** customers are directed to **AI Flex Plan**. See [Evaluation Criteria]({{ '/docs/evaluation-criteria#budget-assessment' | relative_url }}) for full wallet rules.
+> **Read the terms and the January 1, 2027 MCA-E cutoff before you commit.** Both plans are Azure Reservations with a **1-year term**, **auto-renew is ON by default**, and **all purchases are final**: no cancellation, exchange, split, or merge. Starting **January 1, 2027**, new purchases and renewals of both plans are restricted to EA and CSP customers, while **MCA-E** customers are directed to **AI Flex Plan**. See [Evaluation Criteria]({{ '/docs/evaluation-criteria#3-budget-assessment' | relative_url }}) for full wallet rules.
 
 {: .note }
-> See [Evaluation Criteria]({{ '/docs/evaluation-criteria#scale--performance-the-envelope' | relative_url }}) for capacity planning guidance and [Technologies]({{ '/docs/technologies' | relative_url }}) for service-specific quota references.
+> See [Evaluation Criteria]({{ '/docs/evaluation-criteria#6-scale--performance-the-envelope' | relative_url }}) for capacity planning guidance and [Technologies]({{ '/docs/technologies' | relative_url }}) for service-specific quota references.
 
 ---
 
@@ -588,7 +588,7 @@ Also name the operating model across process, runtime, and exception ownership:
 If nobody owns the agent after launch, you did not build a product. You created a liability with a chat interface.
 
 {: .tip }
-> The skills matrix in [Evaluation Criteria]({{ '/docs/evaluation-criteria#skills--resources-delivery-team' | relative_url }}) keeps the decision evidence-based.
+> The skills matrix in [Evaluation Criteria]({{ '/docs/evaluation-criteria#2-skills--resources-delivery-team' | relative_url }}) keeps the decision evidence-based.
 
 ---
 
@@ -634,7 +634,7 @@ These principles keep the framework durable as products rename or shift capabili
 [^declarativecomparison]: *Choose the right plugin and agent development tools*, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools](https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools)
 [^agentstoolkitoverview]: *Microsoft 365 Agents Toolkit Overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals)
 [^foundryoverview]: *What is Microsoft Foundry?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry)
-[^aiarchitecture]: *AI architecture design*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/architecture/ai-ml/](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/)
+[^aiarchitecture]: *AI architecture design*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started)
 [^logicappsoverview]: *What is Azure Logic Apps?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview)
 [^m365reactive]: *Privacy and protections*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections](https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections)
 [^logicappstrigger]: *Agentic workflows and the agent loop in Azure Logic Apps*, Microsoft Learn. Consumption is explicitly in preview; Standard carries no preview banner on the agent loop itself, while specific Standard capabilities are marked preview. [https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts)
@@ -831,7 +831,7 @@ Prefer platforms and connectors that support open/interoperable patterns (e.g., 
 **Need Multi-Agent Collaboration?**
 
 - **Foundry Agent Service** (Prompt inbound A2A v1.0 GA; v0.3 Preview; Hosted A2A single-turn constraints and conflicting rollout status; lightweight direct delegation, not deterministic workflow orchestration)
-- **Copilot Studio.** **Microsoft Copilot harness** (formerly GitHub Copilot harness) and **Customer Conversation harness** are GA (check live changelogs for lagging Preview tags), while Standard-to-Microsoft-Copilot upgrade copy, inbound MCP/A2A publishing, and connected Foundry agents carry explicit **Preview** boundaries. Check [Technologies]({{ '/docs/technologies#copilot-studio' | relative_url }}) for the exact harness matrix before committing.
+- **Copilot Studio.** **Microsoft Copilot harness** (formerly GitHub Copilot harness) and **Customer Conversation harness** are GA (check live changelogs for lagging Preview tags), while Standard-to-Microsoft-Copilot upgrade copy, inbound MCP/A2A publishing, and connected Foundry agents carry explicit **Preview** boundaries. Check [Technologies]({{ '/docs/technologies#copilot-studio--tech-heading-' | relative_url }}) for the exact harness matrix before committing.
 - **Agent Framework** (GA for .NET and Python; Go Public Preview; Durable Task Extension GA; Handoff/Magentic/Workflow graph patterns)
 
 **Need Workflow Automation + AI?**

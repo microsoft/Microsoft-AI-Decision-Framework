@@ -1,12 +1,4 @@
 {
-  "lastRun": "2026-11-24",
-  "urls": {
-    "https://marketplace.visualstudio.com/items?itemName=TeamsDevApp.ms-teams-vscode-extension": {
-      "firstFailed": "2026-08-17",
-      "failCount": 1,
-      "lastStatus": "000",
-      "state": "suspect",
-      "note": "connection timeout; Marketplace is bot-hostile. Microsoft 365 Agents Toolkit (formerly Teams Toolkit) for VS Code citation in docs/technologies.md and docs/resources.md"
-    }
-  }
+  "lastRun": "2026-11-30",
+  "urls": {}
 }

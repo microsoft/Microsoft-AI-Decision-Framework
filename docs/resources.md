@@ -81,8 +81,8 @@ Treat it as a reading list with a shelf life. Microsoft Learn stamps every page 
 - [Semantic Kernel documentation](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
 - [Agentic retrieval quickstart for Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/search-get-started-agentic-retrieval)
 - [Copilot Retrieval API (GA)](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview) · [Copilot Search API (Preview)](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/search/overview)
-- [Copy an agent to Copilot Studio](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio)
-- [Microsoft Copilot SDK (formerly GitHub Copilot SDK, GA)](https://github.com/microsoft/copilot-sdk) · [Getting started](https://docs.github.com/en/copilot/how-tos/copilot-sdk/getting-started) · [Microsoft Agent Framework integration](https://docs.github.com/en/copilot/how-tos/copilot-sdk/integrations/microsoft-agent-framework)
+- [Copy an agent to Copilot Studio](https://learn.microsoft.com/en-us/plugins/copy-agent-to-copilot-studio)
+- [Microsoft Copilot SDK (formerly GitHub Copilot SDK, GA)](https://github.com/microsoft/copilot-sdk) · [Getting started](https://docs.github.com/en/copilot/get-started/sdk-quickstart) · [Microsoft Agent Framework integration](https://docs.github.com/en/copilot/how-tos/copilot-sdk/integrations/microsoft-agent-framework)
 - [Copilot Managed Runtime SDK (`@microsoft/cmr-cli`, `@microsoft/cmr-apps`)](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/developer/apps/) · [Power Apps Code Apps (GA)](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview)
 - [Microsoft Dataverse MCP Server](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp) · [Dataverse Custom APIs](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api)
 - [Foundry hosted agents: language support](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents): *"Hosted agents support Python and C#."* Node.js/TypeScript, Go, Java, and Rust SDK agents default to customer-operated hosting (ACA/AKS)
@@ -239,7 +239,7 @@ Read these before you read any product page. They are the maps; everything below
 - **Foundry IQ (Azure AI Search)** *(renamed November 2026; `Microsoft.Search` and endpoints unchanged)*
   - [What's new in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/whats-new#november-2026)
   - [Agentic retrieval](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview): **`2026-10-01` REST data plane GA**; portal authoring, `RemoteTool` MCP bridge, & **Microsoft Retriever 1** (`2026-11-01-preview`) **Preview**
-  - [RAG patterns](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) · [Reliability SLA](https://learn.microsoft.com/en-us/azure/reliability/reliability-ai-search)
+  - [RAG patterns](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) · [Reliability SLA](https://learn.microsoft.com/en-us/azure/reliability/reliability-foundry-iq)
 
 - **AI-Capable Databases**
   - [Cosmos DB Vector Search](https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search): flat/kNN, quantized flat, and DiskANN index types (no explicit GA date stated in docs)
@@ -286,10 +286,10 @@ Read these before you read any product page. They are the maps; everything below
   - [Copilot cloud agent & cloud sandboxes (GA Oct 28, 2026)](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)
   - [GitHub Agentic Workflows (`gh-aw`, GA Oct 28, 2026)](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) · [Agentic Autofix (GA Oct 15, 2026)](https://github.blog/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/)
   - [Enterprise AI governance and AI Controls](https://docs.github.com/en/copilot/get-started/enterprise-ai-governance)
-  - [Custom agents](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents) and [`AGENTS.md` agent instructions](https://docs.github.com/en/copilot/concepts/prompting/response-customization)
+  - [Custom agents](https://docs.github.com/en/copilot/concepts/customizations/custom-agents) and [`AGENTS.md` agent instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions)
 
 - **Microsoft Copilot SDK 2.0 (GA, formerly GitHub Copilot SDK)**
-  - [Repository (`microsoft/copilot-sdk`)](https://github.com/microsoft/copilot-sdk) · [Getting started](https://docs.github.com/en/copilot/how-tos/copilot-sdk/getting-started)
+  - [Repository (`microsoft/copilot-sdk`)](https://github.com/microsoft/copilot-sdk) · [Getting started](https://docs.github.com/en/copilot/get-started/sdk-quickstart)
   - [Microsoft Agent Framework integration](https://docs.github.com/en/copilot/how-tos/copilot-sdk/integrations/microsoft-agent-framework) · [Azure managed identity setup](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/azure-managed-identity)
   - **Hand-off limit:** [Foundry hosted agents support **Python and C# only**](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents). Node.js/TypeScript, Go, Java, and Rust SDK agents default to customer-operated hosting (ACA/AKS).
 

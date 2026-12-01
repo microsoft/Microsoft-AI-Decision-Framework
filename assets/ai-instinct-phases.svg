@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" role="img" aria-label="The five phases of AI Instinct. The climb from Practiced to Instinctive is the hardest." font-family="Selawik,'Segoe UI','Source Sans 3',Arial,sans-serif">
+<title>The five phases of AI Instinct</title>
+<rect width="960" height="476" fill="#ffffff"/>
+<text x="36" y="50" font-size="24" font-weight="700" fill="#242424">Five phases, and one hard climb</text>
+<text x="36" y="80" font-size="17" fill="#616161">Under each phase: what moves you to the next one</text>
+<rect x="36" y="262" width="164" height="156" fill="#F0F0F0"/>
+<text x="50" y="324" font-size="60" font-weight="300" fill="#8A8A8A">1</text>
+<text x="50" y="370" font-size="20.5" font-weight="700" fill="#242424">AI Aware</text>
+<text x="50" y="396" font-size="16" fill="#424242">Not yet using it</text>
+<path d="M50 448l10 -10m0 0h-7m7 0v7" fill="none" stroke="#616161" stroke-width="2"/>
+<text x="68" y="449" font-size="16" font-weight="400" fill="#616161">One real success</text>
+<rect x="220" y="222" width="164" height="156" fill="#E0E0E0"/>
+<text x="234" y="284" font-size="60" font-weight="300" fill="#7A7A7A">2</text>
+<text x="234" y="330" font-size="20.5" font-weight="700" fill="#242424">AI Curious</text>
+<text x="234" y="356" font-size="16" fill="#424242">Experimenting</text>
+<path d="M234 408l10 -10m0 0h-7m7 0v7" fill="none" stroke="#616161" stroke-width="2"/>
+<text x="252" y="409" font-size="16" font-weight="400" fill="#616161">A few reliable uses</text>
+<rect x="404" y="182" width="164" height="156" fill="#D1D1D1"/>
+<text x="418" y="244" font-size="60" font-weight="300" fill="#666666">3</text>
+<text x="418" y="290" font-size="20.5" font-weight="700" fill="#242424">AI Practiced</text>
+<text x="418" y="316" font-size="16" fill="#333333">Still takes effort</text>
+<path d="M418 368l10 -10m0 0h-7m7 0v7" fill="none" stroke="#0078D4" stroke-width="2"/>
+<text x="436" y="369" font-size="16" font-weight="700" fill="#0078D4">Real-work routines</text>
+<text x="436" y="390" font-size="15" fill="#616161">The hardest climb</text>
+<rect x="588" y="142" width="164" height="156" fill="#0078D4"/>
+<text x="602" y="204" font-size="60" font-weight="300" fill="#9CCBF2">4</text>
+<text x="602" y="250" font-size="20.5" font-weight="700" fill="#ffffff">AI Instinctive</text>
+<text x="602" y="276" font-size="16" fill="#E5F1FB">Runs on its own</text>
+<path d="M602 328l10 -10m0 0h-7m7 0v7" fill="none" stroke="#616161" stroke-width="2"/>
+<text x="620" y="329" font-size="16" font-weight="400" fill="#616161">Helping others</text>
+<rect x="772" y="102" width="164" height="156" fill="#004E8C"/>
+<text x="786" y="164" font-size="60" font-weight="300" fill="#6FA8DC">5</text>
+<text x="786" y="210" font-size="20.5" font-weight="700" fill="#ffffff">AI Adaptive</text>
+<text x="786" y="236" font-size="16" fill="#CFE4FA">Keeps retesting</text>
+</svg>

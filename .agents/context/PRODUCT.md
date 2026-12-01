@@ -44,7 +44,7 @@ A product catalog or spec sheet. Generic SaaS and AI-template styling: purple gr
 
 ## Evidence on Hand
 
-Fifteen long-form docs pages plus the home page (`docs/`, `README.md`), the Decision Explorer (`explorer/`), `assets/AI_Instinct.pdf`, and diagrams and images in `images/` and `assets/`. There are no testimonials, usage metrics, or customer logos; do not fabricate them.
+Fifteen long-form docs pages plus the home page (`docs/`, `README.md`), the Decision Explorer (`explorer/`), `assets/AI_Instincts_V2.pdf`, and diagrams and images in `images/` and `assets/`. There are no testimonials, usage metrics, or customer logos; do not fabricate them.
 
 ## Product Principles
 

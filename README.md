@@ -235,11 +235,11 @@ That gap is our job. Microsoft's docs answer *"what does this product do?"* extr
 
 This framework teaches you how to *choose* AI technologies. But technology choices are only half the equation. The other half is how people actually *partner* with AI once you've made the choice.
 
-[**AI Instinct**]({{ site.baseurl }}/docs/ai-instinct) is a companion framework written for everyone, not just architects or developers. Whether you're a nurse, a mechanic, a teacher, a parent, or a CEO, AI partnership is becoming as fundamental as reading and writing. AI Instinct names the four behavioral instincts (Spine, Voice, Gravity, Rhythm) that separate people who use AI occasionally from people who've made it part of how they think.
+[**AI Instinct**]({{ site.baseurl }}/docs/ai-instinct) is a companion framework written for everyone, not just architects or developers. Whether you're a nurse, a mechanic, a teacher, a parent, or a CEO, AI partnership is becoming as fundamental as reading and writing. AI Instinct names the four behavioral instincts (Reach, Brief, Check, Keep) that separate people who use AI occasionally from people who've made it part of how they think.
 
 This isn't a technical guide. It's the human foundation that makes every technical decision in this framework land. Share it with your team, your stakeholders, or anyone asking "why should I care about AI?"
 
-[Read AI Instinct]({{ site.baseurl }}/docs/ai-instinct){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 } [Download PDF]({{ '/assets/AI_Instinct.pdf' | relative_url }}){: .btn .btn-outline .fs-5 .mb-4 .mb-md-0 }
+[Read AI Instinct]({{ site.baseurl }}/docs/ai-instinct){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 } [Download PDF]({{ '/assets/AI_Instincts_V2.pdf' | relative_url }}){: .btn .btn-outline .fs-5 .mb-4 .mb-md-0 }
 
 ---
 

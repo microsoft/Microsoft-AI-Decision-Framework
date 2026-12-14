@@ -268,7 +268,7 @@ const nodes: Node<NodeData>[] = [
       branch: 'vector-db',
       status: 'ga',
       color: '#1e3a5f',
-      docsUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/vector-search',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search',
     },
   },
   {
@@ -281,7 +281,7 @@ const nodes: Node<NodeData>[] = [
       branch: 'vector-db',
       status: 'ga',
       color: '#1e3a5f',
-      docsUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/vector-search',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search',
     },
   },
   {
@@ -296,7 +296,7 @@ const nodes: Node<NodeData>[] = [
       status: 'ga',
       statusScope: 'DiskANN GA; Ultra-high-throughput Private Preview',
       color: '#1e3a5f',
-      docsUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/vector-search',
+      docsUrl: 'https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search',
     },
   },
   {

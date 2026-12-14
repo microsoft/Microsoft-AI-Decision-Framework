@@ -379,7 +379,6 @@ Read the terms as well as the rates. These vehicles carry fixed terms and defaul
 ## Sources
 
 * [Copilot Chat overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview)
-* [Which Copilot is right for your organization](https://learn.microsoft.com/en-us/microsoft-365/copilot/which-copilot-for-your-organization)
 * [Copilot Studio overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)
 * [Harnesses in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 * [Microsoft Foundry overview](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry?view=foundry&preserve-view=true)

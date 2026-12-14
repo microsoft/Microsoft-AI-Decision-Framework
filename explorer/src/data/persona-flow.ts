@@ -98,7 +98,7 @@ const nodes: Node<NodeData>[] = [
       status: 'ga',
       statusScope: 'CMR host, Plans & Code Apps GA; Studio/Cowork Apps rolling out; Agent Feed Preview',
       color: '#064e3b',
-      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview',
+      docsUrl: 'https://learn.microsoft.com/en-us/copilot/managed-runtime/overview',
     },
   },
 
@@ -170,7 +170,7 @@ const nodes: Node<NodeData>[] = [
       status: 'public-preview',
       statusScope: 'cmr-cli GA; msagent CLI Preview; Copilot Code Frontier; CMR Code Agents Early-Access',
       color: '#4c1d95',
-      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/developer/apps/',
+      docsUrl: 'https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/',
     },
   },
   {
@@ -241,7 +241,7 @@ const nodes: Node<NodeData>[] = [
       status: 'ga',
       statusScope: 'VS Code/VS/Cloud GA; JetBrains/Eclipse/Xcode Public Preview',
       color: '#4c1d95',
-      docsUrl: 'https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents',
+      docsUrl: 'https://docs.github.com/en/copilot/concepts/customizations/custom-agents',
     },
   },
   {

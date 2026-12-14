@@ -272,7 +272,7 @@ Read these before you read any product page. They are the maps; everything below
 {: .no_toc }
 
 - **Foundry Local**
-  - [Foundry Local overview](https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local) · [CLI (Preview)](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-cli) · [SDK](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current)
+  - [Foundry Local overview](https://learn.microsoft.com/en-us/azure/foundry-local/what-is-foundry-local) · [CLI (Preview)](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-cli) · [SDK](https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-sdk-current) · [GitHub repo](https://github.com/microsoft/foundry-local)
   - [Foundry Local on Azure Local](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/foundry-local/overview) · [Agents and Tools with Foundry Local (GA; Agent Service Preview)](https://learn.microsoft.com/en-us/azure/azure-arc/agents-tools-foundry-local/whats-new)
 
 - **Windows AI**
@@ -330,7 +330,7 @@ Read these before you read any product page. They are the maps; everything below
 - **Lifecycle & Migration**
   - [Foundry Workflow retirement and role-based migration](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow): **Retiring from Preview on December 1, 2026**
   - [Migrate from the Foundry (classic) portal](https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic) (Aug 26, 2026 Assistants & `azure-ai-inference` sunset; Mar 31, 2027 Classic Agents v1)
-  - [Migrate to the new agents developer experience](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate) & [Agent tool availability matrix](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate#agent-tool-availability) *(Note: the legacy `aka.ms/agent/migrate/tool` shortlink returned HTTP 404 on Nov 23, 2026; use the official migration guide directly.)*
+  - [Migrate to the new agents developer experience](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate) · [Agent tool availability matrix](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/migrate#agent-tool-availability) · [V1 to V2 Agent Migration Tool](https://aka.ms/agent/migrate/tool)
   - [Responses API how-to](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses)
   - [New Microsoft Foundry portal GA overview](https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability)
   - [Voice Live overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live)
@@ -366,7 +366,7 @@ Read these before you read any product page. They are the maps; everything below
 - [Microsoft Foundry samples](https://github.com/Azure-Samples/get-started-with-ai-agents)
 - [Microsoft Copilot SDK](https://github.com/microsoft/copilot-sdk)
 - [Semantic Kernel Samples](https://github.com/microsoft/semantic-kernel/tree/main/python/samples)
-- [Microsoft Agent Framework documentation (Microsoft Learn)](https://learn.microsoft.com/en-us/agent-framework/overview/) · [Python package (`agent-framework`)](https://pypi.org/project/agent-framework/) · [.NET package (`Microsoft.Agents.AI`)](https://www.nuget.org/packages/Microsoft.Agents.AI) *(Note: the legacy `github.com/microsoft/agent-framework` URL returned HTTP 404 when checked on Nov 23, 2026.)*
+- [Microsoft Agent Framework GitHub repo (.NET & Python)](https://github.com/microsoft/agent-framework) · [Microsoft Learn](https://learn.microsoft.com/en-us/agent-framework/overview/) · [Python package (`agent-framework`)](https://pypi.org/project/agent-framework/) · [.NET package (`Microsoft.Agents.AI`)](https://www.nuget.org/packages/Microsoft.Agents.AI)
 
 ---
 

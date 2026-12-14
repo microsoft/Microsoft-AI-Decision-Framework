@@ -125,7 +125,7 @@ const nodes: Node<NodeData>[] = [
     type: 'decision',
     data: {
       label: 'Assistants (Aug 26 Passed)\n& Classic v1 (Mar 31, 2027)\n-> Responses API v2',
-      description: 'Follow the manual Foundry migration guide (aka.ms/agent/migrate/tool returns 404!). Zero server-side Thread/Run history migrates (Threads -> Conversations, Messages -> Items, Runs -> Responses). Classic Azure Functions (-> Remote MCP), Connected Agents (-> A2A), and Deep Research (o3-deep-research retired Nov 19) do not carry over.',
+      description: 'Use the V1 to V2 migration tool (aka.ms/agent/migrate/tool) to copy v1 definitions and attached file_search/code_interpreter files, and follow the Foundry migration guide to refactor code. Zero server-side Thread/Run history migrates (Threads -> Conversations, Messages -> Items, Runs -> Responses). Classic Azure Functions (-> Remote MCP), Connected Agents (-> A2A), and Deep Research (o3-deep-research retired Nov 19) do not carry over.',
       category: 'warning',
       branch: 'upgrade',
       status: 'ga',

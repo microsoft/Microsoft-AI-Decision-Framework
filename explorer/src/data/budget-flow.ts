@@ -89,7 +89,7 @@ const nodes: Node<NodeData>[] = [
       status: 'ga',
       statusScope: 'CMR & Dataverse GA; M365 Agent Resources Frontier Preview',
       color: '#4c1d95',
-      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/licensing-credits',
+      docsUrl: 'https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/licensing-credits',
     },
   },
 
@@ -130,7 +130,7 @@ const nodes: Node<NodeData>[] = [
       branch: 'budget',
       status: 'ga',
       color: '#78350f',
-      docsUrl: 'https://github.blog/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/',
+      docsUrl: 'https://blog.github.com/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/',
     },
   },
 

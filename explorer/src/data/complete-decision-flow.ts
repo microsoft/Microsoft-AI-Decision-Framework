@@ -163,7 +163,7 @@ const nodes: Node<NodeData>[] = [
       status: 'ga',
       statusScope: 'CMR hosting & Code Apps GA; CMR Code Agents Early-Access Preview',
       color: '#064e3b',
-      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview',
+      docsUrl: 'https://learn.microsoft.com/en-us/copilot/managed-runtime/overview',
     },
   },
   {
@@ -579,7 +579,7 @@ const nodes: Node<NodeData>[] = [
       category: 'outcome',
       branch: 'deployment',
       status: 'ga',
-      docsUrl: 'https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview',
+      docsUrl: 'https://learn.microsoft.com/en-us/copilot/managed-runtime/overview',
     },
   },
   {

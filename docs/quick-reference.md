@@ -49,7 +49,7 @@ description: "Fast lookup table for Microsoft AI technologies"
 **Sources (CAF & Agents Hub):**
 
 - [CAF AI agent adoption (Executive strategy)](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy)
-- [CAF AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/)
+- [CAF AI adoption](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy)
 - [Microsoft Agents Hub](https://learn.microsoft.com/en-us/agents/)
 
 ---
@@ -163,7 +163,7 @@ Where can your agent or AI app appear? Match build platform to distribution surf
 
 **Sources:**
 
-- [Declarative agents for Microsoft 365 Copilot overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent) (Updated: 2025-12-01)
+- [Declarative agents for Microsoft 365 Copilot overview](https://learn.microsoft.com/en-us/plugins/overview-declarative-agent) (Updated: 2025-12-01)
 - [Custom engine agents for Microsoft 365 overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent) (Updated: 2026-07-02)
 
 **Confidence Level:** High (official Microsoft guidance)
@@ -195,7 +195,7 @@ Teams SDK and M365 Agents SDK coexist with differentiated fit: Teams SDK for Tea
 
 - [Custom engine agents for Microsoft 365 overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent) (Updated: 2026-07-02)
 - [Microsoft 365 Agents Toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit) (Updated: 2026-01-29)
-- [Teams SDK welcome](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk/welcome) (Updated: 2026-07-07)
+- [Teams SDK overview](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview) (Updated: 2026-07-07)
 - [Create and deploy with Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk) (Updated: 2025-12-02)
 - [New Orchestrator, New Rules? CAT's Got You](https://microsoft.github.io/mcscatblog/posts/new-orchestrator-resources/) (Updated: 2026-07-15)
 
@@ -247,7 +247,7 @@ One agent, four handoffs. This is the relay race a developer's work actually run
 
 **Sources:**
 
-- [About the Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent) · [GitHub Agentic Workflows GA](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/)
+- [About the Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent) · [GitHub Agentic Workflows GA](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/)
 - [Microsoft Copilot SDK](https://github.com/microsoft/copilot-sdk) · [Hosted agents concepts](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)
 
 ---
@@ -296,7 +296,7 @@ Grounding is not one product. It is a shelf of stores with different shapes, dif
 
 **Sources:**
 
-- [Data, privacy, and security for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy) (Updated: 2026-01-07)
+- [Data, privacy, and security for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy) (Updated: 2026-01-07)
 - [Control transcript access and retention](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-transcript-controls) (Updated: 2025-11-10)
 - [Manage Microsoft 365 Copilot in Teams calls](https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-calling-transcription) (Updated: 2025-07-01)
 - [Built-in enterprise readiness with standard agent setup](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/standard-agent-setup) (Updated: 2026-02-27)
@@ -392,7 +392,7 @@ Microsoft does not have one AI meter. Track every operational currency in your a
 
 **Sources:**
 
-- [Data, privacy, and security for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy) (Updated: 2026-01-07)
+- [Data, privacy, and security for Microsoft 365 Copilot](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy) (Updated: 2026-01-07)
 - [Manage Microsoft 365 Copilot in Teams calls](https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-calling-transcription) (Updated: 2025-07-01)
 - [Azure OpenAI Service data, privacy, and security](https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/use-your-data) (Updated: 2025-12-02)
 - [Microsoft Foundry control plane overview](https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview) (Updated: 2026-02-27)

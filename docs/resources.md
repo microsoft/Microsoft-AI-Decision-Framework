@@ -56,7 +56,7 @@ Treat it as a reading list with a shelf life. Microsoft Learn stamps every page 
 - [Agent Registry overview (Microsoft Agent 365)](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview)
 - [Secure and govern Microsoft 365 Copilot agents (Purview blueprint)](https://learn.microsoft.com/en-us/purview/deploymentmodels/depmod-sc-agents-deployment)
 - [Microsoft Agents hub (Plan → Implement → Adopt → Manage → Improve)](https://learn.microsoft.com/en-us/agents/). Microsoft's own agent docset: archetype framework, adoption patterns, Center of Excellence, evaluation
-- [Cloud Adoption Framework for AI](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/)
+- [Cloud Adoption Framework for AI](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy)
 - [CAF for AI agents](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/executive-strategy): consolidated November 2026 into **Organizational readiness**, **Architecture and governance**, and **Operational standards**
 - [Well-Architected Framework: AI workloads](https://learn.microsoft.com/en-us/azure/well-architected/ai/). There is **no separate WAF service guide for agents**; CAF routes agent teams here
 - [Baseline Microsoft Foundry Chat Reference Architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat)
@@ -104,7 +104,7 @@ Treat it as a reading list with a shelf life. Microsoft Learn stamps every page 
 - [Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)
 - [Copilot Studio learning paths](https://learn.microsoft.com/en-us/training/browse/?products=microsoft-copilot-studio)
 - [Power Platform community](https://community.powerplatform.com/)
-- [Copy an agent to Copilot Studio](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio) (Updated: 2026-01-26)
+- [Copy an agent to Copilot Studio](https://learn.microsoft.com/en-us/plugins/copy-agent-to-copilot-studio) (Updated: 2026-01-26)
 
 ---
 
@@ -165,11 +165,11 @@ Read these before you read any product page. They are the maps; everything below
   - [Agents & plugins overview](https://learn.microsoft.com/en-us/plugins/agents-overview) · [Declarative agents](https://learn.microsoft.com/en-us/plugins/overview-declarative-agent) · [MCP and API plugins](https://learn.microsoft.com/en-us/plugins/overview-plugins)
   - [Adoption resources](https://adoption.microsoft.com/en-us/copilot/) · [Enablement resources](https://learn.microsoft.com/en-us/copilot/adopt/enablement-resources)
   - [Security posture](https://learn.microsoft.com/en-us/copilot/plan/security-microsoft-copilot) · [Privacy and data safeguards](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy)
-  - [User subscription & usage-based billing](https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing) · [Copilot Credits overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits)
+  - [User subscription & usage-based billing](https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing) · [Copilot Credits overview](https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits)
   - [Copilot Cowork overview (GA)](https://learn.microsoft.com/en-us/copilot/cowork/) · [Cowork admin governance](https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance)
   - [Copilot Managed Runtime overview (GA app hosting)](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview) · [CMR SDK & CLI](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/developer/apps/)
   - [Copilot Autopilot (Frontier Preview)](https://learn.microsoft.com/en-us/copilot/autopilot/overview) · [Microsoft Scout (Frontier Preview)](https://learn.microsoft.com/en-us/microsoft-scout/overview)
-  - [Frontier Program enrollment](https://www.microsoft.com/en-us/microsoft-365-copilot/frontier-program)
+  - [Frontier Program enrollment](https://www.microsoft.com/en-us/copilot/resources/frontier-program)
 
 - **Microsoft Foundry (Platform)**
   - [Portal (ai.azure.com)](https://ai.azure.com/?cid=learnDocs)
@@ -203,7 +203,7 @@ Read these before you read any product page. They are the maps; everything below
 {: .no_toc }
 
 - **Microsoft Agent 365 SDK**
-  - [Microsoft Agent 365 SDK Overview](https://learn.microsoft.com/microsoft-agent-365/developer/agent-365-sdk)
+  - [Microsoft Agent 365 SDK Overview](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/agent-365-sdk)
   - [VS Code Toolkit](https://marketplace.visualstudio.com/items?itemName=TeamsDevApp.ms-teams-vscode-extension)
   - [Sample Gallery](https://github.com/microsoft/Agents)
 
@@ -284,7 +284,7 @@ Read these before you read any product page. They are the maps; everything below
 
 - **Agents on GitHub**
   - [Copilot cloud agent & cloud sandboxes (GA Oct 28, 2026)](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)
-  - [GitHub Agentic Workflows (`gh-aw`, GA Oct 28, 2026)](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) · [Agentic Autofix (GA Oct 15, 2026)](https://github.blog/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/)
+  - [GitHub Agentic Workflows (`gh-aw`, GA Oct 28, 2026)](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/) · [Agentic Autofix (GA Oct 15, 2026)](https://blog.github.com/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/)
   - [Enterprise AI governance and AI Controls](https://docs.github.com/en/copilot/get-started/enterprise-ai-governance)
   - [Custom agents](https://docs.github.com/en/copilot/concepts/customizations/custom-agents) and [`AGENTS.md` agent instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions)
 
@@ -346,15 +346,15 @@ Read these before you read any product page. They are the maps; everything below
 ### Microsoft Tech Community
 {: .no_toc }
 
-- [Microsoft 365 Copilot Community](https://techcommunity.microsoft.com/category/Microsoft365Copilot)
+- [Microsoft Copilot Community](https://techcommunity.microsoft.com/category/microsoft-copilot)
 - [Azure AI Services Community](https://techcommunity.microsoft.com/category/AzureAIServices)
 - [Power Platform Community](https://community.powerplatform.com/)
 
 ### Learning Paths
 {: .no_toc }
 
-- [Microsoft 365 Copilot Extensibility Learning Path](https://learn.microsoft.com/training/paths/prepare-microsoft-365-copilot-extensibility/)
-- [Build Copilot Extensions](https://learn.microsoft.com/training/paths/build-foundation-extend-microsoft-365-copilot/)
+- [Microsoft 365 Copilot Extensibility Learning Path](https://learn.microsoft.com/en-us/training/paths/prepare-microsoft-365-copilot-extensibility/)
+- [Introduction to building AI agents](https://learn.microsoft.com/en-us/training/paths/build-foundation-extend-microsoft-365-copilot/)
 - [Azure AI Engineer Certification](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/)
 - [Develop AI Agents on Azure](https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/) - successor to the retired Semantic Kernel learning path, now taught with Agent Framework
 - [Introduction to Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/) - reference documentation for teams still running on Semantic Kernel
@@ -376,7 +376,7 @@ Microsoft's AI portfolio evolves rapidly. To stay informed:
 
 1. **Follow Official Blogs & News:**
    - [Microsoft Ignite 2026 Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/)
-   - [Microsoft 365 & Copilot Blog](https://www.microsoft.com/en-us/microsoft-365/blog/)
+   - [Microsoft Copilot Blog](https://www.microsoft.com/en-us/copilot/blog/)
    - [Azure AI & Foundry Blog](https://azure.microsoft.com/en-us/blog/tag/ai/)
    - [Power Platform & Copilot Studio Blog](https://www.microsoft.com/en-us/power-platform/blog/)
 

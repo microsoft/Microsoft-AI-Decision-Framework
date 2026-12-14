@@ -6,6 +6,9 @@ source "https://rubygems.org"
 
 gem "jekyll", "~> 4.4"
 
+# Required by liquid 4.0.x on Ruby 3.4+ (removed from default gems)
+gem "bigdecimal"
+
 gem "webrick", "~> 1.9"
 
 # Jekyll plugins

@@ -227,7 +227,7 @@ Make this pattern earn its keep. Now that **Foundry Direct Publish to Microsoft 
 
 **Sources:**
 
-- [Microsoft 365 Agents SDK overview](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview) · [Create & deploy custom engine agents](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)[^agentsdk-overview] · [Teams SDK](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk/welcome)
+- [Microsoft 365 Agents SDK overview](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview) · [Create & deploy custom engine agents](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)[^agentsdk-overview] · [Teams SDK](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview)
 - [Foundry Native Activity adapter](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/native-activity-adapter) · [Agent 365 SDK v2.0](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/agent-365-sdk) · [Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id)
 
 **Status:** M365 Agents SDK, Teams SDK, Agent Framework (.NET/Python), Copilot SDK 2.0, Entra Agent ID, and Agent 365 **`GA`**; Foundry .NET Native Activity adapter & Teams HTML widgets **`Preview`**; Agent User mailboxes/presence **`Frontier Preview`**
@@ -388,8 +388,8 @@ An agent can shorten the time to a reviewable fix; it must never shorten the app
 
 **Sources:**
 
-- [GitHub Cloud Sandboxes (`GA`)](https://github.blog/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/) · [GitHub Agentic Workflows `gh-aw` (`GA`)](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) · [Agentic Autofix (`GA`)](https://github.blog/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/)
-- [Copilot Code Review Ignite updates (`Azure Repos GA`)](https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/) · [Copilot Evals (`Public Preview`)](https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/)
+- [GitHub Cloud Sandboxes (`GA`)](https://blog.github.com/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/) · [GitHub Agentic Workflows `gh-aw` (`GA`)](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/) · [Agentic Autofix (`GA`)](https://blog.github.com/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/)
+- [Copilot Code Review Ignite updates (`Azure Repos GA`)](https://blog.github.com/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/) · [Copilot Evals (`Public Preview`)](https://blog.github.com/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/)
 - [Azure SRE Agent overview](https://learn.microsoft.com/en-us/azure/sre-agent/overview) · [Azure SRE Agent pricing & AAUs](https://learn.microsoft.com/en-us/azure/sre-agent/pricing-billing) · [Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit)
 
 **Status:** Recommended as assisted remediation with mandatory human and branch-policy gates
@@ -417,7 +417,7 @@ Every successful developer-loop agent eventually hits the moment someone asks to
 
 **Sources:**
 
-- [Microsoft Copilot SDK (`microsoft/copilot-sdk`)](https://github.com/microsoft/copilot-sdk) · [Microsoft Copilot SDK 2.0 Ignite architecture](https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/) · [SDK rename changelog](https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk/)
+- [Microsoft Copilot SDK (`microsoft/copilot-sdk`)](https://github.com/microsoft/copilot-sdk) · [Microsoft Copilot SDK 2.0 Ignite architecture](https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/) · [SDK rename changelog](https://blog.github.com/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk/)
 - [Foundry Hosted Agents language & runtime spec (`GA`)](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents#language-support) · [Microsoft Copilot harness in Foundry (`Public Preview`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 
 **Status:** Microsoft Copilot SDK 2.0 and Foundry Hosted Agents **`GA`** (Python & C# only on Hosted Agents); Microsoft Copilot harness for Foundry Prompt Agents **`Public Preview`**

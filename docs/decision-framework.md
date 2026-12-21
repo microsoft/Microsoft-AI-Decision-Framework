@@ -632,7 +632,7 @@ These principles keep the framework durable as products rename or shift capabili
 [^copilotstudio]: *Copilot Studio overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)
 [^aibuilderoverview]: *Overview of AI Builder*, Microsoft Learn. [https://learn.microsoft.com/en-us/ai-builder/overview](https://learn.microsoft.com/en-us/ai-builder/overview)
 [^declarativecomparison]: *Choose the right plugin and agent development tools*, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools](https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools)
-[^agentstoolkitoverview]: *Microsoft 365 Agents Toolkit Overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/toolkit/agents-toolkit-fundamentals](https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/toolkit/agents-toolkit-fundamentals)
+[^agentstoolkitoverview]: *Deprecated tools and SDKs for Teams development*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoftteams/platform/deprecated-tools-sdks](https://learn.microsoft.com/en-us/microsoftteams/platform/deprecated-tools-sdks)
 [^foundryoverview]: *What is Microsoft Foundry?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry)
 [^aiarchitecture]: *AI architecture design*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started)
 [^logicappsoverview]: *What is Azure Logic Apps?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview)
@@ -642,8 +642,8 @@ These principles keep the framework durable as products rename or shift capabili
 [^agentservicega]: *What is Microsoft Foundry Agent Service?*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/foundry/agents/overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 [^copilotstudioevent]: *Add event triggers in Microsoft Copilot Studio*, Microsoft Learn. Standard autonomous triggers GA; Microsoft Copilot harness event triggers Preview. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event)
 [^agui-overview]: *AG-UI integration with Agent Framework*, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/ui/ag-ui/)
-[^copilotforall]: *Overview of Microsoft 365 Copilot Chat*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/plan/copilot-overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview)
-[^copilot-licensing]: *License options for Microsoft 365 Copilot*, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing#microsoft-365-copilot-chat](https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing#microsoft-365-copilot-chat)
+[^copilotforall]: *Microsoft Copilot overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/plan/copilot-overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview)
+[^copilot-licensing]: *Microsoft Copilot overview*, Microsoft Learn. [https://learn.microsoft.com/en-us/copilot/plan/copilot-overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview)
 [^capabilityenvisioning]: *Choosing an approach with Capability Envisioning*, Microsoft Learn. Updated 2025-01-16 (currency-flagged); ISV-scoped. [https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning](https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/capability-envisioning)
 [^cafaiadoption]: *AI adoption (CAF)*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy)
 [^cafaiarch]: *CAF AI PaaS architectures*, Microsoft Learn. [https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/architectures)
@@ -762,7 +762,7 @@ Prefer platforms and connectors that support open/interoperable patterns (e.g., 
 
 **Predictable Per-User:**
 
-- M365 Copilot add-on ($30/user/month, requires eligible base license; web-based Copilot Chat is included)[^copilot-licensing]
+- M365 Copilot add-on ($30/user/month, requires eligible base license; Copilot Chat (Basic) is included with eligible Microsoft 365 licenses)[^copilot-licensing]
 
 **Usage-Based (No upfront commitment):**
 

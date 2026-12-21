@@ -198,7 +198,7 @@ Make this pattern earn its keep. Now that **Foundry Direct Publish to Microsoft 
 
 **1. Pick the Right Channel Edge (`M365 Agents SDK` vs. `Teams SDK`):**
 
-- **Microsoft 365 Agents SDK (`GA` in C#/.NET, JavaScript/TypeScript, and Python):** Activity routing, turn state, and OAuth/OBO plumbing across Microsoft 365 Copilot, Teams, custom web, Direct Line, Slack, and SMS, scaffolded with **Microsoft 365 Agents Toolkit (`GA`)** (`Work IQ Dev Tools` does not target custom engine agents).[^agentsdk-overview][^agents-toolkit]
+- **Microsoft 365 Agents SDK (`GA` in C#/.NET, JavaScript/TypeScript, and Python):** Activity routing, turn state, and OAuth/OBO plumbing across Microsoft 365 Copilot, Teams, custom web, Direct Line, Slack, and SMS. Use **Microsoft 365 Agents Toolkit only for supported Copilot-extensibility or Office Add-in workflows** (`Work IQ Dev Tools` does not target custom engine agents); use [Teams SDK with the Teams developer CLI](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview) for Teams-native work.[^agentsdk-overview][^agents-toolkit]
 - **Teams SDK (`GA` in TypeScript, C#, and Python; composable with M365 Agents SDK):** Preferred starting point when **Teams collaboration primitives** (meetings, group chats, `@mentions`, tabs, message extensions) are the product rather than generic multichannel bot routing. Teams HTML widgets and dev-only socket mode remain **`Preview`**.
 
 **2. Decouple the Inner Reasoning Engine:**
@@ -212,7 +212,7 @@ Make this pattern earn its keep. Now that **Foundry Direct Publish to Microsoft 
 
 **3. Separate Publishing, Identity, and Fleet Governance:**
 
-- **Publishing:** Package manifests via Agents Toolkit / Developer Portal and deploy behind your Azure landing zone (ACA, App Service, AKS).[^agentsdk-build]
+- **Publishing:** Use the current tool for the target: Developer Portal or Agents Toolkit for supported Copilot-extensibility workflows, and Teams SDK plus the Teams developer CLI for Teams-native agents and apps. Deploy the runtime behind your Azure landing zone (ACA, App Service, AKS).[^agentsdk-build][^agents-toolkit]
 - **Identity:** Bind **Microsoft Entra Agent ID (`GA`)** for blueprints, service principals, Conditional Access, and sponsor lifecycle, paired with SDK OAuth/OBO so downstream tools act as the signed-in user rather than an over-privileged bot secret.
 - **Governance:** Onboard to **Microsoft Agent 365 (`GA`)** (`SDK 2.0` + CLI) and instrument traces with the **Microsoft OpenTelemetry Distro** (legacy `*-observability*` packages are deprecated). Keep **`Frontier Preview` Agent User Accounts** (dedicated mailboxes, Teams presence, and notifications) plus **`Preview` Dynamic Agent Risk** and manual read-only **Connected Platforms** discovery off unapproved GA critical paths.
 
@@ -722,7 +722,7 @@ flowchart TD
 [^knowledge-sharepoint]: Add SharePoint as a knowledge source in Copilot Studio, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint)
 [^knowledge-sources]: Add knowledge sources to Declarative Agents, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge](https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge)
 [^graph-connectors]: Microsoft 365 Copilot connectors overview (Synced and Federated), Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/overview-copilot-connector](https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)
-[^agents-toolkit]: Microsoft 365 Agents Toolkit overview, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit)
+[^agents-toolkit]: Microsoft 365 Agents Toolkit scope, Microsoft Learn. [Teams deprecation and migration](https://learn.microsoft.com/en-us/microsoftteams/platform/deprecated-tools-sdks) | [Copilot extensibility](https://learn.microsoft.com/en-us/plugins/build-declarative-agents) | [Office Add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/agents-toolkit-overview)
 [^agent-framework]: Microsoft Agent Framework overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)
 [^agentsdk-build]: Custom engine agents for Microsoft 365 overview, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent)
 [^agentframework-overview]: Microsoft Agent Framework overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)

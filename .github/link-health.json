@@ -1,4 +1,19 @@
 {
-  "lastRun": "2026-12-14",
-  "urls": {}
+  "lastRun": "2026-12-21",
+  "urls": {
+    "https://fonts.googleapis.com": {
+      "firstFailed": "2026-12-21",
+      "failCount": 1,
+      "lastStatus": "404",
+      "state": "dead",
+      "note": "The bare origin returns 404. This is an intentional preconnect hint in _includes/head_custom.html; the linked font stylesheet is healthy."
+    },
+    "https://fonts.gstatic.com": {
+      "firstFailed": "2026-12-21",
+      "failCount": 1,
+      "lastStatus": "404",
+      "state": "dead",
+      "note": "The bare origin returns 404. This is an intentional preconnect hint in _includes/head_custom.html; the linked font stylesheet is healthy."
+    }
+  }
 }

@@ -83,7 +83,7 @@ Treat it as a reading list with a shelf life. Microsoft Learn stamps every page 
 - [Copilot Retrieval API (GA)](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview) · [Copilot Search API (Preview)](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/search/overview)
 - [Copy an agent to Copilot Studio](https://learn.microsoft.com/en-us/plugins/copy-agent-to-copilot-studio)
 - [Microsoft Copilot SDK (formerly GitHub Copilot SDK, GA)](https://github.com/microsoft/copilot-sdk) · [Getting started](https://docs.github.com/en/copilot/get-started/sdk-quickstart) · [Microsoft Agent Framework integration](https://docs.github.com/en/copilot/how-tos/copilot-sdk/integrations/microsoft-agent-framework)
-- [Copilot Managed Runtime SDK (`@microsoft/cmr-cli`, `@microsoft/cmr-apps`)](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/developer/apps/) · [Power Apps Code Apps (GA)](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview)
+- [Copilot Managed Runtime SDK (`@microsoft/cmr-cli`, `@microsoft/cmr-apps`)](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/) · [Power Apps Code Apps (GA)](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview)
 - [Microsoft Dataverse MCP Server](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp) · [Dataverse Custom APIs](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/custom-api)
 - [Foundry hosted agents: language support](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents): *"Hosted agents support Python and C#."* Node.js/TypeScript, Go, Java, and Rust SDK agents default to customer-operated hosting (ACA/AKS)
 
@@ -167,7 +167,7 @@ Read these before you read any product page. They are the maps; everything below
   - [Security posture](https://learn.microsoft.com/en-us/copilot/plan/security-microsoft-copilot) · [Privacy and data safeguards](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy)
   - [User subscription & usage-based billing](https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing) · [Copilot Credits overview](https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits)
   - [Copilot Cowork overview (GA)](https://learn.microsoft.com/en-us/copilot/cowork/) · [Cowork admin governance](https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance)
-  - [Copilot Managed Runtime overview (GA app hosting)](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview) · [CMR SDK & CLI](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/developer/apps/)
+  - [Copilot Managed Runtime overview (GA app hosting)](https://learn.microsoft.com/en-us/copilot/managed-runtime/overview) · [CMR SDK & CLI](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/)
   - [Copilot Autopilot (Frontier Preview)](https://learn.microsoft.com/en-us/copilot/autopilot/overview) · [Microsoft Scout (Frontier Preview)](https://learn.microsoft.com/en-us/microsoft-scout/overview)
   - [Frontier Program enrollment](https://www.microsoft.com/en-us/copilot/resources/frontier-program)
 
@@ -283,7 +283,7 @@ Read these before you read any product page. They are the maps; everything below
 {: .no_toc }
 
 - **Agents on GitHub**
-  - [Copilot cloud agent & cloud sandboxes (GA Oct 28, 2026)](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)
+  - [Copilot cloud agent & cloud sandboxes (GA Oct 28, 2026)](https://blog.github.com/changelog/2026-10-28-work-from-anywhere-with-a-new-connected-copilot-cloud-experience/)
   - [GitHub Agentic Workflows (`gh-aw`, GA Oct 28, 2026)](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/) · [Agentic Autofix (GA Oct 15, 2026)](https://blog.github.com/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/)
   - [Enterprise AI governance and AI Controls](https://docs.github.com/en/copilot/get-started/enterprise-ai-governance)
   - [Custom agents](https://docs.github.com/en/copilot/concepts/customizations/custom-agents) and [`AGENTS.md` agent instructions](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions)
@@ -385,8 +385,8 @@ Microsoft's AI portfolio evolves rapidly. To stay informed:
    - [Azure Updates](https://azure.microsoft.com/en-us/updates/?category=ai-machine-learning)
 
 3. **Join Events:**
-   - [Microsoft Build](https://build.microsoft.com/)
-   - [Microsoft Ignite](https://ignite.microsoft.com/)
+   - [Microsoft Build](https://build.microsoft.com/en-US/home)
+   - [Microsoft Ignite](https://ignite.microsoft.com/en-US/home)
    - Local user groups and meetups
 
 4. **Re-Verify This Decision Framework:**

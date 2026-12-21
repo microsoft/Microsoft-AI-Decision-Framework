@@ -543,14 +543,14 @@ Not every inference call belongs on the public grid. Latency-sensitive, offline,
 
 ## Microsoft 365 Agents SDK, Toolkit, and Teams SDK {: .tech-heading }
 
-**Description:** Pro-code channel, conversation, and scaffolding stack for custom-engine and Teams-centric applications, distinct from orchestrators (Agent Framework) and fleet governance hooks (Agent 365 SDK).
-**Official Docs:** [Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview) | [M365 Agents Toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit) | [Teams SDK](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview)
-**Status:** **Microsoft 365 Agents SDK GA** (C#, JS/TS, Python; **no Java SDK**); **M365 Agents Toolkit GA**; **Teams SDK GA**
+**Description:** Pro-code channel, conversation, and developer-tooling paths for custom-engine, Copilot-extensibility, Office Add-in, and Teams-native applications, distinct from orchestrators (Agent Framework) and fleet governance hooks (Agent 365 SDK).
+**Official Docs:** [Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview) | [Agents Toolkit for Copilot extensibility](https://learn.microsoft.com/en-us/plugins/build-declarative-agents) | [Agents Toolkit for Office Add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/agents-toolkit-overview) | [Teams SDK](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview) | [Deprecated Teams tools and SDKs](https://learn.microsoft.com/en-us/microsoftteams/platform/deprecated-tools-sdks)
+**Status:** **Microsoft 365 Agents SDK GA** (C#, JS/TS, Python; **no Java SDK**); **Teams SDK GA**. **M365 Agents Toolkit is supported for Copilot extensibility and Office Add-in development, but deprecated for Teams agent and app development.**
 
 **Role Split (Do Not Shoebox):**
 
-- **Microsoft 365 Agents SDK (GA):** Successor to Bot Framework (retired Dec 31, 2025); normalizes `Activity` turn state, streaming, auth, and adapters across M365 Copilot, Teams, web, Slack, and SMS on your own Azure/on-prem host. It is **not** an LLM orchestrator or host; pair it with **Microsoft Agent Framework** or **Microsoft Foundry** on Container Apps, App Service, or AKS, using **M365 Agents Toolkit (GA)** for scaffolding and local Agents Playground testing.
-- **Teams SDK (GA):** Purpose-built SDK for Teams-first bots, tabs, message extensions, and Adaptive Card experiences when multichannel non-Teams adapters are unnecessary.
+- **Microsoft 365 Agents SDK (GA):** Successor to Bot Framework (retired Dec 31, 2025); normalizes `Activity` turn state, streaming, auth, and adapters across M365 Copilot, Teams, web, Slack, and SMS on your own Azure/on-prem host. It is **not** an LLM orchestrator or host; pair it with **Microsoft Agent Framework** or **Microsoft Foundry** on Container Apps, App Service, or AKS. Use **M365 Agents Toolkit only for supported Copilot-extensibility or Office Add-in workflows**.
+- **Teams SDK (GA):** Purpose-built SDK for Teams-first bots, tabs, message extensions, and Adaptive Card experiences when multichannel non-Teams adapters are unnecessary. Pair it with the **Teams developer CLI** for current Teams agent and app development.
 - **When to use `wiqd` instead:** If you are authoring declarative plugins, `SKILL.md` packages, or remote MCP connectors rather than a custom engine, Learn recommends **[Work IQ Dev Tools (`wiqd`)](https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools)** first.
 
 ---

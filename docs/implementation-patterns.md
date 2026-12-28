@@ -198,7 +198,7 @@ Make this pattern earn its keep. Now that **Foundry Direct Publish to Microsoft 
 
 **1. Pick the Right Channel Edge (`M365 Agents SDK` vs. `Teams SDK`):**
 
-- **Microsoft 365 Agents SDK (`GA` in C#/.NET, JavaScript/TypeScript, and Python):** Activity routing, turn state, and OAuth/OBO plumbing across Microsoft 365 Copilot, Teams, custom web, Direct Line, Slack, and SMS, scaffolded with **Microsoft 365 Agents Toolkit (`GA`)** (`Work IQ Dev Tools` does not target custom engine agents).[^agentsdk-overview][^agents-toolkit]
+- **Microsoft 365 Agents SDK (`GA` in C#/.NET, JavaScript/TypeScript, and Python):** Activity routing, turn state, and OAuth/OBO plumbing across Microsoft 365 Copilot, Teams, custom web, Direct Line, Slack, and SMS. The retained **Microsoft 365 Agents Toolkit** workflow remains available for existing scaffolding, but new Teams agent and app projects should use Teams SDK and the Teams developer CLI (`Work IQ Dev Tools` does not target custom engine agents).[^agentsdk-overview][^agents-toolkit][^teams-dev-tools]
 - **Teams SDK (`GA` in TypeScript, C#, and Python; composable with M365 Agents SDK):** Preferred starting point when **Teams collaboration primitives** (meetings, group chats, `@mentions`, tabs, message extensions) are the product rather than generic multichannel bot routing. Teams HTML widgets and dev-only socket mode remain **`Preview`**.
 
 **2. Decouple the Inner Reasoning Engine:**
@@ -722,7 +722,8 @@ flowchart TD
 [^knowledge-sharepoint]: Add SharePoint as a knowledge source in Copilot Studio, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint)
 [^knowledge-sources]: Add knowledge sources to Declarative Agents, Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge](https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge)
 [^graph-connectors]: Microsoft 365 Copilot connectors overview (Synced and Federated), Microsoft Learn. [https://learn.microsoft.com/en-us/plugins/overview-copilot-connector](https://learn.microsoft.com/en-us/plugins/overview-copilot-connector)
-[^agents-toolkit]: Microsoft 365 Agents Toolkit overview, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit)
+[^agents-toolkit]: Microsoft 365 Agents Toolkit deprecation and retained capabilities, Microsoft Learn. [https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/toolkit/overview-agents-toolkit](https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/toolkit/overview-agents-toolkit)
+[^teams-dev-tools]: Teams Platform tools and SDKs, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/tool-sdk-overview](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/tool-sdk-overview)
 [^agent-framework]: Microsoft Agent Framework overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)
 [^agentsdk-build]: Custom engine agents for Microsoft 365 overview, Microsoft Learn. [https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent)
 [^agentframework-overview]: Microsoft Agent Framework overview, Microsoft Learn. [https://learn.microsoft.com/en-us/agent-framework/overview/](https://learn.microsoft.com/en-us/agent-framework/overview/)

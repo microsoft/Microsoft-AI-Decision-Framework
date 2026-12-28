@@ -179,7 +179,7 @@ Teams SDK and M365 Agents SDK coexist with differentiated fit: Teams SDK for Tea
 | **Primary Use Case** | Structured conversational flows with deterministic branch control | Reasoning-heavy agents and workflows that complete multi-step business processes | Collaborative agents inside Teams | Pro-code agents running across M365 and third-party channels |
 | **Orchestration** | Topics plus generative orchestration | Enhanced orchestration runtime reasoning over instructions, knowledge, tools, memory, and skills | Built-in Teams AI action planner | Bring your own orchestration (Semantic Kernel, LangChain, custom) |
 | **Supported Channels** | Microsoft 365 Copilot, Teams, partner apps, mobile apps, custom websites | Microsoft 365 Copilot, Teams, partner apps, mobile apps, custom websites | Microsoft 365 Copilot, Teams | Microsoft 365 Copilot, Teams, web, email, SMS, Office add-ins, custom sites |
-| **Development Experience** | Low-code UI with Power Platform controls | Low-code UI with component authoring, native file creation, and evaluation loops | Visual Studio/VS Code libraries for C#, TS/JS, Python | Agents Toolkit scaffolding for .NET/JS with multi-channel deployment |
+| **Development Experience** | Low-code UI with Power Platform controls | Low-code UI with component authoring, native file creation, and evaluation loops | Teams SDK plus the Teams developer CLI for C#, TS/JS, Python | CLI, samples, or retained Agents Toolkit scaffolding for existing projects |
 | **Ideal Team** | Makers or fusion dev teams preferring explicit flow control | Makers or fusion teams needing adaptive reasoning with managed platform controls | Teams-focused pro dev squads | Professional developers delivering enterprise-scale agents |
 | **Classic Topics Support** | Yes | No (use skills, instructions, and tools instead) | N/A | N/A |
 | **Billing starts** | After publish | **When you start building** | Per your hosting | Per your hosting |
@@ -194,12 +194,12 @@ Teams SDK and M365 Agents SDK coexist with differentiated fit: Teams SDK for Tea
 **Sources:**
 
 - [Custom engine agents for Microsoft 365 overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent) (Updated: 2026-07-02)
-- [Microsoft 365 Agents Toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit) (Updated: 2026-01-29)
+- [Teams developer CLI](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-developer-cli-overview)
 - [Teams SDK overview](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview) (Updated: 2026-07-07)
 - [Create and deploy with Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk) (Updated: 2025-12-02)
 - [New Orchestrator, New Rules? CAT's Got You](https://microsoft.github.io/mcscatblog/posts/new-orchestrator-resources/) (Updated: 2026-07-15)
 
-**Confidence Level:** High (all GA, official Microsoft documentation)
+**Confidence Level:** High for the named SDK GA claims backed by current official guidance. Agents Toolkit is described as a retained workflow, not assigned a blanket GA status.
 
 ---
 
@@ -327,7 +327,7 @@ Grounding is not one product. It is a shelf of stores with different shapes, dif
 
 - [Microsoft Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 - [Custom engine agents for Microsoft 365 overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent)
-- [Microsoft 365 Agents Toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit)
+- [Teams Platform tools and SDKs](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/tool-sdk-overview)
 
 ---
 
@@ -338,7 +338,7 @@ Grounding is not one product. It is a shelf of stores with different shapes, dif
 | **Scenario** | **Fastest Path** | **Most Cost-Effective (Long-Term)** |
 | --- | --- | --- |
 | **Extend M365 Copilot (Knowledge Only)** | Copilot Connectors (days) | Copilot Connectors (included with Microsoft 365) |
-| **Extend M365 Copilot (Knowledge + Actions)** | Declarative Agent (Copilot Studio, 1-2 weeks) | Declarative Agent (Work IQ Dev Tools / M365 Agents Toolkit, 2-4 weeks) |
+| **Extend M365 Copilot (Knowledge + Actions)** | Declarative Agent (Copilot Studio, 1-2 weeks) | Declarative Agent (Work IQ Dev Tools, 2-4 weeks) |
 | **Custom Multi-Channel Agent** | M365 Agents SDK / Teams SDK (2-4 weeks) | Microsoft Foundry (consumption-based, 4-8 weeks) |
 | **Multi-Agent Orchestration** | Copilot Studio connected agents (**Preview**) for low-code delegation | **Agent Framework 1.0 (GA)** for code-first orchestration; Foundry Prompt A2A v1.0 (**GA**) for direct delegation |
 | **Enterprise Workflow Automation** | Azure Logic Apps agentic workflows (1-2 weeks; Consumption **Preview**, Standard status unstated) | Microsoft Foundry + Agent Framework (4-8 weeks) |

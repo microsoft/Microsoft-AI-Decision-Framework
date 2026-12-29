@@ -68,7 +68,7 @@ This page is the specification ledger for Microsoft's AI portfolio. Use it after
 **The Trade-off: Instant Tenant-Governed App Hosting vs. Strict Connector and Per-Runner Rules.** When an employee or coding agent builds an interactive internal web app rather than a conversational bot, someone still has to host, authenticate, and govern it.
 
 **Description:** Managed Microsoft 365 hosting and governance runtime (`managedapps.cloud.microsoft`) for interactive web applications built across Copilot, Copilot Studio, and pro-code CLI workflows, running inside personal or team Managed Environments with built-in Entra authentication and connector policies.
-**Official Docs:** [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview) | [CMR Developer SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/developer/apps/) | [Admin & licensing](https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/licensing-credits)
+**Official Docs:** [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/copilot/managed-runtime/overview) | [CMR Developer SDK](https://learn.microsoft.com/en-us/copilot/managed-runtime/developer/apps/) | [Admin & licensing](https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/licensing-credits)
 **Status:** **App hosting GA** (announced Nov 17, 2026 by Jared Spataro and the [CMR runtime team](https://techcommunity.microsoft.com/blog/copilot-managed-runtime-blog/copilot-managed-runtime-is-now-generally-available-with-additional-new-preview-f/4571846)). Authoring paths and backend add-ons carry distinct statuses below.
 
 **Key Features:**
@@ -544,7 +544,7 @@ Not every inference call belongs on the public grid. Latency-sensitive, offline,
 ## Microsoft 365 Agents SDK, Toolkit, and Teams SDK {: .tech-heading }
 
 **Description:** Pro-code channel, conversation, and scaffolding stack for custom-engine and Teams-centric applications, distinct from orchestrators (Agent Framework) and fleet governance hooks (Agent 365 SDK).
-**Official Docs:** [Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview) | [M365 Agents Toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit) | [Teams SDK](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-ai-library/getting-started/overview)
+**Official Docs:** [Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview) | [M365 Agents Toolkit](https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit) | [Teams SDK](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview)
 **Status:** **Microsoft 365 Agents SDK GA** (C#, JS/TS, Python; **no Java SDK**); **M365 Agents Toolkit GA**; **Teams SDK GA**
 
 **Role Split (Do Not Shoebox):**

@@ -95,7 +95,7 @@ Where can your agent or AI app appear? Match build platform to distribution surf
 **Sources:**
 
 - [Publish agents to Microsoft 365 Copilot and Teams](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot) · [REST/VNet publish](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot-virtual-network)
-- [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview) · [Power Apps Code Apps](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview)
+- [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/copilot/managed-runtime/overview) · [Power Apps Code Apps](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview)
 
 ---
 
@@ -118,13 +118,13 @@ Where can your agent or AI app appear? Match build platform to distribution surf
 
 **Sources:**
 
-- [Overview of Microsoft 365 Copilot Chat](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview) · [Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/) · [Copilot Managed Runtime](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)
+- [Overview of Microsoft 365 Copilot Chat](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview) · [Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/) · [Copilot Managed Runtime](https://learn.microsoft.com/en-us/copilot/managed-runtime/overview)
 - [Overview of Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) · [Agent Registry overview](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview) · [Microsoft Foundry governance](https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview)
 - [Microsoft IQ overview](https://learn.microsoft.com/en-us/microsoft-iq/) · [What's new in Foundry IQ (Azure AI Search)](https://learn.microsoft.com/en-us/azure/search/whats-new#november-2026) · [Dataverse MCP FAQ](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-faq)
 - [Copilot Autopilot overview](https://learn.microsoft.com/en-us/copilot/autopilot/overview) · [Microsoft Scout overview](https://learn.microsoft.com/en-us/microsoft-scout/overview)
 - [What is Microsoft Entra Agent ID?](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id)
 - [Copilot Retrieval API](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview) · [Copilot Search API (Preview)](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/search/overview)
-- [Logic Apps agentic workflows](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts) · [Declarative Agents overview](https://learn.microsoft.com/en-us/plugins/overview-declarative-agent) · [Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent)
+- [Logic Apps agentic workflows](https://learn.microsoft.com/en-us/azure/logic-apps/agent-workflows-concepts) · [Declarative Agents overview](https://learn.microsoft.com/en-us/plugins/overview-declarative-agent) · [Copilot cloud agent](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
 
 [^frontier-qr]: Word, Excel, and PowerPoint Agents setup guide requires a paid M365 Copilot license and Anthropic enablement without stating GA or a Frontier gate, while the RAI FAQ still retains Frontier wording. **Office in Copilot** is a separate GA surface.
 [^agent-registry-qr]: Agent Registry lifecycle actions in Microsoft Agent 365 (`Agents -> All agents -> Registry`).
@@ -247,7 +247,7 @@ One agent, four handoffs. This is the relay race a developer's work actually run
 
 **Sources:**
 
-- [About the Copilot cloud agent](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent) · [GitHub Agentic Workflows GA](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/)
+- [About the Copilot cloud agent](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github) · [GitHub Agentic Workflows GA](https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/)
 - [Microsoft Copilot SDK](https://github.com/microsoft/copilot-sdk) · [Hosted agents concepts](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents)
 
 ---

@@ -141,7 +141,7 @@ flowchart TD
 
 - [Choose the right agent path](https://learn.microsoft.com/en-us/plugins/agents-overview) · [Declarative agents overview](https://learn.microsoft.com/en-us/plugins/overview-declarative-agent) · [MCP and API plugins](https://learn.microsoft.com/en-us/plugins/overview-plugins)[^api-plugins]
 - [Plugin authentication](https://learn.microsoft.com/en-us/plugins/plugin-authentication) · [Create and deploy with M365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk)[^agentsdk-overview]
-- [Publish Foundry agents via REST / VNet](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot-virtual-network) · [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview) · [Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id)
+- [Publish Foundry agents via REST / VNet](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot-virtual-network) · [Copilot Managed Runtime overview](https://learn.microsoft.com/en-us/copilot/managed-runtime/overview) · [Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id)
 
 **Status:** Declarative Agents, M365 Agents SDK, Entra Agent ID, Agent 365, Foundry Direct Publish, and CMR app hosting **`GA`**; Foundry Autopilot **`Frontier Preview`**; `AgentOnBehalfOfUser` and CMR Code Agents **`Preview`**
 **Confidence Level:** High
@@ -303,7 +303,7 @@ A working Copilot Studio agent should not trigger a ground-up Python rewrite jus
 **Sources:**
 
 - [Copy Agent Builder agents to Studio](https://learn.microsoft.com/en-us/plugins/copy-agent-to-copilot-studio) · [Upgrade Standard to Microsoft Copilot harness (`Preview`)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/upgrade-to-microsoft-copilot-from-standard-harness) · [Studio credit billing](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview)
-- [Prompt BYOM](https://learn.microsoft.com/en-us/microsoft-copilot-studio/bring-your-own-model-prompts)[^byo-model] · [Foundry Skills (`Preview`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/skills) · [Power Apps Code Apps (`GA`)](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview) · [Copilot Managed Runtime (`GA`)](https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview)
+- [Prompt BYOM](https://learn.microsoft.com/en-us/microsoft-copilot-studio/bring-your-own-model-prompts)[^byo-model] · [Foundry Skills (`Preview`)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/skills) · [Power Apps Code Apps (`GA`)](https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview) · [Copilot Managed Runtime (`GA`)](https://learn.microsoft.com/en-us/copilot/managed-runtime/overview)
 
 **Status:** Power Apps Code Apps, CMR app hosting, Dataverse Custom APIs, and Standard MCP **`GA`**; Standard prompt BYOM **`GA not stated`**; harness upgrade utility, Foundry Skills, `msagent` CLI, and connected-agent seams **`Preview`**; Copilot Code **`Frontier`**
 **Confidence Level:** High

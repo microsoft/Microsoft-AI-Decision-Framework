@@ -309,7 +309,7 @@ Declarative vs custom engine: when to stay with managed orchestration versus bri
 |--------------|------------------------|--------------------------|
 | **Definition** | Pre-built orchestration; configure instructions, knowledge, and nested API/MCP actions | Bring your own orchestrator (**Agent Framework 1.0 GA** recommended, LangGraph/LangChain (Third-party), **Microsoft Copilot SDK 2.0 GA**) |
 | **Best For** | Simple to moderate complexity; fast time-to-market inside M365 Copilot | Complex workflows; multi-agent systems; custom reasoning or non-M365 channels |
-| **Development Model** | Low-code (Agent Builder / Copilot Studio) or Pro-code (Work IQ Dev Tools / M365 Agents Toolkit) | Pro-code only; full control over engine and channel edge |
+| **Development Model** | Low-code (Agent Builder / Copilot Studio) or pro-code (Work IQ Dev Tools) | Pro-code only; full control over engine and channel edge |
 | **Orchestration** | Microsoft-managed orchestration | You control orchestration framework and model selection |
 | **M365 Integration** | Native M365 Copilot integration | Via **Foundry Direct Publish (GA)**, **M365 Agents SDK (GA)**, or **Teams SDK (GA)** |
 | **Typical Timeline** | Days to weeks | Weeks to months |
@@ -330,7 +330,7 @@ Tooling snapshot for custom engine agents across Copilot Studio, Teams SDK, and 
 | **Primary Use Case** | Low-code & fusion agents across three harnesses (**Standard**, **Microsoft Copilot [GA]**, **Customer Conversation [GA]**) | Teams-first collaborative agents (channels, meetings, tabs, message extensions) | Multi-channel pro-code agents with bring-your-own orchestration |
 | **Orchestration Options** | Harness-managed orchestration + Agent Flows (GA) + connected agents (Preview) | Teams SDK + composable with M365 Agents SDK | Bring your own orchestration (**Agent Framework 1.0 GA**, Foundry Agent Service, **Microsoft Copilot SDK 2.0 GA**, LangGraph) |
 | **Deployment Channels** | Standard: 13+ channels (Teams, M365, Web, Slack); M365 Copilot harness: Teams/M365/Web (excludes SharePoint, WhatsApp, D365 Contact Center); Customer Conversation: voice/chat | Microsoft Teams + Microsoft 365 Copilot (HTML widgets & dev socket mode **Preview**) | Teams, M365 Copilot, Web/Direct Line, Slack, custom channels |
-| **Developer Experience** | Visual designer + code (`msagent` CLI **Public Preview**) | Code-first (TS, C#, Python) | Code-first (.NET, JS/TS, Python) with M365 Agents Toolkit |
+| **Developer Experience** | Visual designer + code (`msagent` CLI **Public Preview**) | Code-first (TS, C#, Python) | Code-first (.NET, JS/TS, Python) with CLI, samples, or Agents Toolkit templates |
 | **Target Audience** | Makers and fusion teams | Teams app/agent developers | Professional developers and ISVs |
 | **Licensing Model** | Conditional M365 USL (Standard only) or **Copilot Credits** (M365 Copilot harness meters build/test/eval/run with zero USL waiver) | Open-source SDK (host compute separate) | Open-source SDK (Azure Bot Service + host compute separate) |
 | **Status** | **GA** (per-harness & preview exceptions noted above) | **GA** | **GA** |

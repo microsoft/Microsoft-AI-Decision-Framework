@@ -179,7 +179,7 @@ Teams SDK and M365 Agents SDK coexist with differentiated fit: Teams SDK for Tea
 | **Primary Use Case** | Structured conversational flows with deterministic branch control | Reasoning-heavy agents and workflows that complete multi-step business processes | Collaborative agents inside Teams | Pro-code agents running across M365 and third-party channels |
 | **Orchestration** | Topics plus generative orchestration | Enhanced orchestration runtime reasoning over instructions, knowledge, tools, memory, and skills | Built-in Teams AI action planner | Bring your own orchestration (Semantic Kernel, LangChain, custom) |
 | **Supported Channels** | Microsoft 365 Copilot, Teams, partner apps, mobile apps, custom websites | Microsoft 365 Copilot, Teams, partner apps, mobile apps, custom websites | Microsoft 365 Copilot, Teams | Microsoft 365 Copilot, Teams, web, email, SMS, Office add-ins, custom sites |
-| **Development Experience** | Low-code UI with Power Platform controls | Low-code UI with component authoring, native file creation, and evaluation loops | Teams SDK plus the Teams developer CLI for C#, TS/JS, Python | CLI, samples, or retained Agents Toolkit scaffolding for existing projects |
+| **Development Experience** | Low-code UI with Power Platform controls | Low-code UI with component authoring, native file creation, and evaluation loops | Teams SDK plus the Teams developer CLI for C#, TS/JS, Python | Code-first .NET/JS/Python via CLI, samples, or Agents Toolkit templates (Toolkit is deprecated for Teams development) |
 | **Ideal Team** | Makers or fusion dev teams preferring explicit flow control | Makers or fusion teams needing adaptive reasoning with managed platform controls | Teams-focused pro dev squads | Professional developers delivering enterprise-scale agents |
 | **Classic Topics Support** | Yes | No (use skills, instructions, and tools instead) | N/A | N/A |
 | **Billing starts** | After publish | **When you start building** | Per your hosting | Per your hosting |
@@ -194,12 +194,15 @@ Teams SDK and M365 Agents SDK coexist with differentiated fit: Teams SDK for Tea
 **Sources:**
 
 - [Custom engine agents for Microsoft 365 overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent) (Updated: 2026-07-02)
-- [Teams developer CLI](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-developer-cli-overview)
-- [Teams SDK overview](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview) (Updated: 2026-07-07)
+- [Microsoft 365 Agents Toolkit for Copilot extensibility](https://learn.microsoft.com/en-us/plugins/build-declarative-agents) (Updated: 2026-11-16)
+- [Office Add-ins with Microsoft 365 Agents Toolkit](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/agents-toolkit-overview) (Updated: 2026-11-06)
+- [Deprecated tools and SDKs for Teams development](https://learn.microsoft.com/en-us/microsoftteams/platform/deprecated-tools-sdks) (Updated: 2026-11-25)
+- [Teams developer CLI](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-developer-cli-overview) (Updated: 2026-11-25)
+- [Teams SDK overview](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview) (Updated: 2026-12-09)
 - [Create and deploy with Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk) (Updated: 2025-12-02)
 - [New Orchestrator, New Rules? CAT's Got You](https://microsoft.github.io/mcscatblog/posts/new-orchestrator-resources/) (Updated: 2026-07-15)
 
-**Confidence Level:** High for the named SDK GA claims backed by current official guidance. Agents Toolkit is described as a retained workflow, not assigned a blanket GA status.
+**Confidence Level:** High for the named SDK GA claims backed by current official guidance. Agents Toolkit is described by its supported scope, not assigned a blanket GA status.
 
 ---
 
@@ -327,7 +330,9 @@ Grounding is not one product. It is a shelf of stores with different shapes, dif
 
 - [Microsoft Foundry Agent Service overview](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 - [Custom engine agents for Microsoft 365 overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent)
-- [Teams Platform tools and SDKs](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/tool-sdk-overview)
+- [Microsoft 365 Agents Toolkit for Copilot extensibility](https://learn.microsoft.com/en-us/plugins/build-declarative-agents)
+- [Deprecated tools and SDKs for Teams development](https://learn.microsoft.com/en-us/microsoftteams/platform/deprecated-tools-sdks)
+- [Teams SDK overview](https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview)
 
 ---
 
